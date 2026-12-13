@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1a1b"><meta name="referrer" content="no-referrer"><meta name="description" content="四人国标麻将练习桌，支持好友房、自动算番、进张分析、模拟练习与对局记录。"><title>听风 · 国标麻将</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1a1b"><meta name="referrer" content="no-referrer"><meta name="description" content="136 张无花国标麻将练习桌，支持好友房、自动算番、进张分析、模拟练习与对局记录。"><title>听风 · 国标麻将 · 136 张无花版</title>
 <style>:root{--branches:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzEwIiBmaWxsPSIjYTVkYWJiIiBvcGFjaXR5PSIuMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZGFiYiIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNLTE1IDE5NlEyNCA2MiAyMDggLThNLTMwIDEzOVE1MCA0MCAyNTYgMzVNMzIgODlRNDMgNzMgNDYgLTIwTTExNiA0NlExMTUgNzIgMTQ2IDEzNk0wIDExNFE1MCAxMTkgMTExIDE2OSIvPjwvZz48cGF0aCBkPSJNMTIwIDQzUTE1NiA3IDIwNSAxNFExNTkgMzMgMTIwIDQzTTEyMCA0M1ExNjkgMzkgMjEyIDg1UTE1MCA2MCAxMjAgNDNNMjAxIDM2UTIzOSAxNSAyODEgMjlMMjAxIDM2TTE5OSAzNlEyNDQgMzUgMzAxIDc4UTIzMCA1OCAxOTkgMzZNMTk4IDM3UTIyOCA1NSAyMzIgOTBaIE0xMTYgNTdRMTQ3IDY4IDE3MCAxMTNRMTI1IDgzIDExNiA1N00xMjAgODJRMTA1IDEyMiAxMzEgMTY2UTEyNSAxMzAgMTIwIDgyTTE0MCAxMjNRMTQ2IDE1MSAxODUgMTc4TDE0MCAxMjNNMTM4IDEyMFExNTggMTE3IDE5OSAxNTBaTTQ5IDEyOVE4MCAxMjcgMTI5IDE0Mkw0OSAxMjlNNDQgMTI0UTY2IDE0NyA1NSAyMDNRNDYgMTU5IDQ0IDEyNE03OSAxNDZRMTE1IDE3MyAxMTAgMjI2UTg3IDE4MiA3OSAxNDZNMTggMTQ2UTI2IDE3OSA4IDI0N1E1IDE4MCAxOCAxNDZNNDYgMzVRNjIgMzggOTUgNVpNNDUgMzVRMjEgNjAgMTYgMTA3UTQ2IDY2IDQ1IDM1TTQxIDI1UTE0IDE1IDQgLTE0WiIvPjwvc3ZnPg==")}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--base:#0a1a1b;--panel:#112829;--edge:#29504a;--faint:#a5c1b9;--mint:#87e2bc;--gold:#ffda8b;--size:34px;--serif:'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif}
@@ -30,7 +30,7 @@ main{width:94%;max-width:1560px;margin:auto;padding:20px 0 28px}.play{display:gr
 .tile.latest{outline:2px solid var(--gold);outline-offset:1px;z-index:2;filter:brightness(1.04)}
 @media(hover:hover){button.tile:not(:disabled):hover{transform:translateY(-5px);filter:brightness(1.05)}}
 .op{display:flex;align-items:center;position:absolute;gap:10px}.hiddenHand{--size:min(3cqw,4.12cqh);gap:7px}
-.player{font-size:.94rem;white-space:nowrap;line-height:1.3;gap:9px}.pname{font-weight:600;gap:5px}.pname>span{display:inline-block;max-width:min(8.7cqw,7em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.homebar .pname>span{max-width:14cqw}.pname em{font-size:.78rem;line-height:1.35;font-style:normal;border:1px solid #dcd7ad5c;border-radius:4px;padding:0 3px;color:#f1dfae}.subscore{color:#e4eedf;font-size:.87rem;margin-top:3px}.subscore small{margin-left:7px;color:#ebdaba;font-size:.78rem}
+.player{font-size:.94rem;white-space:nowrap;line-height:1.3;gap:9px}.pname{font-weight:600;gap:5px}.pname>span{display:inline-block;max-width:min(8.7cqw,7em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.homebar .pname>span{max-width:14cqw}.pname em{font-size:.78rem;line-height:1.35;font-style:normal;border:1px solid #dcd7ad5c;border-radius:4px;padding:0 3px;color:#f1dfae}.subscore{color:#e4eedf;font-size:.87rem;margin-top:3px}
 .portrait{display:inline-flex;overflow:hidden;flex-shrink:0;width:41px;height:41px;border-radius:50%;border:2px solid #d4dfc570;box-shadow:0 2px 5px #00211d55}.portrait svg{width:100%}.active .portrait{outline:2px solid var(--gold);outline-offset:2px}.active .pname em{background:var(--gold);color:#234533}
 .op2{top:3.6%;left:50%;transform:translateX(-50%);flex-direction:column;gap:1.35cqh}.op1,.op3{top:44%;width:17%;justify-content:center}.op3{left:1%}.op1{right:1%}.op1 .player,.op3 .player{position:absolute;top:-29cqh;flex-direction:column;gap:5px;text-align:center}.op1 .hiddenHand,.op3 .hiddenHand{position:absolute;--size:min(2.95cqw,3.55cqh);transform:rotate(-90deg);top:3.5cqh}.op3 .hiddenHand{transform:rotate(90deg)}
 .center{position:absolute;left:50%;top:46%;--comp:min(12.8cqw,15.2cqh);--small:min(2.84cqw,3.32cqh)}
@@ -70,7 +70,7 @@ dialog{color:inherit;width:min(94vw,570px);max-height:88dvh;overflow:auto;paddin
  #head{height:auto;display:flex;flex-wrap:wrap;justify-content:space-between;padding:10px 3% 0}.brand b{font-size:1.35rem}.mark{width:25px;height:32px}.brand>span:last-child{display:block;font-size:.77rem;padding-left:9px;letter-spacing:0}.toolbar .btn{min-height:33px;font-size:.84rem}.toolbar .icon{width:17px}.toolbar .square{width:32px}
  nav{order:3;flex:1 0 100%;height:46px;margin-top:5px;justify-content:space-around}nav .btn{gap:5px;padding:0 3px}nav .icon{width:16px;height:16px}nav .current:after{inset:auto 0 -1px}
  main{padding-top:6px;width:96%}.analysis{display:block;margin-top:10px}.feed{margin-top:10px}.tableTop{height:38px;margin-bottom:5px}.tableTop .row{gap:5px}.tableTop .ghost{padding-left:0}.tableTop b{font-size:1.07rem}.modeTag,.tableTop .btn{font-size:.8rem}.tableTop .icon{width:16px}.stake{display:none}
- .felt{height:clamp(435px,65dvh,590px);border-radius:17px}.ornament{inset:10px}.hiddenHand{--size:4.55cqw}.op2{top:3.9%;gap:7px}.op2 .portrait,.homebar .portrait{width:29px;height:29px}.op2 .player,.homebar .player{gap:6px}.player{font-size:.79rem;line-height:1.2}.subscore,.subscore small{font-size:.74rem}.pname em{font-size:.67rem}
+ .felt{height:clamp(435px,65dvh,590px);border-radius:17px}.ornament{inset:10px}.hiddenHand{--size:4.55cqw}.op2{top:3.9%;gap:7px}.op2 .portrait,.homebar .portrait{width:29px;height:29px}.op2 .player,.homebar .player{gap:6px}.player{font-size:.79rem;line-height:1.2}.subscore{font-size:.74rem}.pname em{font-size:.67rem}
  .op1 .player,.op3 .player{top:-24cqh;gap:3px}.op1 .hiddenHand,.op3 .hiddenHand{--size:min(4.2cqw,3.8cqh);top:7cqh}.op1 .portrait,.op3 .portrait{width:28px;height:28px}.pname>span{max-width:12cqw}.op1 .pname,.op3 .pname{max-width:19cqw;overflow:hidden}.op1{right:.9%}.op3{left:.9%}
  .center{--comp:16cqw;--small:min(3.88cqw,3.4cqh);top:47%}.river:has(:nth-child(19)){--size:min(3.5cqw,2.8cqh)}.river:has(:nth-child(25)){--size:min(3cqw,2.25cqh)}
  .compass small{display:none}.dir{font-size:calc(var(--comp)*.15)}.compass strong{font-size:calc(var(--comp)*.29)}
@@ -288,11 +288,11 @@ define(32,'一色四步高 同门四个顺子的起点等距递增，每步一�
 define(24,'七对 门清七个对子，同牌四张可作两对。|七星不靠 七种字牌齐全，另七张属于同一组组合龙，无重复。|全双刻 用二四六八的刻、杠与将牌组成。|清一色 全部牌属于同一种数牌，没有字牌。|一色三同顺 同门三个完全相同的顺子。|一色三节高 同门三个连续点数的刻子或杠。|全大 只用七八九。|全中 只用四五六。|全小 只用一二三。')
 define(16,'清龙 一门内有123、456、789三顺。|三色双龙会 两门分别有123和789，第三门的五作将。|一色三步高 同门三顺，起点依次增加一或二。|全带五 每组面子和将都含五。|三同刻 万筒条各有一副同点数刻子或杠。|三暗刻 共三副暗刻或暗杠。')
 define(12,'全不靠 三门按147、258、369分配，搭配字牌，共十四张互异。|组合龙 三门分别凑齐147、258、369，花色可互换。|大于五 只用六至九。|小于五 只用一至四。|三风刻 三种风牌各成刻或杠。')
-define(8,'花龙 三门各贡献一顺，合起来是123、456、789。|推不倒 只用一二三四五八九筒、二四六八九条和白板。|三色三同顺 万筒条各有一组相同点数的顺子。|三色三节高 三门各有一刻，点数连续。|无番和 牌型完整且除花牌外无任何番种。|妙手回春 自摸牌墙最后一张成和，不重复计自摸。|海底捞月 和他人摸完最后一张后打出的牌。|杠上开花 自己开杠后补到的牌正好成和，补花不算。|抢杠和 他家将明刻加杠时，以该张成和，不再算和绝张。')
+define(8,'花龙 三门各贡献一顺，合起来是123、456、789。|推不倒 只用一二三四五八九筒、二四六八九条和白板。|三色三同顺 万筒条各有一组相同点数的顺子。|三色三节高 三门各有一刻，点数连续。|无番和 已组成和牌牌型，且没有其他可计番种。|妙手回春 自摸牌墙最后一张成和，不重复计自摸。|海底捞月 和他人摸完最后一张后打出的牌。|杠上开花 自己开杠后补到的牌正好成和。|抢杠和 他家将明刻加杠时，以该张成和，不再算和绝张。')
 define(6,'碰碰和 四副刻子或杠，另有一对将。|混一色 一门数牌搭配字牌。|三色三步高 三门各取一顺，起点逐一递增。|五门齐 万筒条、风牌、箭牌全部出现。|全求人 四副面子都已明露，和他人打出的将牌。|双暗杠 两副暗杠，不另算双暗刻。|双箭刻 两副不同的箭牌刻子或杠。')
 define(4,'全带幺 每副面子和将牌均含一、九或字牌。|不求人 无吃碰明杠，自摸成和。|双明杠 两副明杠，包括加杠。|和绝张 和牌之前同牌已有三张明示。')
 define(2,'箭刻 中发白任一成刻或杠。|圈风刻 与当圈风相同的刻子或杠。|门风刻 与自己座风相同的刻子或杠。|门前清 无吃碰明杠，和别人打出的牌。|平和 四顺搭配数牌将，组合龙可替代三顺。|四归一 同一种牌四张散用于手牌或副露，未开杠。|双同刻 不同花色同点数的两刻。|双暗刻 两副暗刻或暗杠。|暗杠 自己摸齐同牌四张并报杠。|断幺 没有一、九和字牌。')
-define(1,'一般高 两个完全相同的顺子。|喜相逢 不同门的两组同点顺子。|连六 同门两顺首尾相接，组成连续六个点数。|老少副 同门一组123与一组789。|幺九刻 一、九或不另计分的字牌刻子。|明杠 取弃牌开杠，或为已有明刻补第四张。|缺一门 数牌只有两种花色。|无字 全手没有风牌和箭牌。|边张 只听12等3或89等7。|坎张 唯一的听牌在顺子中间。|单钓将 只能等一张牌来配将。|自摸 从牌墙取得和牌。|花牌 每花一分，只在达到八番后加入总分。')
+define(1,'一般高 两个完全相同的顺子。|喜相逢 不同门的两组同点顺子。|连六 同门两顺首尾相接，组成连续六个点数。|老少副 同门一组123与一组789。|幺九刻 一、九或不另计分的字牌刻子。|明杠 取弃牌开杠，或为已有明刻补第四张。|缺一门 数牌只有两种花色。|无字 全手没有风牌和箭牌。|边张 只听12等3或89等7。|坎张 唯一的听牌在顺子中间。|单钓将 只能等一张牌来配将。|自摸 从牌墙取得和牌。')
 define(5,'明暗杠 一明杠加一暗杠，按国际麻将联盟补充细则合计五番。')
 // Enumerate every legal decomposition, including competing seven-pair and regular paths.
 function patterns(h,m=[],first=false){
@@ -321,7 +321,6 @@ function validate(h,m,o,full=true){
  let a=h.concat(packs(m));
  if(a.some(t=>!Number.isInteger(t)||t<0||t>=34)||counts(a).some(x=>x>4))return '同一种牌最多四张';
  if(h.length+3*m.length>(full?14:13)||(full&&h.length+3*m.length!==14))return '杠按三张计，和牌须满十四张';
- if(!Number.isInteger(o.flowers)||o.flowers<0||o.flowers>8)return '花牌数量需在 0 到 8 之间';
  if(![o.round,o.seat].every(v=>[0,1,2,3].includes(v)))return '风位有误';
  if(o.after&&(!o.self||!m.some(kong)))return '杠上开花需要先开杠并自摸';
  if(o.rob&&(o.self||o.after||o.last||o.fourth))return '抢杠和不能与自摸、海底或和绝张同时选择';
@@ -382,7 +381,7 @@ const exclusions={
  双箭刻:'箭刻',不求人:'自摸',双明杠:'明杠',平和:'无字',断幺:'无字'
 };
 function score(h,m=[],opt={}){
- let o={round:0,seat:0,flowers:0,...opt},error=validate(h,m,o),fail=error=>({error,ok:false,base:0,total:0,fans:[],groups:[]});
+ let o={round:0,seat:0,...opt},error=validate(h,m,o),fail=error=>({error,ok:false,base:0,total:0,fans:[],groups:[]});
  if(error)return fail(error);
  let ps=patterns(h,m);if(!ps.length)return fail('尚未组成和牌牌型');
  let w=h.at(-1),pre=h.slice(0,-1),all=h.concat(packs(m)),c=counts(all),kinds=unique(all),suits=unique(all.filter(t=>t<27).map(suit)),hasZi=all.some(t=>t>=27);
@@ -451,13 +450,12 @@ function score(h,m=[],opt={}){
    for(let f of Object.keys(fan))for(let hide of (exclusions[f]||'').split(' '))if(fan[hide]){delete fan[hide];skipped.push(f+' 已含 '+hide)}
    if(!Object.keys(fan).length)add('无番和');
    let base=Object.entries(fan).reduce((a,[f,n])=>a+guide[f].n*n,0);
-   if(base>=8)add('花牌',o.flowers);
    let fans=Object.entries(fan).map(([name,n])=>({name,n,points:guide[name].n*n})).sort((a,b)=>b.points-a.points);
    let groups;
    if(special){
     let z=sorted(h);groups=kind.includes('对')?seq(7).map(i=>({k:'对',a:z.slice(2*i,2*i+2)})):kind==='十三幺'?[{k:'幺九',a:z.filter(t=>t<27)},{k:'字牌',a:z.filter(t=>t>=27)}]:[0,1,2,3].map(i=>({k:i===3?'字牌':'不靠',a:z.filter(t=>i===3?t>=27:suit(t)===i)}))
    }else groups=[...(knit?seq(3).map(i=>({k:'组合龙',a:knit.slice(i*3,i*3+3)})):[]),...gs,group(pair,'将')];
-   let scored={base,ok:base>=8,total:base+(base>=8?o.flowers:0),fans,groups,kind,skipped,win:w};
+   let scored={base,ok:base>=8,total:base,fans,groups,kind,skipped,win:w};
    let summary=fans.map(f=>f.name+(f.n>1?'×'+f.n:'')).join('、');
    if(!variants.has(summary))variants.set(summary,{summary,base,kind});
    if(!top||scored.total>top.total)top=scored
@@ -541,21 +539,19 @@ function advice(h,m,seen=counts(h.concat(packs(m))),opts={},detail=true){
  return rows.sort((a,b)=>b.ronCount-a.ronCount||b.legal-a.legal||b.total-a.total||a.cost-b.cost||a.t-b.t)
 }
 
-const flowers='春夏秋冬梅兰竹菊', bots=['青竹','白露','云山','松月'];
+const bots=['青竹','白露','云山','松月'];
 const rnd=n=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n);
 const seatOf=(g,i)=>(i-g.dealer+4)%4,roundName=g=>wind[g.round]+'风'+num[g.handNo%4]+'局', who=(g,i)=>wind[seatOf(g,i)]+'家';
 const fmt=x=>x>0?'+'+x:String(x);
 function logPlay(g,i,msg,t=null){g.log.unshift({i,msg,t});g.log=g.log.slice(0,60)}
 function newGame(names=['我',...bots.slice(0,3)],handNo=0,totals=[0,0,0,0]){
- let wall=[...ids,...ids,...ids,...ids,...seq(8).map(x=>34+x)];
- for(let i=143;i>0;i--){let j=rnd(i+1);[wall[i],wall[j]]=[wall[j],wall[i]]}
- let g={id:Date.now().toString(36)+rnd(1e8),rev:0,ps:names.map((name,i)=>({name,h:[],m:[],river:[],flowers:[],score:totals[i]})),handNo,dealer:handNo%4,round:Math.floor(handNo/4)%4,wall,log:[],events:[],phase:'turn',last:null,after:false,drawn:false};
+ let wall=[...ids,...ids,...ids,...ids];
+ for(let i=wall.length-1;i>0;i--){let j=rnd(i+1);[wall[i],wall[j]]=[wall[j],wall[i]]}
+ let g={id:Date.now().toString(36)+rnd(1e8),rev:0,ps:names.map((name,i)=>({name,h:[],m:[],river:[],score:totals[i]})),handNo,dealer:handNo%4,round:Math.floor(handNo/4)%4,wall,log:[],events:[],phase:'turn',last:null,after:false,drawn:false};
  // Three passes of four tiles, then one per player, starting at the dealer.
  for(let batch of [4,4,4,1])for(let n=0;n<4;n++){
   let p=g.ps[(g.dealer+n)%4];
-  for(let a=0;a<batch;a++){
-   let t=wall.pop();while(t>=34){p.flowers.push(t);t=wall.shift()}p.h.push(t)
-  }
+  for(let a=0;a<batch;a++)p.h.push(wall.pop())
  }
  for(let p of g.ps)p.h=sorted(p.h);
  logPlay(g,-1,roundName(g)+' · 开局');drawTile(g,g.dealer);return g
@@ -563,13 +559,9 @@ function newGame(names=['我',...bots.slice(0,3)],handNo=0,totals=[0,0,0,0]){
 function drawTile(g,i,after=false){
  if(!g.wall.length){finish(g);return}
  let p=g.ps[i],t=after?g.wall.shift():g.wall.pop();
- while(t>=34){
-  if(!g.wall.length){logPlay(g,i,'末张花牌');finish(g);return}
-  p.flowers.push(t);logPlay(g,i,'补花 · '+flowers[t-34]);t=g.wall.shift();after=false
- }
  p.h.push(t);g.turn=i;g.phase='turn';g.drawn=true;g.after=after;g.offer=null
 }
-function context(g,i){return {round:g.round,seat:seatOf(g,i),flowers:g.ps[i].flowers.length}}
+function context(g,i){return {round:g.round,seat:seatOf(g,i)}}
 function publicTiles(g){return g.ps.flatMap(p=>p.river.concat(packs(p.m.filter(openSet))))}
 function visibleCounts(g,i){let p=g.ps[i];return counts(publicTiles(g).concat(p.h,packs(p.m.filter(x=>x.k==='暗杠'))))}
 function evaluateWin(g,i,self){
@@ -740,7 +732,7 @@ function callAdvice(v){
  const actions=v.actions.filter(a=>a==='碰'||a==='明杠'||/^(吃|暗杠|加杠)\d+$/.test(a));
  if(!actions.length)return [];
  if(v.winning)return actions.map(a=>({a,level:'no',reason:'已经够 8 番，优先和牌',detail:'现在就可以和牌。改为吃、碰、杠会放弃这次和牌。',discard:null,outs:[]}));
- const i=v.seat,p=v.ps[i],seen=visibleCounts(v,i),opts={...context(v,i),flowers:0};
+ const i=v.seat,p=v.ps[i],seen=visibleCounts(v,i),opts=context(v,i);
  if(p.h.length+3*p.m.length!==(v.phase==='ask'?13:14))return [];
  const closed=!p.m.some(openSet);
  // For a wait, three seen copies with none concealed must all be public.
@@ -810,7 +802,7 @@ function callAdvice(v){
   if(added)parts.push('加杠可能被抢杠和。');
   if(kg){
    const hit=r.d===0&&r.outs.find(o=>o.supplement>=8);
-   parts.push(hit?`补牌未知，若直接补中${tileName(hit.t)}可计杠上开花，共 ${hit.supplement} 番，不含花牌。`:'补牌未知，杠上开花另算。')
+   parts.push(hit?`补牌未知，若直接补中${tileName(hit.t)}可计杠上开花，共 ${hit.supplement} 番。`:'补牌未知，杠上开花另算。')
   }
   function result(level,reason){
    return {a,level,reason,detail:parts.join(''),discard,outs:r.d===0?r.outs:[],d:r.d,total:r.total}
@@ -834,7 +826,7 @@ function callAdvice(v){
   if(r.outs.some(o=>o.fourth))parts.push('已计公开三张的和绝张。');
   if(kg&&v.remain===1)return result('maybe','只剩最后一张，须补中听牌才能和');
   if(!r.legal){
-   parts.push('按这条听牌路线，花牌不能补足 8 番。还可改听或等特殊和法。');
+   parts.push('当前听口点和、自摸都不足 8 番，可改听或等待特殊和法。');
    return result('no',`${lead}常规最高 ${high} 番，不足 8 番`)
   }
   if(before.d===0&&before.ronCount>r.ronCount){
@@ -890,7 +882,7 @@ function fanRoutes(v,preferred='',efficiency=null){
   let hand=(r.t==null?h:remove(h,r.t)).concat(o.t);
   for(let self of [false,true]){
    if((self?o.draw:o.ron)<8)continue;
-   let z=score(hand,m,{...opts,flowers:0,self,fourth:!!o.fourth});
+   let z=score(hand,m,{...opts,self,fourth:!!o.fourth});
    for(let {name} of z.fans){
     if(!proven.has(name))proven.set(name,[]);
     proven.get(name).push({t:o.t,discard:r.t??null,self,points:z.base,groups:z.groups,fans:z.fans})
@@ -1133,7 +1125,7 @@ function render(){
 }
 function player(i){
  let p=v.ps[i],active=v.phase==='turn'&&v.turn===i||v.phase==='ask'&&i===me&&v.actions.length;
- return `<div class="player ${active?'active':''}">${portrait(i)}<div><div class="pname"><em>${wind[seatOf(v,i)]}</em><span title="${esc(p.name)}">${i===me&&p.name!=='我'?'我 · ':''}${esc(p.name)}</span></div><div class="subscore">${sign(p.score)} <small title="${p.flowers.map(t=>flowers[t-34]).join('')}">✿ ${p.flowers.length}</small></div></div></div>`
+ return `<div class="player ${active?'active':''}">${portrait(i)}<div><div class="pname"><em>${wind[seatOf(v,i)]}</em><span title="${esc(p.name)}">${i===me&&p.name!=='我'?'我 · ':''}${esc(p.name)}</span></div><div class="subscore">${sign(p.score)}</div></div></div>`
 }
 const relative=n=>(me+n)%4;
 function other(n){
@@ -1215,7 +1207,7 @@ function breakdown(z){
  return `<div class="result"><div class="scoreRow"><b>${z.total} 番</b><span class="${z.ok?'plus':'minus'}">${z.ok?'达到起和标准':'未满 8 番，不能和牌'}</span></div>${fansHTML(z)}
  <h4>最优拆牌 <small>比较了 ${z.ways} 种组合与和牌位置</small></h4>
  <div class="groups">${z.groups.map(g=>`<label>${strip(g.a)}<small>${g.k}</small></label>`).join('')}</div>
- <p class="muted">和牌为 ${tileName(z.win)} · 基础 ${z.base} 番${z.ok?(' · 花牌 '+(z.total-z.base)+' 番'):' · 花牌不计入起和门槛'}</p>
+ <p class="muted">和牌为 ${tileName(z.win)} · 共 ${z.total} 番</p>
  ${comparePaths(z)}${z.skipped.length?`<p class="muted">已排除重复计分 · ${z.skipped.join('，')}</p>`:''}</div>`
 }
 function ranking(e){
@@ -1242,7 +1234,7 @@ function welcome(){
  <div class="walls" aria-hidden="true">${seq(4).map(n=>`<div class="wall wall${n}">${wall}</div>`).join('')}</div>
  <div class="welcome-center">
  <div class="hero-tiles" aria-hidden="true">${tile(18)}${tile(31)}${tile(13)}</div>
- <h1>听风麻将</h1><p class="welcome-caption">国标规则 · 8 番起和</p>
+ <h1>听风麻将</h1><p class="welcome-caption">136 张无花 · 8 番起和</p>
  ${button('begin',`<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2q0-1 1.5-.3l9 5.3q1.6 1 0 2l-9 5.3Q3 15 3 14Z"/></svg>开始对局`,'gold start-game')}
  <small>单机 · 三位电脑陪练</small>
  </div></section></div>
@@ -1259,7 +1251,7 @@ function welcome(){
 function demoView(){
  const h=[0,1,3,4,5,13,13,15,16,17,21,22,27];
  return {seat:0,round:0,dealer:0,phase:'ask',offer:{t:2,from:3},remain:58,
-  actions:['吃0','吃1','吃2','过'],ps:seq(4).map(i=>({h:i?[]:h,m:[],river:i===3?[2]:[],flowers:[]}))}
+  actions:['吃0','吃1','吃2','过'],ps:seq(4).map(i=>({h:i?[]:h,m:[],river:i===3?[2]:[]}))}
 }
 function handSlot(t,j,p,my){
  const sel=selected===j,mark=hint&&my&&ad[0]?.t===t&&p.h.indexOf(t)===j&&!v.winning;
@@ -1307,7 +1299,7 @@ function callDetails(example=false){
  const sample=example?demoView():v;
  let body=example?`<p>东圈东家，上家打出三万。试算下面这手牌的三种吃法。</p><div class="sample-hand">${strip(sample.ps[0].h)}</div>`:'';
  let list=example?callAdvice(sample):calls;
- return body+list.map(explainCall).join('')+'<p class="muted">花牌不计入起和门槛。余张是尚未看见的张数，可能在对手手中。特殊和法、后续改听可能改变结果。</p>'
+ return body+list.map(explainCall).join('')+'<p class="muted">余张是尚未看见的张数，可能在对手手中。特殊和法、后续改听可能改变结果。</p>'
 }
 function riskPanel(a){
  const x=calls.find(y=>y.a===a);if(!x)return '';
@@ -1419,7 +1411,7 @@ function routeDetails(){
  <p class="muted">「跟做」会优先留住目标牌，可能牺牲部分进张。若目标与当前可和的听牌冲突，助手会优先保留和牌机会。</p>`
 }
 
-const starter=()=>({h:[],m:[],o:{self:false,after:false,rob:false,last:false,fourth:false,round:0,seat:0,flowers:0},k:'立牌'});let cal=starter(),undo=[],chosen='全部',search='',learning='guide',quiz=null,quizWins=0,quizCount=0;
+const starter=()=>({h:[],m:[],o:{self:false,after:false,rob:false,last:false,fourth:false,round:0,seat:0},k:'立牌'});let cal=starter(),undo=[],chosen='全部',search='',learning='guide',quiz=null,quizWins=0,quizCount=0;
 const tests=[
  {label:'两面听',h:[0,1,2,3,4,5,15,16,17,21,22,13,13]},
  {label:'十三幺',h:[...orphans,27]},
@@ -1456,7 +1448,7 @@ function calcResult(){
  let r=n===14?score(h,m,o):null;
  if(r&&!r.error)return breakdown(r);
  if(n===14&&validate(h,m,o))return `<p class="warn">${r.error}</p>`;
- let a=advice(h,m,counts(h.concat(packs(m))),{seat:o.seat,round:o.round,flowers:o.flowers});
+ let a=advice(h,m,counts(h.concat(packs(m))),{seat:o.seat,round:o.round});
  if(n===13&&a[0].d===0){
   let waits=a[0].outs.map(({t,left})=>({t,left,z:score([...h,t],m,o)}));
   return `<h2>听 ${waits.length} 种牌</h2><p class="muted">按左侧选项试算，点击牌面补入和牌。</p><div class="waits">${waits.map(({t,left,z})=>`<div>${tile(t,'','wait:'+t,disabled(z.error))}<strong class="${z.ok?'plus':'minus'}">${z.error?'不兼容':z.total+'番'}</strong><small>${z.error?'条件冲突':z.ok?'可和':'未起和'}</small></div>`).join('')}</div>`
@@ -1472,11 +1464,11 @@ function calcPage(){
  <div class="subhead"><span>手牌 ${n} / 14</span><small>${k==='吃'?'点顺子的第一张':n===14?'金框为和牌，点牌移除':'点牌移除，杠按三张计'}</small></div>
  <div class="calrack">${m.map((g,j)=>`<button data-a="rmM:${j}">${strip(g.a)}<small>${g.k}</small></button>`).join('')}${indices.map(i=>tile(h[i],n===14&&i===h.length-1?'latest':'','rmH:'+i)).join('')||(!m.length?'在上方选择麻将牌':'')}</div>
  <div class="row wraprow opts">${[['self','自摸'],['fourth','和绝张'],['rob','抢杠和'],['last',o.self?'妙手回春':'海底捞月'],['after','杠上开花']].map(([key,title])=>`<label><input type="checkbox" data-opt="${key}" ${o[key]?'checked':''} ${disabled(key==='after'&&!m.some(kong))}>${title}</label>`).join('')}</div>
- <div class="row wraprow opts">${[['round','圈风'],['seat','门风'],['flowers','花牌']].map(([key,label])=>`<label>${label}<select data-opt="${key}">${options(key==='flowers'?seq(9):[...wind],o[key])}</select></label>`).join('')}</div></section>
+ <div class="row wraprow opts">${[['round','圈风'],['seat','门风']].map(([key,label])=>`<label>${label}<select data-opt="${key}">${options([...wind],o[key])}</select></label>`).join('')}</div></section>
  <section class="sheet calcresult"><h3>${ic('bars')} 牌型分析</h3>${calcResult()}${n>=13?`<hr><div class="row wraprow">${tests.map((e,i)=>button('example:'+i,e.label,'small')).join('')}</div>`:''}</section></div></div>`
 }
 function fanInfo(key){
- let f=guide[key];return `<p>${f.d}</p>${exclusions[key]?'<p class="muted">不另计 '+exclusions[key]+'</p>':''}${key==='明暗杠'?'<p class="muted">这是 81 个基础番种以外的补充计分项。</p>':''}`
+ let f=guide[key];return `<p>${f.d}</p>${exclusions[key]?'<p class="muted">不另计 '+exclusions[key]+'</p>':''}${key==='明暗杠'?'<p class="muted">本桌按补充细则计明暗杠。</p>':''}`
 }
 function fanList(){
  return Object.keys(guide).filter(k=>(chosen==='全部'||guide[k].n===+chosen)&&(!search||k.includes(search)||guide[k].d.includes(search))).map(k=>`<details><summary><span>${guide[k].n} 番</span>${k}</summary>${fanInfo(k)}</details>`).join('')||'<p class="muted">没有匹配的番种</p>'
@@ -1519,7 +1511,7 @@ function practice(){
 }
 function bookPage(){
  return `<div class="wrap"><div class="titlebar"><h1>番种学习</h1><div class="row">${button('guide','番种表',learning==='guide'?'light':'') }${button('quiz','模拟练习',learning==='quiz'?'light':'')}</div></div>
- ${learning==='quiz'?practice():`<section class="sheet"><div class="row wraprow"><h3>81 个基础番种 · 明暗杠补充项</h3><input class="push" id="search" placeholder="搜索番种或规则" value="${esc(search)}"></div><div class="row wraprow filters">${['全部',88,64,48,32,24,16,12,8,6,5,4,2,1].map(s=>button('filter:'+s,s+(s==='全部'?'':'番'),String(s)===chosen?'light':'')).join('')}</div><div id="fanlist">${fanList()}</div>
+ ${learning==='quiz'?practice():`<section class="sheet"><div class="row wraprow"><h3>无花版 · ${Object.keys(guide).length-1} 个基础番种及明暗杠</h3><input class="push" id="search" placeholder="搜索番种或规则" value="${esc(search)}"></div><div class="row wraprow filters">${['全部',88,64,48,32,24,16,12,8,6,5,4,2,1].map(s=>button('filter:'+s,s+(s==='全部'?'':'番'),String(s)===chosen?'light':'')).join('')}</div><div id="fanlist">${fanList()}</div>
  <footer>计分参考 <a href="https://mahjong-europe.org/portal/images/docs/mcr_EN.pdf" target="_blank" rel="noopener noreferrer">麻将竞赛规则</a> 与 <a href="https://majiang.world/pdf/mcr2025.pdf" target="_blank" rel="noopener noreferrer">国际麻将联盟 2025 试行补充细则</a>。用于练习，赛事以当场裁判为准。</footer></section>`}</div>`
 }
 
@@ -1528,14 +1520,14 @@ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const makeCode=()=>seq(8).map(()=>alphabet[rnd(alphabet.length)]).join('');
 const clean=s=>String(s||'').replace(/[^\u3400-\u9fffA-Za-z0-9 _-]/g,'').trim().slice(0,8)||'牌友';
 function roomUI(){
- if(room)return `<p>${room.local?'本机测试 · 仅限当前设备':'好友对局 · 房主保持页面开启'}</p><div class="roomcode">${esc(room.code)} ${!room.local?mini('copy','copy','复制房间码'):''}</div>
+ if(room)return `<p>136 张无花 · ${room.local?'本机测试 · 仅限当前设备':'好友对局 · 房主保持页面开启'}</p><div class="roomcode">${esc(room.code)} ${!room.local?mini('copy','copy','复制房间码'):''}</div>
  <div class="players">${seq(4).map(i=>`<div>${portrait(i)} <b>${esc(room.names[i]||'空位')}</b> <span>${i===0?'房主':room.names[i]?'已入座':'电脑补位'}</span></div>`).join('')}</div>
  ${room.host&&!room.started?`<div class="row wraprow">${room.local?button('popup','打开测试窗口','light',disabled(room.names.filter(Boolean).length===4)):''}${button('start','开始对局','gold')}</div><p class="muted">${room.local?'每开一个窗口就多一位玩家。允许弹窗后切换到另一个窗口操作。':'把房间码分享给使用同一版本的朋友。最多四人，空位由电脑补齐。'}</p>`:`<p>${room.started?'对局进行中':room.note||'等待房主开始…'}</p>`}
  ${room.host&&room.started?room.names.map((name,i)=>name&&i!==0?button('replace:'+i,esc(name)+' 改电脑','small'):'').join(''):''}
  <p class="muted">${roomNote?esc(roomNote):''}</p>${button('leave',room.host?'解散房间':'离开房间','ghost')}`;
  return `<label class="field">昵称<input id="nickname" maxlength="8" value="${esc(get('nickname','牌友'))}"></label>
  <div class="row">${button('local','本机双窗口测试','wide light',disabled(connecting))}</div><p class="muted">同一台电脑分窗口入座，无需网络或注册。开局后空座由电脑补齐。</p>
- <hr><h4>异地好友房</h4>
+ <hr><h4>异地好友房 · 136 张无花</h4>
  <div class="row">${button('host','创建房间','gold',disabled(connecting))}<input class="codeInput" id="code" maxlength="8" autocomplete="off" placeholder="8 位房间码">${button('join','加入','',disabled(connecting))}</div>
  <p class="muted">使用好友房时才会加载 PeerJS 并通过公共信令服务建立点对点连接。房主负责发牌和裁决，请与信任的朋友游玩。部分网络无法直连。</p>
  <p class="warn">${esc(roomNote)}</p><p class="muted">进入房间后当前单机牌局暂停，退出可继续。</p>`
@@ -1650,8 +1642,8 @@ async function connectRoom(host,name,code){
  setTimeout(()=>{if(connecting&&ticket===connectionAttempt)fail('连接超时，请检查网络或使用本机测试。')},18000);
  try{
   await loadPeer();if(ticket!==connectionAttempt)return;
-  let id='tingfeng-v1-'+code,peer=netPeer=host?new Peer(id,{debug:0,secure:true}):new Peer({debug:0,secure:true});
-  peer.on('error',e=>fail(e.type==='peer-unavailable'?'找不到房间，请核对房间码。':'未能连接到好友房，可重试或用本机测试。'));
+  let id='tingfeng-136-v1-'+code,peer=netPeer=host?new Peer(id,{debug:0,secure:true}):new Peer({debug:0,secure:true});
+  peer.on('error',e=>fail(e.type==='peer-unavailable'?'找不到房间，请确认双方都使用 136 张无花版，并核对房间码。':'未能连接到好友房，可重试或用本机测试。'));
   peer.on('open',()=>{
    if(ticket!==connectionAttempt||room)return;
    if(host){
@@ -1690,8 +1682,8 @@ function renderModal(){
  case 'settings':title='对局设置';body=`<h4>电脑出牌速度</h4><div class="row">${[[1100,'慢速'],[660,'正常'],[240,'快速']].map(([n,s])=>button('speed:'+n,s,n===speed?'light':'')).join('')}</div>
  <h4>辅助与音效</h4><div class="row">${button('hint','牌局助手 · '+(hint?'开':'关'),hint?'light':'')}${button('sound','出牌音效 · '+(sound?'开':'关'),sound?'light':'')}</div><p class="muted">联机速度由房主控制。设置与对局记录保存在本机浏览器。</p>`;break;
  case 'new':title='重新开局？';body=`<p>未完成的本局不会结算，新牌桌的累计分从零开始。历史记录保留。</p><div class="row">${button('close','继续对局') }${button('fresh','重新发牌','gold')}</div>`;break;
- case 'help':title='牌桌玩法';body=`<p>点击「开始对局」发牌。点手牌选中，再点同一张或按「出牌」。点击其他手牌改选。金色小标记是建议舍牌，也可关闭助手。电脑自动摸打，轮到你响应时会等待。</p><p>开启牌局助手后，每项吃碰杠都会显示「推荐」「谨慎」或「不建议」。在「做牌方向」中点「看留牌与打法」，选择「跟做」后，建议舍牌会优先照顾这个目标。点「对比详情」查看舍牌、进张和点和、自摸的基础番数。若选择不建议的操作，可先查看理由再决定。</p><p>和牌优先于碰和杠，其次为吃。只可吃上家的牌。多家同时和时按出牌者下家起的顺序截和。</p><p>八番起和，花牌在达到门槛后才计入总分。自摸时三家各付 8 加总番数，点和时点炮者付 8 加总番数，其余两家各付 8。流局不计分。</p><p>每盘顺次轮庄，每四盘换圈。练习桌不设罚分与局时限制。好友房可由房主将离线玩家换为电脑。</p>`;break;
- case 'detail':title=v.winning?'和牌分析':'进张分析';body=v.winning?breakdown(v.winning):`<p class="muted">${lockedRoute?'首选舍牌优先保留「'+lockedRoute.split('-')[0]+'」所需的牌，其余按牌效排列。':'按最少向听筛选，听牌时优先考虑够番的余张，再按有效进张数排序。'}余张已扣除自己的牌和桌面明牌，可能仍在他人手里。听牌时牌下为常规点和 / 自摸番数，已计明示三张的和绝张，不含花牌和其他特殊和法。</p>${detailRows(ad)}`;break;
+ case 'help':title='牌桌玩法';body=`<p>点击「开始对局」发牌。点手牌选中，再点同一张或按「出牌」。点击其他手牌改选。金色小标记是建议舍牌，也可关闭助手。电脑自动摸打，轮到你响应时会等待。</p><p>开启牌局助手后，每项吃碰杠都会显示「推荐」「谨慎」或「不建议」。在「做牌方向」中点「看留牌与打法」，选择「跟做」后，建议舍牌会优先照顾这个目标。点「对比详情」查看舍牌、进张和点和、自摸的基础番数。若选择不建议的操作，可先查看理由再决定。</p><p>和牌优先于碰和杠，其次为吃。只可吃上家的牌。多家同时和时按出牌者下家起的顺序截和。</p><p>本桌共 136 张，万、筒、条各 36 张，风牌 16 张，箭牌 12 张。庄家起手 14 张，其余三家各 13 张，牌墙余 83 张。8 番起和。自摸时三家各付 8 加总番数，点和时点炮者付 8 加总番数，其余两家各付 8。流局不计分。</p><p>每盘顺次轮庄，每四盘换圈。练习桌不设罚分与局时限制。好友房可由房主将离线玩家换为电脑。</p>`;break;
+ case 'detail':title=v.winning?'和牌分析':'进张分析';body=v.winning?breakdown(v.winning):`<p class="muted">${lockedRoute?'首选舍牌优先保留「'+lockedRoute.split('-')[0]+'」所需的牌，其余按牌效排列。':'按最少向听筛选，听牌时优先考虑够番的余张，再按有效进张数排序。'}余张已扣除自己的牌和桌面明牌，可能仍在他人手里。听牌时牌下为常规点和 / 自摸番数，已计明示三张的和绝张，未计其他特殊和法。</p>${detailRows(ad)}`;break;
  case 'log':title='本局行牌记录';body=events(v.log,v.ps.map(p=>p.name));break;
  case 'fan':if(!Object.hasOwn(guide,arg))return;title=arg+' · '+guide[arg].n+' 番';body=fanInfo(arg);break;
  case 'record':case 'settled':{
