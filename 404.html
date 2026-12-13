@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#89d5ff">
+<meta name="robots" content="noindex">
+<title>走丢了 · Maxixie 的小站</title>
+<link rel="icon" href="/cat.svg">
+<link rel="stylesheet" href="/home.css">
+<style>
+.lost{max-width:520px;margin:0 auto;text-align:center;padding:30px clamp(20px,4vw,36px) 32px;border:3px solid var(--outline);border-radius:21px;background:var(--paper);box-shadow:0 6px var(--shadow)}
+.lost img{width:84px;height:auto;margin-bottom:10px}
+.lost .code{font:800 clamp(2.6rem,7vw,3.6rem)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.lost h2{margin-top:10px}
+.lost p{margin:8px auto 24px}
+.lost .play{text-decoration:none;--button:#a1e9be;--bottom:#52b88e;max-width:260px;margin:0 auto}
+.lost .de{display:block;margin-top:4px;font-size:.92rem}
+</style>
+<script>try{const t=localStorage.getItem('maxixie-theme');if(t==='night'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('night')}catch{}</script>
+<script defer src="/pixels.js"></script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header><div class="clock"><img src="/cat.svg" alt="" width="42" height="37"></div></header>
+<main>
+ <div class="title"><h1><span>Maxixie 的小站</span><canvas aria-hidden="true" id="wordmark"></canvas></h1></div>
+ <section class="lost">
+  <div class="code">404</div>
+  <h2>这一页走丢了</h2>
+  <p>你要找的页面不存在，可能是网址打错了。<span class="de" lang="de">Diese Seite gibt es nicht.</span></p>
+  <a class="play" href="/">回到小站 · Zur Startseite</a>
+ </section>
+</main>
+<footer><span>© <span id="year">2026</span> Maxixie</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+if(document.documentElement.classList.contains('night'))document.querySelector('[name=theme-color]').content='#192750';
+</script>
+</body></html>

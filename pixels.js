@@ -113,7 +113,7 @@ function tile(x,y,a,pin){
  })
 }
 function mahjong(){backdrop('tile','#7acba9');tile(43,30,-.24,true);tile(67,33,.19,false)}
-title();book();poker();mahjong();
+title();if($('book')){book();poker();mahjong()}
 function landscape(){
  const can=$('world'),night=document.documentElement.classList.contains('night'),small=innerWidth<=760;
  const scale=small?2.45:3.3;
