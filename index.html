@@ -8,59 +8,115 @@
 <meta name="description" content="学德语、练牌、打麻将。这里收录了 TypeWords DE、掌上德扑和听风国标麻将。">
 <link rel="icon" href="cat.svg">
 <link rel="canonical" href="https://maxixie.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maxixie 的小站">
+<meta property="og:title" content="Maxixie 的小站">
+<meta property="og:description" content="学德语、练牌、打麻将：TypeWords DE、掌上德扑、听风国标麻将。">
+<meta property="og:url" content="https://maxixie.github.io/">
+<meta property="og:image" content="https://maxixie.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maxixie 的小站：像素风的天空和草地上，摆着三张卡片：TypeWords DE、掌上德扑、听风国标麻将">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="home.css">
-<script>try{if(localStorage.getItem('maxixie-theme')==='night')document.documentElement.className='night'}catch{}</script>
+<script>
+try{
+ const d=document.documentElement,theme=localStorage.getItem('maxixie-theme');
+ if(theme==='night'||(!theme&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('night');
+ const saved=localStorage.getItem('maxixie-lang'),first=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
+ d.lang=saved==='de'||(!saved&&first.startsWith('de'))?'de':'zh-CN';
+}catch{}
+</script>
 <script defer src="pixels.js"></script>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
 <header>
- <div class="clock"><img src="cat.svg" alt="" width="42" height="37"><time id="clock" aria-label="本地时间"></time></div>
+ <div class="clock"><img src="cat.svg" alt="" width="42" height="37"><time id="clock" data-i18n-aria="clock" aria-label="本地时间"></time></div>
  <div class="actions">
   <button id="theme" type="button" aria-label="切换到夜晚" title="切换到夜晚"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M7 1h5v2h-2v2H8v6h2v2h2v1h5v-2h2v4h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V5h2V3h3z"/><path fill="#ffbb27" d="M14 2h2v2h2v2h-2v2h-2V6h-2V4h2z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M9 0h2v3H9zM0 9h3v2H0zm17 0h3v2h-3zm-8 8h2v3H9zM2 2h2v1h1v2H3V4H2zm14 0h2v2h-1v1h-2V3h1zm-1 13h2v1h1v2h-2v-1h-1zM3 15h2v2H4v1H2v-2h1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2z"/></svg></button>
-  <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M0 0h8v8H0zM12 0h8v8h-8zM0 12h8v8H0zM12 12h3v3h-3zM17 12h3v5h-3zM12 17h5v3h-5zM18 18h2v2h-2zM2 2v4h4V2zm12 0v4h4V2zM2 14v4h4v-4z" fill-rule="evenodd"/></svg>分享小站</button>
+  <button id="lang" type="button" lang="de" aria-label="Auf Deutsch anzeigen" title="Auf Deutsch anzeigen">DE</button>
+  <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M0 0h8v8H0zM12 0h8v8h-8zM0 12h8v8H0zM12 12h3v3h-3zM17 12h3v5h-3zM12 17h5v3h-5zM18 18h2v2h-2zM2 2v4h4V2zm12 0v4h4V2zM2 14v4h4v-4z" fill-rule="evenodd"/></svg><span data-i18n="share">分享小站</span></button>
  </div>
 </header>
 <main>
  <div class="title">
-  <h1><span>Maxixie 的小站</span><canvas aria-hidden="true" id="wordmark"></canvas></h1>
+  <h1><span data-i18n="site">Maxixie 的小站</span><canvas aria-hidden="true" id="wordmark"></canvas></h1>
  </div>
- <nav aria-label="我的网站">
-  <a class="game de" href="https://maxixie.github.io/TypeWords-DE/" aria-label="TypeWords DE，开始德语练习">
+ <nav data-i18n-aria="nav" aria-label="我的网站">
+  <a class="game de" href="https://maxixie.github.io/TypeWords-DE/" data-i18n-aria="deLabel" aria-label="TypeWords DE，开始德语练习">
    <div class="picture"><canvas width="112" height="64" id="book" aria-hidden="true"></canvas></div>
-   <div class="copy"><h2>TypeWords DE</h2><p>打字记德语单词，练习短文听写</p><span class="play">开始学习</span></div>
+   <div class="copy"><h2>TypeWords DE</h2><p data-i18n="deText">打字记德语单词，练习短文听写</p><span class="play" data-i18n="dePlay">开始学习</span></div>
   </a>
-  <a class="game poker" href="poker.html" aria-label="掌上德扑，计算胜率">
+  <a class="game poker" href="poker.html" data-i18n-aria="pokerLabel" aria-label="掌上德扑，计算胜率">
    <div class="picture"><canvas width="112" height="64" id="aces" aria-hidden="true"></canvas></div>
-   <div class="copy"><h2>掌上德扑</h2><p>计算手牌胜率，查看底池权益</p><span class="play">计算胜率</span></div>
+   <div class="copy"><h2 data-i18n="pokerName">掌上德扑</h2><p data-i18n="pokerText">计算手牌胜率，查看底池权益</p><span class="play" data-i18n="pokerPlay">计算胜率</span></div>
   </a>
-  <a class="game mahjong" href="mahjong.html" aria-label="听风国标麻将，进入牌桌">
+  <a class="game mahjong" href="mahjong.html" data-i18n-aria="mjLabel" aria-label="听风国标麻将，进入牌桌">
    <div class="picture"><canvas width="112" height="64" id="tile" aria-hidden="true"></canvas></div>
-   <div class="copy"><h2>听风国标麻将</h2><p>四人对局，自动算番，练习做牌</p><span class="play">进入牌桌</span></div>
+   <div class="copy"><h2 data-i18n="mjName">听风国标麻将</h2><p data-i18n="mjText">四人对局，自动算番，练习做牌</p><span class="play" data-i18n="mjPlay">进入牌桌</span></div>
   </a>
  </nav>
+ <section class="about" aria-labelledby="abouttitle">
+  <img src="cat.svg" alt="" width="50" height="44">
+  <div>
+   <h2 id="abouttitle" data-i18n="aboutTitle">关于我</h2>
+   <p data-i18n="aboutText">数学本科毕业，现居德国。这些小工具是我为学德语、打牌和打麻将做的：有的从零写起，有的改自开源项目。</p>
+  </div>
+  <a class="github" href="https://github.com/maxixie" rel="me"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg><span data-i18n="github">看代码</span></a>
+ </section>
 </main>
-<footer><span>© 2026 Maxixie</span></footer>
+<footer><span>© <span id="year">2026</span> Maxixie</span></footer>
 <dialog id="sharing" aria-labelledby="sharetitle">
- <button class="close" type="button" aria-label="关闭">×</button>
- <h2 id="sharetitle">分享小站</h2>
- <img src="share.svg" width="220" height="220" alt="Maxixie 的小站二维码">
- <p>用手机扫码打开小站</p>
- <input aria-label="小站网址" value="https://maxixie.github.io/" readonly>
- <button id="copy" type="button" aria-live="polite">复制链接</button>
+ <button class="close" type="button" data-i18n-aria="close" aria-label="关闭">×</button>
+ <h2 id="sharetitle" data-i18n="share">分享小站</h2>
+ <img src="share.svg" width="220" height="220" data-i18n-alt="qrAlt" alt="Maxixie 的小站二维码">
+ <p data-i18n="scan">用手机扫码打开小站</p>
+ <input data-i18n-aria="url" aria-label="小站网址" value="https://maxixie.github.io/" readonly>
+ <button id="copy" type="button" aria-live="polite" data-i18n="copy">复制链接</button>
 </dialog>
 <script>
 const $=id=>document.getElementById(id);
+const text={
+ 'zh-CN':{site:'Maxixie 的小站',title:'Maxixie 的小站',clock:'本地时间',share:'分享小站',nav:'我的网站',
+  deLabel:'TypeWords DE，开始德语练习',deText:'打字记德语单词，练习短文听写',dePlay:'开始学习',
+  pokerLabel:'掌上德扑，计算胜率',pokerName:'掌上德扑',pokerText:'计算手牌胜率，查看底池权益',pokerPlay:'计算胜率',
+  mjLabel:'听风国标麻将，进入牌桌',mjName:'听风国标麻将',mjText:'四人对局，自动算番，练习做牌',mjPlay:'进入牌桌',
+  aboutTitle:'关于我',aboutText:'数学本科毕业，现居德国。这些小工具是我为学德语、打牌和打麻将做的：有的从零写起，有的改自开源项目。',github:'看代码',
+  close:'关闭',qrAlt:'Maxixie 的小站二维码',scan:'用手机扫码打开小站',url:'小站网址',copy:'复制链接',copied:'已复制',copyFail:'请手动复制选中的网址',
+  toNight:'切换到夜晚',toDay:'切换到白天',other:'DE',otherLabel:'Auf Deutsch anzeigen',otherLang:'de'},
+ de:{site:'Maxixies kleine Seite',title:'Maxixies kleine Seite',clock:'Ortszeit',share:'Seite teilen',nav:'Meine Projekte',
+  deLabel:'TypeWords DE, Deutsch üben',deText:'Deutsche Wörter tippend lernen, Diktate üben',dePlay:'Jetzt üben',
+  pokerLabel:'Poker-Rechner, Gewinnchancen berechnen',pokerName:'Poker-Rechner',pokerText:'Gewinnchancen und Pot-Equity von Texas Hold’em berechnen',pokerPlay:'Chancen berechnen',
+  mjLabel:'Tingfeng Mahjong, zum Spieltisch',mjName:'Tingfeng Mahjong',mjText:'Chinesisches Mahjong zu viert, mit automatischer Wertung',mjPlay:'Zum Spieltisch',
+  aboutTitle:'Über mich',aboutText:'Mathe-Bachelor, lebe in Deutschland. Diese Web-Apps habe ich zum Deutschlernen und für Spieleabende gebaut – teils selbst geschrieben, teils auf Open-Source-Basis.',github:'Code ansehen',
+  close:'Schließen',qrAlt:'QR-Code zu Maxixies kleiner Seite',scan:'Mit dem Handy scannen und öffnen',url:'Adresse der Seite',copy:'Link kopieren',copied:'Kopiert',copyFail:'Bitte die markierte Adresse kopieren',
+  toNight:'Nachtmodus einschalten',toDay:'Tagmodus einschalten',other:'中',otherLabel:'切换到中文',otherLang:'zh-CN'}
+};
+const root=document.documentElement,t=k=>(text[root.lang]||text['zh-CN'])[k];
+function applyLang(){
+ if(!text[root.lang])root.lang='zh-CN';
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
+ document.querySelectorAll('[data-i18n-alt]').forEach(e=>e.alt=t(e.dataset.i18nAlt));
+ document.title=t('title');
+ const b=$('lang');b.textContent=t('other');b.lang=t('otherLang');b.title=t('otherLabel');b.setAttribute('aria-label',t('otherLabel'));
+ updateMode();
+}
 function tick(){const d=new Date();$('clock').textContent=[d.getHours(),d.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':')}
 tick();setInterval(tick,5000);
+$('year').textContent=new Date().getFullYear();
 const sharing=$('sharing'),field=sharing.querySelector('input');
-$('share').onclick=()=>{$('copy').textContent='复制链接';sharing.showModal()};
+$('share').onclick=()=>{$('copy').textContent=t('copy');sharing.showModal()};
 sharing.querySelector('.close').onclick=()=>sharing.close();
 sharing.addEventListener('click',e=>{if(e.target===sharing){const r=sharing.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sharing.close()}});
 field.onclick=()=>field.select();
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);$('copy').textContent='已复制'}catch{field.focus();field.select();$('copy').textContent='请手动复制选中的网址'}};
-function updateMode(){const night=document.documentElement.classList.contains('night'),label=night?'切换到白天':'切换到夜晚';$('theme').title=label;$('theme').setAttribute('aria-label',label);document.querySelector('[name=theme-color]').content=night?'#192750':'#89d5ff'}
-updateMode();
-$('theme').onclick=()=>{const night=document.documentElement.classList.toggle('night');updateMode();window.drawWorld?.();try{localStorage.setItem('maxixie-theme',night?'night':'day')}catch{}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);$('copy').textContent=t('copied')}catch{field.focus();field.select();$('copy').textContent=t('copyFail')}};
+function updateMode(){const night=root.classList.contains('night'),label=t(night?'toDay':'toNight');$('theme').title=label;$('theme').setAttribute('aria-label',label);document.querySelector('[name=theme-color]').content=night?'#192750':'#89d5ff'}
+applyLang();
+$('theme').onclick=()=>{const night=root.classList.toggle('night');updateMode();window.drawWorld?.();try{localStorage.setItem('maxixie-theme',night?'night':'day')}catch{}};
+$('lang').onclick=()=>{root.lang=t('otherLang');applyLang();try{localStorage.setItem('maxixie-lang',root.lang==='de'?'de':'zh')}catch{}};
 </script>
 </body></html>
