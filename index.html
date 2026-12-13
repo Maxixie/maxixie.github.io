@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#89d5ff">
+<title>Maxixie 的小站</title>
+<meta name="description" content="学德语、练牌、打麻将。这里收录了 TypeWords DE、掌上德扑和听风国标麻将。">
+<link rel="icon" href="cat.svg">
+<link rel="canonical" href="https://maxixie.github.io/">
+<link rel="stylesheet" href="home.css">
+<script>try{if(localStorage.getItem('maxixie-theme')==='night')document.documentElement.className='night'}catch{}</script>
+<script defer src="pixels.js"></script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header>
+ <div class="clock"><img src="cat.svg" alt="" width="42" height="37"><time id="clock" aria-label="本地时间"></time></div>
+ <div class="actions">
+  <button id="theme" type="button" aria-label="切换到夜晚" title="切换到夜晚"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M7 1h5v2h-2v2H8v6h2v2h2v1h5v-2h2v4h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V5h2V3h3z"/><path fill="#ffbb27" d="M14 2h2v2h2v2h-2v2h-2V6h-2V4h2z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M9 0h2v3H9zM0 9h3v2H0zm17 0h3v2h-3zm-8 8h2v3H9zM2 2h2v1h1v2H3V4H2zm14 0h2v2h-1v1h-2V3h1zm-1 13h2v1h1v2h-2v-1h-1zM3 15h2v2H4v1H2v-2h1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2z"/></svg></button>
+  <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M0 0h8v8H0zM12 0h8v8h-8zM0 12h8v8H0zM12 12h3v3h-3zM17 12h3v5h-3zM12 17h5v3h-5zM18 18h2v2h-2zM2 2v4h4V2zm12 0v4h4V2zM2 14v4h4v-4z" fill-rule="evenodd"/></svg>分享小站</button>
+ </div>
+</header>
+<main>
+ <div class="title">
+  <h1><span>Maxixie 的小站</span><canvas aria-hidden="true" id="wordmark"></canvas></h1>
+ </div>
+ <nav aria-label="我的网站">
+  <a class="game de" href="https://maxixie.github.io/TypeWords-DE/" aria-label="TypeWords DE，开始德语练习">
+   <div class="picture"><canvas width="112" height="64" id="book" aria-hidden="true"></canvas></div>
+   <div class="copy"><h2>TypeWords DE</h2><p>打字记德语单词，练习短文听写</p><span class="play">开始学习</span></div>
+  </a>
+  <a class="game poker" href="poker.html" aria-label="掌上德扑，计算胜率">
+   <div class="picture"><canvas width="112" height="64" id="aces" aria-hidden="true"></canvas></div>
+   <div class="copy"><h2>掌上德扑</h2><p>计算手牌胜率，查看底池权益</p><span class="play">计算胜率</span></div>
+  </a>
+  <a class="game mahjong" href="mahjong.html" aria-label="听风国标麻将，进入牌桌">
+   <div class="picture"><canvas width="112" height="64" id="tile" aria-hidden="true"></canvas></div>
+   <div class="copy"><h2>听风国标麻将</h2><p>四人对局，自动算番，练习做牌</p><span class="play">进入牌桌</span></div>
+  </a>
+ </nav>
+</main>
+<footer><span>© 2026 Maxixie</span></footer>
+<dialog id="sharing" aria-labelledby="sharetitle">
+ <button class="close" type="button" aria-label="关闭">×</button>
+ <h2 id="sharetitle">分享小站</h2>
+ <img src="share.svg" width="220" height="220" alt="Maxixie 的小站二维码">
+ <p>用手机扫码打开小站</p>
+ <input aria-label="小站网址" value="https://maxixie.github.io/" readonly>
+ <button id="copy" type="button" aria-live="polite">复制链接</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=[d.getHours(),d.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':')}
+tick();setInterval(tick,5000);
+const sharing=$('sharing'),field=sharing.querySelector('input');
+$('share').onclick=()=>{$('copy').textContent='复制链接';sharing.showModal()};
+sharing.querySelector('.close').onclick=()=>sharing.close();
+sharing.addEventListener('click',e=>{if(e.target===sharing){const r=sharing.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sharing.close()}});
+field.onclick=()=>field.select();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);$('copy').textContent='已复制'}catch{field.focus();field.select();$('copy').textContent='请手动复制选中的网址'}};
+function updateMode(){const night=document.documentElement.classList.contains('night'),label=night?'切换到白天':'切换到夜晚';$('theme').title=label;$('theme').setAttribute('aria-label',label);document.querySelector('[name=theme-color]').content=night?'#192750':'#89d5ff'}
+updateMode();
+$('theme').onclick=()=>{const night=document.documentElement.classList.toggle('night');updateMode();window.drawWorld?.();try{localStorage.setItem('maxixie-theme',night?'night':'day')}catch{}};
+</script>
+</body></html>

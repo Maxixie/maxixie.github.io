@@ -1,0 +1,1818 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1a1b"><meta name="referrer" content="no-referrer"><meta name="description" content="四人国标麻将练习桌，支持好友房、自动算番、进张分析、模拟练习与对局记录。"><title>听风 · 国标麻将</title>
+<style>:root{--branches:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzEwIiBmaWxsPSIjYTVkYWJiIiBvcGFjaXR5PSIuMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZGFiYiIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNLTE1IDE5NlEyNCA2MiAyMDggLThNLTMwIDEzOVE1MCA0MCAyNTYgMzVNMzIgODlRNDMgNzMgNDYgLTIwTTExNiA0NlExMTUgNzIgMTQ2IDEzNk0wIDExNFE1MCAxMTkgMTExIDE2OSIvPjwvZz48cGF0aCBkPSJNMTIwIDQzUTE1NiA3IDIwNSAxNFExNTkgMzMgMTIwIDQzTTEyMCA0M1ExNjkgMzkgMjEyIDg1UTE1MCA2MCAxMjAgNDNNMjAxIDM2UTIzOSAxNSAyODEgMjlMMjAxIDM2TTE5OSAzNlEyNDQgMzUgMzAxIDc4UTIzMCA1OCAxOTkgMzZNMTk4IDM3UTIyOCA1NSAyMzIgOTBaIE0xMTYgNTdRMTQ3IDY4IDE3MCAxMTNRMTI1IDgzIDExNiA1N00xMjAgODJRMTA1IDEyMiAxMzEgMTY2UTEyNSAxMzAgMTIwIDgyTTE0MCAxMjNRMTQ2IDE1MSAxODUgMTc4TDE0MCAxMjNNMTM4IDEyMFExNTggMTE3IDE5OSAxNTBaTTQ5IDEyOVE4MCAxMjcgMTI5IDE0Mkw0OSAxMjlNNDQgMTI0UTY2IDE0NyA1NSAyMDNRNDYgMTU5IDQ0IDEyNE03OSAxNDZRMTE1IDE3MyAxMTAgMjI2UTg3IDE4MiA3OSAxNDZNMTggMTQ2UTI2IDE3OSA4IDI0N1E1IDE4MCAxOCAxNDZNNDYgMzVRNjIgMzggOTUgNVpNNDUgMzVRMjEgNjAgMTYgMTA3UTQ2IDY2IDQ1IDM1TTQxIDI1UTE0IDE1IDQgLTE0WiIvPjwvc3ZnPg==")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0a1a1b;--panel:#112829;--edge:#29504a;--faint:#a5c1b9;--mint:#87e2bc;--gold:#ffda8b;--size:34px;--serif:'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif}
+html{background:var(--base);color:#eaf5ee;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 42% 42%,#143733 0,transparent 71%);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;padding:0;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}h1{font:700 1.8rem var(--serif);letter-spacing:.06em}h2{font-size:1.28rem}h3{font-size:1.06rem;font-weight:600;display:flex;align-items:center;gap:8px}h3 .icon{color:var(--mint)}h4{margin:18px 0 10px}p{line-height:1.8;margin:12px 0}hr{border:0;border-top:1px solid var(--edge);margin:22px 0}small,.muted,footer{font-size:.84rem;color:var(--faint);font-weight:400}.warn,.minus{color:#ffac88}.plus,a{color:var(--mint)}b{font-weight:600}
+.row,.titlebar,.subhead,.panelHead,.toolbar,.brand,nav,.tableTop,.player,.rightActions,.modalhead,.scoreRow,.pname,.stats,.event,.roomcode,.players>div{display:flex;align-items:center;gap:10px}
+.wraprow{flex-wrap:wrap}.push{margin-left:auto}.titlebar,.subhead,.panelHead,.tableTop,.modalhead,.scoreRow,.stats,.roomcode{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 16px;border:1px solid #ffffff1a;background:#ffffff0a;border-radius:10px;font-size:.92rem;line-height:1.3;font-weight:550;white-space:nowrap;transition:filter .15s,background .15s,transform .15s}
+.btn:not(:disabled):hover{background-color:#ffffff18}.btn:not(:disabled):active{transform:translateY(1px)}.btn:disabled{opacity:.42}.btn.gold,.btn.light,.btn.invite{border-color:transparent;font-weight:650}
+.btn.gold{background:linear-gradient(#ffe1a0,#edbc68);color:#3f2a0f;box-shadow:0 2px 6px #0002}.btn.light{color:#0a3429;background:var(--mint)}.btn.invite{color:#f9d690;border:1px solid #dcb77177;background:#9171451f}
+.btn.gold:hover,.btn.light:hover,.btn.invite:hover{filter:brightness(1.09)}.btn.light:not(:disabled):hover{background-color:#98ebc9}.btn.ghost,.btn.square,.btn.plain{background:none;border-color:transparent;color:#bad3cb}.btn.square{width:37px;min-height:37px;padding:0}.btn.plain{min-height:28px;padding:0;font-size:.85rem;color:var(--mint)}.btn.small,.filters .btn{font-size:.87rem;min-height:32px;padding:6px 12px}.btn.wide{width:100%}.icon{width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+header{border-bottom:1px solid #ffffff13;background:#0a1a1ce8}#head{margin:auto;max-width:1710px;padding:0 3.2%;display:grid;grid-template-columns:1fr auto 1fr;height:74px;align-items:center}
+.brand{gap:12px;white-space:nowrap}.brand b{font:800 1.7rem var(--serif);color:#fff3d4;letter-spacing:.09em}.brand>span:last-child{padding-left:12px;border-left:1px solid #b1c0ae4f;color:#c5d6c9;font-size:.91rem;letter-spacing:.13em}.mark{width:31px;height:40px;line-height:0;border-radius:6px;transform:rotate(-9deg);background:#fff8df;border:1px solid #ffebc1;box-shadow:0 3px #a0b79b,4px 3px #235e4d;display:inline-grid;place-items:center}.mark svg{height:94%}
+nav{height:100%;gap:16px}nav .btn{position:relative;background:none;color:var(--faint);height:100%;border:0;border-radius:0;font-size:.96rem;padding:0 14px}nav .btn.current{color:var(--mint)}nav .current:after{content:"";position:absolute;inset:auto 10px -1px;height:3px;border-radius:4px;background:var(--mint)}.toolbar{justify-content:flex-end;gap:5px}.toolbar .invite{margin-left:8px}
+main{width:94%;max-width:1560px;margin:auto;padding:20px 0 28px}.play{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,23vw,358px);gap:22px;align-items:start}
+.mainboard{min-width:0}.tableTop{height:44px;margin:0 2px 12px}.tableTop b{font:700 1.28rem var(--serif);letter-spacing:.07em;color:#fce9bd}.divider{height:16px;border-right:1px solid #9fb6a655;margin:0 5px}.modeTag{color:#c4dacf;font-size:.92rem}.stake,.badge{font-size:.78rem;border:1px solid #a2dcc233;color:#9ad5b9;background:#a4f0cd0d;padding:2px 9px;border-radius:6px;font-style:normal}.tableTop .ghost{padding-right:0}
+.felt{position:relative;isolation:isolate;overflow:hidden;container-type:size;height:clamp(590px,calc(100dvh - 185px),940px);border:1px solid #6f9076;border-radius:26px;
+ background:radial-gradient(ellipse at 49% 46%,#22735e 0%,#155946 51%,#0e4237 81%,#0d332f);box-shadow:inset 0 0 0 5px #0f3732,inset 0 0 0 6px #baad7470,inset 0 0 55px 11px #021d1a99,0 12px 45px #05151488}
+.standing .tile:disabled{opacity:1}.felt:before{content:"";position:absolute;inset:10px;z-index:-1;background:repeating-linear-gradient(45deg,#efffea08 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,#001d1a0e 0 1px,transparent 1px 3px);opacity:.65;border-radius:18px}
+.ornament{position:absolute;inset:15px;pointer-events:none;border:1px solid #bcd19d21;border-radius:16px;z-index:-1;background:var(--branches) left top/30% auto no-repeat;opacity:.8}
+.ornament:before{content:"";position:absolute;inset:0;background:inherit;transform:scaleX(-1)}
+.ornament:after{content:"";position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:min(52cqw,65cqh);aspect-ratio:1;border:1px solid #f1e4a411;border-radius:50%;box-shadow:0 0 0 6px #104b4108,0 0 0 7px #f1e4a40d}
+.tiles,.groups,.rack,.calrack,.hiddenHand{display:flex;align-items:center;justify-content:center;gap:calc(var(--size)*.058)}
+.tile{width:var(--size);aspect-ratio:.747;display:inline-flex;flex:none;justify-content:center;align-items:center;position:relative;overflow:visible;background:linear-gradient(112deg,#fffef2,#f4eedc);border-radius:calc(var(--size)*.115);color:#142724;box-shadow:inset 0 1px 0 white,inset 0 0 0 1px #907b5438,0 calc(var(--size)*.077) #cdc6ae,0 calc(var(--size)*.12) #7c907d,0 calc(var(--size)*.15) calc(var(--size)*.11) #031d1abe;vertical-align:middle;user-select:none;transition:transform .14s,filter .14s}
+.tile svg{width:97%;height:97%;pointer-events:none}.tile.back{border-radius:calc(var(--size)*.145);background:linear-gradient(133deg,#8ecbb4,#4d9e8a 64%,#398475);box-shadow:inset 0 0 0 1px #c5f8d281,inset 0 0 0 3px #568f8059,0 calc(var(--size)*.11) #e8e4d1,0 calc(var(--size)*.17) #a09f87,0 5px 5px #05261ba6}
+.tile.back:after{content:"";width:64%;height:73%;border:1px solid #dcffdf45;border-radius:2px}
+.tile.latest{outline:2px solid var(--gold);outline-offset:1px;z-index:2;filter:brightness(1.04)}
+@media(hover:hover){button.tile:not(:disabled):hover{transform:translateY(-5px);filter:brightness(1.05)}}
+.op{display:flex;align-items:center;position:absolute;gap:10px}.hiddenHand{--size:min(3cqw,4.12cqh);gap:7px}
+.player{font-size:.94rem;white-space:nowrap;line-height:1.3;gap:9px}.pname{font-weight:600;gap:5px}.pname>span{display:inline-block;max-width:min(8.7cqw,7em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.homebar .pname>span{max-width:14cqw}.pname em{font-size:.78rem;line-height:1.35;font-style:normal;border:1px solid #dcd7ad5c;border-radius:4px;padding:0 3px;color:#f1dfae}.subscore{color:#e4eedf;font-size:.87rem;margin-top:3px}.subscore small{margin-left:7px;color:#ebdaba;font-size:.78rem}
+.portrait{display:inline-flex;overflow:hidden;flex-shrink:0;width:41px;height:41px;border-radius:50%;border:2px solid #d4dfc570;box-shadow:0 2px 5px #00211d55}.portrait svg{width:100%}.active .portrait{outline:2px solid var(--gold);outline-offset:2px}.active .pname em{background:var(--gold);color:#234533}
+.op2{top:3.6%;left:50%;transform:translateX(-50%);flex-direction:column;gap:1.35cqh}.op1,.op3{top:44%;width:17%;justify-content:center}.op3{left:1%}.op1{right:1%}.op1 .player,.op3 .player{position:absolute;top:-29cqh;flex-direction:column;gap:5px;text-align:center}.op1 .hiddenHand,.op3 .hiddenHand{position:absolute;--size:min(2.95cqw,3.55cqh);transform:rotate(-90deg);top:3.5cqh}.op3 .hiddenHand{transform:rotate(90deg)}
+.center{position:absolute;left:50%;top:46%;--comp:min(12.8cqw,15.2cqh);--small:min(2.84cqw,3.32cqh)}
+.compass{position:absolute;transform:translate(-50%,-50%);width:var(--comp);height:var(--comp);background:linear-gradient(140deg,#183c37,#092c29);border-radius:20%;box-shadow:0 4px 0 #092620,0 7px 16px #04231f8a,inset 0 0 0 1px #e6ce9166,inset 0 0 0 4px #0c302b;display:grid;place-items:center}
+.compass>div{width:59%;height:59%;display:grid;place-content:center;text-align:center;border-radius:50%;border:1px solid #799e8566;background:#092d29;line-height:1.15;box-shadow:inset 0 1px 4px #0004}
+.compass strong{color:#ffe6a5;font:600 calc(var(--comp)*.245)/1.12 Georgia,serif}.compass small{font-size:clamp(10px,calc(var(--comp)*.107),14px)}
+.dir{position:absolute;font:bold clamp(11px,calc(var(--comp)*.14),18px) var(--serif);color:#a7c7b9}.d0{bottom:2.6%}.d2{top:3%}.d1{right:4%}.d3{left:4%}.lit{color:var(--gold);text-shadow:0 0 8px #f9cc60}
+.river{--size:var(--small);position:absolute;display:grid;grid-template-columns:repeat(6,var(--size));gap:calc(var(--size)*.15) calc(var(--size)*.06);width:max-content;transform-origin:top center;--offset:calc(var(--comp)*.5 + 1.6cqh)}
+.r0{transform:translate(-50%,var(--offset))}.r1{transform:translateX(-50%) rotate(-90deg) translateY(calc(var(--offset) + 2.2cqw))}.r2{transform:translateX(-50%) rotate(180deg) translateY(var(--offset))}.r3{transform:translateX(-50%) rotate(90deg) translateY(calc(var(--offset) + 2.2cqw))}
+.river:has(:nth-child(19)){--size:min(2.35cqw,2.7cqh)}.river:has(:nth-child(25)){--size:min(2cqw,2.1cqh)}
+.homebar{position:absolute;bottom:calc(7.9cqh + min(8.1cqw,11cqh));left:4.7%;right:4.7%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rightActions{justify-content:flex-end;flex-wrap:wrap;gap:5px}.rightActions .btn{background-color:#173f34;padding:8px 14px;color:#fff4d8}.rightActions .light{background-color:var(--mint);color:#102f28}.rightActions .gold{color:#3f2a0f;min-width:80px}.rightActions .btn:disabled{opacity:.65}
+.turnhint{color:#ffe5a7;position:absolute;left:50%;transform:translateX(-50%);font-weight:550;letter-spacing:.04em;white-space:nowrap;font-size:.94rem}.turnhint i{display:inline-block;background:var(--gold);border-radius:50%;width:7px;height:7px;vertical-align:middle;margin:0 9px 2px 0;box-shadow:0 0 0 4px #ffdb7a1a}
+.homebar:has(.rightActions .btn:nth-child(2)) .turnhint{position:static;transform:none;font-size:.85rem}
+.rack{--size:min(5.96cqw,8.15cqh);position:absolute;left:2%;right:2%;bottom:4.4cqh;gap:1.15cqw;align-items:flex-end}.meld{--size:min(4.05cqw,6.1cqh)}.rack .draw{margin-left:1cqw}.tile.selected,.tile.selected:not(:disabled):hover{transform:translateY(-18%);box-shadow:0 0 0 2px var(--gold),0 6px #e9b957,0 9px 8px #123e38}
+.suggest:before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:7px solid var(--gold);filter:drop-shadow(0 1px 2px #233)}
+.analysis{display:grid;gap:16px;grid-template-rows:auto minmax(150px,1fr);height:clamp(646px,calc(100dvh - 129px),996px);min-width:0}
+.coach,.feed,.sheet,dialog{background:linear-gradient(140deg,#152f2f,#102525);border:1px solid #315049;border-radius:18px;padding:20px;box-shadow:0 5px 20px #0001;min-width:0}
+.switch{background:#52706a;border-radius:30px;width:36px;height:20px;display:flex;align-items:center;padding:3px}.switch:after{content:"";width:14px;height:14px;background:#d9ebe4;border-radius:50%}.switch.on{background:var(--mint);justify-content:flex-end}.switch.on:after{background:#164c3c}
+.metrics{display:grid;grid-template-columns:43% 57%;margin:22px 0 16px}.metrics>div{display:grid;gap:4px}.metrics>div+div{padding-left:18px;border-left:1px solid var(--edge)}.metrics span,.recommend span,.subhead{color:#b4ccc3;font-size:.88rem}.metrics strong{color:#f2f6ec;font-size:1.45rem;font-weight:550}.metrics strong small{font-size:.82rem}.metrics>div:first-child strong{color:var(--mint)}
+.recommend{display:flex;align-items:center;gap:14px;border:1px solid #e6c47b36;border-radius:12px;background:linear-gradient(105deg,#9272372b,#ab9b610b);padding:14px;--size:38px}.recommend div{display:grid;gap:2px}.recommend b,.recommend .btn{color:var(--gold)}.recommend b{font-size:1.18rem}.recommend .btn{margin-left:auto;border-color:#e6c47b4d}
+.coach .subhead{margin:16px 0 9px}.outs,.waits{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start}.outs{--size:29px}.out,.waits>div,.groups label,.calrack button:not(.tile){display:grid;justify-items:center;gap:7px}.out small{font-size:.78rem}.out.notready small{color:#ffb481}.variants{margin:12px 0}.variants summary{font-size:.93rem;color:var(--mint)}.btn.extra{width:32px;height:37px;font-size:.8rem;padding:0}.feed{overflow:hidden;display:flex;flex-direction:column}.events{overflow:auto;scrollbar-width:thin;margin-top:10px}.event{min-height:43px;--size:21px;font-size:.9rem;color:var(--faint);border-top:1px solid #ffffff0d}.event b{min-width:3.6em;color:#dfece4;font-weight:500}.dot{width:7px;height:7px;border-radius:10px;background:#eecd85}.dot1{background:#83d5ae}.dot2{background:#8caddb}.dot3{background:#efa592}.event .tile{margin-left:auto;margin-right:6px}.quiet{padding:18px 0}.winning{font-size:1.35rem;margin-top:20px;color:var(--gold)}
+
+.wrap{max-width:1180px;margin:auto}.titlebar{margin:12px 0 24px}.cols{display:grid;grid-template-columns:1.26fr 1fr;gap:20px;align-items:start}.sheet{padding:25px}.palette{display:grid;margin:20px auto;gap:10px;--size:clamp(32px,4.4vw,55px)}.palette .tile:disabled{opacity:.38}.calrack{min-height:84px;gap:5px;flex-wrap:wrap;border:1px dashed #80ab9773;background:#061b1966;border-radius:10px;margin:9px 0 18px;font-size:.88rem;color:var(--faint);--size:clamp(21px,2.4vw,33px);padding:10px 6px}
+.opts{gap:14px;font-size:.91rem;margin:14px 0 0}.opts label,.field{display:flex;align-items:center;gap:6px;cursor:pointer}.opts label:has(input:disabled){opacity:.5}input,select{background:#0b211f;color:#f7f6e8;border:1px solid #45655d;padding:9px 12px;min-width:0;border-radius:8px;max-width:100%}input[type=checkbox]{width:17px;height:17px;accent-color:var(--mint);margin:0}select{appearance:none;padding-right:24px;background:#0b211f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M1 2L6 7L11 2' fill='none' stroke='%23a5c1b9' stroke-width='2'/%3E%3C/svg%3E") right 8px center no-repeat}
+.empty{padding:9% 0;text-align:center;color:var(--faint)}.empty h3,.empty .row{justify-content:center}.empty .row{margin-top:22px}.empty .btn{margin-top:10px}.emptytile .icon{width:50px;height:50px;margin:22px 0;color:#91c5b0}.calcresult h2,.scoreRow{margin:20px 0 12px}.scoreRow b{font-size:1.8rem;color:var(--gold)}.groups{flex-wrap:wrap;gap:12px;--size:30px;justify-content:flex-start}.groups .tiles{flex-wrap:wrap;row-gap:7px}.fans{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.fans button{background:#203f39;padding:5px 10px;border:1px solid #35534b;border-radius:7px;font-size:.9rem}.fans strong{color:var(--gold);margin-left:4px}.waits{gap:16px;--size:40px}.waits small{line-height:1}.optionrow{border-top:1px solid var(--edge);margin-top:12px;padding:12px 0}.optionrow .outs{margin-top:12px}.optionrow .push{font-size:.87rem;color:var(--faint)}
+.filters{margin:20px 0}.filters .btn{padding:6px 11px}#fanlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}details{border-radius:11px;background:#ffffff06;border:1px solid #38534b;overflow:hidden}summary{cursor:pointer;list-style:none;padding:14px;display:flex;align-items:center;gap:16px}summary::-webkit-details-marker{display:none}summary span{color:var(--gold);min-width:3.3em;font-size:.89rem}summary:after{content:"＋";margin-left:auto;color:var(--mint)}details[open] summary:after{content:"−"}details p,details .events{margin:0 14px 16px}footer{margin-top:22px}.quiz{max-width:800px;margin:auto}.quiz h2{margin:22px 0}.quiz .groups{--size:min(4vw,39px);justify-content:center;padding:20px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}.answers button{font-size:1.12rem;padding:16px}.answers .light:disabled,.answers .bad:disabled{opacity:1}.bad{background:#713e34}
+.stats{justify-content:space-evenly;padding:16px 0 30px;font-size:1.45rem}.record,.ranking>div{display:grid;grid-template-columns:2fr 1.3fr .8fr;text-align:left;width:100%;padding:16px 5px;align-items:center;border-top:1px solid var(--edge)}.record>span:last-child,.ranking>div>*:last-child{text-align:right}.record small{display:block;margin-top:3px}.record:hover{background:#ffffff08}.ranking{margin-top:12px}.ranking>div{padding:10px 2px;grid-template-columns:1.8fr 1fr 1fr}.ranking>div:first-child{color:var(--faint);border:0;font-size:.9rem}
+dialog{color:inherit;width:min(94vw,570px);max-height:88dvh;overflow:auto;padding:0;box-shadow:0 20px 120px #010f0f9e;scrollbar-width:thin}dialog::backdrop{background:#031011af;backdrop-filter:blur(5px)}.modalhead{position:sticky;z-index:5;top:0;background:#163331;padding:16px 24px;border-bottom:1px solid var(--edge)}.modalbody{padding:20px 24px 24px}.modalbody>p:first-child{margin-top:0}.field{margin-bottom:20px;justify-content:space-between}.codeInput{width:45%;text-transform:uppercase;flex:1}.roomcode{font:600 1.7rem monospace;color:var(--gold);letter-spacing:.08em}.players{display:grid;gap:8px;margin:20px 0}.players>div>span:last-child{margin-left:auto;color:var(--faint);font-size:.87rem}#toast{position:fixed;opacity:0;pointer-events:none;z-index:9000;bottom:15%;left:50%;transform:translate(-50%,10px);background:#eff8ed;color:#173c36;padding:10px 18px;border-radius:9px;transition:.2s;box-shadow:0 6px 25px #06141e40;max-width:85vw;width:max-content}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1450px){.analysis{gap:20px}.coach,.feed{padding:24px}.outs{--size:33px}.event{min-height:50px}.player{font-size:1.05rem}.portrait{width:47px;height:47px}.recommend{--size:44px}}
+@media(max-width:1150px){#head{padding:0 2%;height:66px}.brand>span:last-child{display:none}nav{gap:4px}nav .btn{padding:0 11px}main{width:96%;padding:14px 0}.play{gap:14px}.coach,.feed{padding:16px}.op1 .player,.op3 .player{top:-30cqh}.player{font-size:.86rem}.portrait{width:35px;height:35px}.homebar{left:4%;right:4%}.rightActions .btn{padding:7px 10px}.groups{--size:26px}.modes .btn{padding:6px 11px}.sheet{padding:18px}}
+@media(max-width:940px){
+ .play{display:block;max-width:810px}.analysis{height:auto;grid-template-columns:1.3fr 1fr;grid-template-rows:auto;margin-top:15px}.felt{height:clamp(545px,74dvh,740px)}.feed{max-height:420px}.cols{grid-template-columns:1fr}.palette{--size:min(7vw,56px)}.calrack{--size:min(4.5vw,36px)}#fanlist{grid-template-columns:1fr 1fr}
+ #head{grid-template-columns:auto 1fr auto}nav{justify-content:center}nav .btn{padding:0 8px;font-size:.89rem}.toolbar{gap:0}.toolbar .invite{margin-left:2px;padding:7px 10px}.brand{gap:8px}
+}
+@media(max-width:740px){
+ #head{height:auto;display:flex;flex-wrap:wrap;justify-content:space-between;padding:10px 3% 0}.brand b{font-size:1.35rem}.mark{width:25px;height:32px}.brand>span:last-child{display:block;font-size:.77rem;padding-left:9px;letter-spacing:0}.toolbar .btn{min-height:33px;font-size:.84rem}.toolbar .icon{width:17px}.toolbar .square{width:32px}
+ nav{order:3;flex:1 0 100%;height:46px;margin-top:5px;justify-content:space-around}nav .btn{gap:5px;padding:0 3px}nav .icon{width:16px;height:16px}nav .current:after{inset:auto 0 -1px}
+ main{padding-top:6px;width:96%}.analysis{display:block;margin-top:10px}.feed{margin-top:10px}.tableTop{height:38px;margin-bottom:5px}.tableTop .row{gap:5px}.tableTop .ghost{padding-left:0}.tableTop b{font-size:1.07rem}.modeTag,.tableTop .btn{font-size:.8rem}.tableTop .icon{width:16px}.stake{display:none}
+ .felt{height:clamp(435px,65dvh,590px);border-radius:17px}.ornament{inset:10px}.hiddenHand{--size:4.55cqw}.op2{top:3.9%;gap:7px}.op2 .portrait,.homebar .portrait{width:29px;height:29px}.op2 .player,.homebar .player{gap:6px}.player{font-size:.79rem;line-height:1.2}.subscore,.subscore small{font-size:.74rem}.pname em{font-size:.67rem}
+ .op1 .player,.op3 .player{top:-24cqh;gap:3px}.op1 .hiddenHand,.op3 .hiddenHand{--size:min(4.2cqw,3.8cqh);top:7cqh}.op1 .portrait,.op3 .portrait{width:28px;height:28px}.pname>span{max-width:12cqw}.op1 .pname,.op3 .pname{max-width:19cqw;overflow:hidden}.op1{right:.9%}.op3{left:.9%}
+ .center{--comp:16cqw;--small:min(3.88cqw,3.4cqh);top:47%}.river:has(:nth-child(19)){--size:min(3.5cqw,2.8cqh)}.river:has(:nth-child(25)){--size:min(3cqw,2.25cqh)}
+ .compass small{display:none}.dir{font-size:calc(var(--comp)*.15)}.compass strong{font-size:calc(var(--comp)*.29)}
+ .rack{--size:6cqw;bottom:5cqh;gap:.8cqw}.meld{--size:4.3cqw}.homebar{bottom:calc(8.7cqw + 8.5cqh);left:5%;right:5%}.turnhint{font-size:.79rem;letter-spacing:0}.homebar:has(.rightActions .btn:nth-child(2)) .turnhint{position:absolute;top:-26px;left:auto;right:0;font-size:.78rem}
+ .rightActions{gap:4px;max-width:72%}.rightActions .btn{min-height:33px;padding:5px 9px;font-size:.8rem}.rightActions .gold{min-width:60px}.turnhint i{margin-right:5px;width:5px;height:5px}.recommend{--size:32px;gap:12px;padding:9px 13px}.recommend div{display:flex;align-items:center;gap:14px}.metrics{margin:16px 0 12px}.metrics strong{font-size:1.19rem}.coach .subhead{margin-top:10px}
+ .titlebar{margin:14px 0}.titlebar h1{font-size:1.3rem}.titlebar .btn{font-size:.82rem;padding:6px 10px}.titlebar>.row{gap:5px}.sheet{padding:15px}.palette{--size:min(8.85vw,51px);gap:8px}.modes{gap:5px}.modes .btn{padding:6px 9px;font-size:.83rem;min-height:36px}.modes .square{width:28px}.opts{gap:10px;font-size:.84rem}.opts label{gap:4px}.opts select{padding-left:6px}.calrack{--size:6.4vw;gap:7px 3px;min-height:68px}.filters{gap:6px}.filters .btn{font-size:.82rem}.sheet input.push{width:100%}#fanlist{grid-template-columns:1fr}.stats{font-size:1.2rem}.record{font-size:.87rem}.record small{font-size:.72rem}.modalbody,.modalhead{padding:16px}.modalhead h2{font-size:1.08rem}.modalbody .btn{padding:8px 11px}.groups,.quiz .groups{--size:min(6.6vw,32px)}.optionrow .row{font-size:.9rem}
+}
+@media(max-width:420px){.brand>span:last-child,nav .icon{display:none}.homebar .portrait{display:none}.turnhint{font-size:.75rem}.rightActions .btn{padding:5px 7px}.homebar:has(.rightActions .btn:nth-child(3)) .player{display:none}.rightActions:has(.btn:nth-child(3)){max-width:100%;margin-left:auto}.op1 .pname,.op3 .pname{font-size:.7rem;gap:2px}.opts{gap:9px}.modes{gap:4px}.modes .btn{padding:4px 7px}.modeTag{max-width:40vw;overflow:hidden;white-space:nowrap}.tableTop .divider{margin:0 2px}.rightActions:has(.btn:nth-child(2)) .turnhint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* Opening table */
+.welcome{display:grid;place-items:center}
+.welcome .ornament:after{top:50%;width:min(63cqw,68cqh);border-color:#e4cc892b;box-shadow:0 0 0 5px #213f3706,0 0 0 6px #f4dea517,0 0 0 22px #ffffff03}
+.walls{position:absolute;inset:0;pointer-events:none;--size:min(3.35cqw,3.8cqh)}
+.wall{position:absolute;left:50%;top:50%}
+.wallrow{gap:calc(var(--size)*.075);position:absolute}
+.wall .tile.back{background:linear-gradient(145deg,#79bda4,#317d67);box-shadow:inset 0 1px 1px #bdeed8aa,inset 0 0 0 2px #6bba9d91,0 calc(var(--size)*.12) #e8e4d1,0 calc(var(--size)*.2) #98a58a,0 calc(var(--size)*.33) #356f5f,0 calc(var(--size)*.43) #cfceb0,0 calc(var(--size)*.6) calc(var(--size)*.3) #00201db0}
+.wall0{top:88%}.wall1{left:91%;transform:rotate(-90deg)}.wall2{top:12%;transform:rotate(180deg)}.wall3{left:9%;transform:rotate(90deg)}
+.wallrow{width:max-content;transform:translate(-50%,-50%)}
+.welcome-center{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.hero-tiles{--size:min(9.1cqw,11.8cqh);display:flex;margin:0 0 3.9cqh;filter:drop-shadow(0 10px 12px #09241e66)}
+.hero-tiles .tile:first-child{transform:translate(12%,12%) rotate(-17deg)}
+.hero-tiles .tile:nth-child(2){z-index:2;transform:translateY(-3%)}
+.hero-tiles .tile:last-child{transform:translate(-12%,12%) rotate(17deg)}
+.welcome h1{color:#fff3d4;font-weight:800;font-size:clamp(2rem,min(6cqw,7.4cqh),4rem);text-shadow:0 2px 6px #071a13a8;letter-spacing:.13em;text-indent:.13em}
+.welcome-caption{color:#deecda;font-size:clamp(.85rem,2.4cqh,1.05rem);letter-spacing:.2em;margin:.8cqh 0 3.6cqh;display:flex;align-items:center;gap:14px}
+.welcome-caption:before,.welcome-caption:after{content:'';width:4cqw;height:1px;background:#d9ce8e7d}
+.btn.start-game{font-size:clamp(1.05rem,2.7cqh,1.31rem);letter-spacing:.12em;border-radius:14px;padding:12px 40px;line-height:1.55;border:1px solid #ffe3a2;box-shadow:0 4px #b5874a,0 9px 16px #0428207d;gap:11px}
+.start-game svg{width:17px;height:17px}
+.welcome-center small{color:#c4dfd1;margin-top:2.4cqh;letter-spacing:.1em}
+.opening{display:grid;gap:16px;align-content:start}
+.opening .coach{padding:clamp(17px,1.6vw,26px)}
+.touch-example{display:flex;align-items:center;justify-content:center;gap:5px;--size:39px;border-radius:12px;background:#081e1b90;padding:26px 0 19px;margin:20px 0}
+.intro-pair h3{font-weight:550;font-size:1rem}
+.opening p,.guide-foot{line-height:1.75;color:#b9d1c7;font-size:.92rem;margin:10px 0 0}
+.guide-foot{border-top:1px solid #ffffff16;padding-top:12px}
+.demo-row{display:flex;align-items:center;gap:14px;margin:21px 0 15px;--size:38px}
+.demo-row small{display:block;margin-top:4px}
+.example .btn{margin-top:16px}
+.hand-slot{position:relative;display:flex;flex:none;width:var(--size);aspect-ratio:.747;align-items:flex-end;justify-content:center;border-radius:6px;overflow:visible;user-select:none;touch-action:manipulation}
+.hand-slot.keep:before{content:'';position:absolute;top:calc(112% + 3px);width:56%;height:3px;background:var(--mint);border-radius:8px;box-shadow:0 1px 5px #082a23}
+.plan-key{display:flex;align-items:center;justify-content:space-between;font-size:.81rem;color:var(--mint);margin-top:5px}
+.hand-slot:disabled{opacity:1}.hand-slot>.tile{pointer-events:auto}
+.hand-slot:after{position:absolute;content:'';inset:-1% -2% -10%;z-index:2}
+.hand-slot[aria-pressed=true]:after{inset:-18% -2% -10%}
+.hand-slot[aria-pressed=true] .suggest:before{display:none}
+@media(hover:hover){.hand-slot:hover:enabled .tile:not(.selected){transform:translateY(-5%);filter:brightness(1.04)}}
+.starting .rightActions .btn.skip{color:#fff2c9;background:#123d32;border-color:#a1c8b58c}
+.starting .standing .tile{transition:none}
+.analysis{height:auto;max-height:none;min-height:0;grid-template-rows:auto auto}.analysis .feed{max-height:308px}
+.tableTop .btn.plan-shortcut{font-size:.84rem;min-height:30px;padding:4px 10px;color:var(--mint);border-color:#87e2bc55;background:#87e2bc0d}
+@media(max-width:740px){
+ .tableTop:has(.plan-shortcut) .modeTag{display:none}
+ .tableTop .btn.plan-shortcut{font-size:.8rem;padding:4px 7px}
+}
+@media(max-width:380px){.tableTop:has(.plan-shortcut) .divider,.tableTop:has(.plan-shortcut) .square{display:none}.tableTop:has(.plan-shortcut) .ghost{padding-right:3px}}
+.directions{border-top:1px solid #ffffff1a;margin-top:12px;padding-top:4px}
+.coach .directions .subhead{margin:4px 0 5px;color:#edfaf0}
+.dir-row{display:grid;grid-template-columns:max-content auto;text-align:left;width:100%;align-items:center;gap:8px;line-height:1.5;padding:8px 0;font-size:.9rem;border-bottom:1px solid #ffffff0b}
+.dir-row:hover,.dir-row.tracking{color:var(--gold)}.dir-row small{font-size:.8rem}
+.dir-row>span>small{color:var(--gold);margin-left:3px}
+.dir-row>small{text-align:right;overflow-wrap:anywhere}
+.dir-row .icon{width:14px;margin-right:2px;color:var(--mint)}
+.path-block,.call-breakdown{border-top:1px solid var(--edge);margin-top:15px;padding-top:15px}
+.path-block p{margin:10px 0;color:#ccded6;font-size:.93rem}
+.path-block .row{gap:8px;flex-wrap:wrap}
+.tileline{display:flex;align-items:center;gap:6px;margin:12px 0 14px;--size:clamp(20px,5vw,28px)}
+.tileline>small{flex:0 0 60px}.tileline .tiles,.sample-hand .tiles{flex-wrap:wrap;justify-content:flex-start;row-gap:7px}
+.sample-hand{--size:clamp(18px,5.4vw,32px);padding:4px 0 10px}
+.proof-line{font-size:.875rem;line-height:1.55;color:var(--mint);margin-top:7px}
+.route-bottom{color:var(--gold);font-size:.92rem;margin-top:8px}
+.callpanel .subhead{margin-top:8px}
+.call-item,.call-btn{--tone:var(--gold);--shade:#a9813618}.call-item.yes,.call-btn.yes{--tone:#8bf2bf;--shade:#398e612b}.call-item.no,.call-btn.no{--tone:#ffb397;--shade:#bf624521}
+.call-item{border-radius:8px;padding:9px 12px;background:var(--shade);margin:7px 0}
+.call-item>div{display:flex;justify-content:space-between;align-items:center;font-size:.93rem;gap:8px}
+.call-item strong{color:var(--tone);font-size:.86rem}
+.call-item p,.base-line{font-size:.87rem;line-height:1.55;color:#cee1d7;margin:4px 0 0}
+.base-line{margin-top:12px}
+.rightActions .btn.call-btn{display:grid;gap:2px;padding:6px 12px;min-width:61px;line-height:1.2;background:linear-gradient(var(--shade),var(--shade)),#0b312b;border:1px solid var(--tone);color:#fff6e5}
+.rightActions .btn.call-btn:hover{filter:brightness(1.19)}
+.rightActions .btn.call-btn small{font-size:.77rem;color:var(--tone)}
+.with-calls .turnhint{position:static;transform:none;white-space:normal;line-height:1.3}
+.with-calls{z-index:2}
+.call-link{padding:3px 4px;cursor:pointer}.call-link u{white-space:nowrap;color:var(--mint);text-underline-offset:3px}
+.dir-empty{font-size:.875rem;line-height:1.55;color:#b9d1c7;margin:.5rem 0 0}
+.chance-grid{display:grid;grid-template-columns:1.3fr repeat(2,1fr);align-items:center;gap:5px 8px;line-height:1.6;font-size:.91rem;padding:10px;background:#0002;border-radius:9px;text-align:center}
+.kong-grid{grid-template-columns:1.35fr 1fr 1fr 1.3fr}.chance-grid b{text-align:left}.chance-grid span:not([class]){color:var(--faint);font-size:.82rem}
+.risk-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@container(max-width:850px){
+ .homebar.with-calls{gap:4px;left:3%;right:3%}
+ .homebar.with-calls .player{display:none}
+ .homebar.with-calls .rightActions{max-width:100%;gap:4px}
+ .homebar.with-calls .btn.call-btn{min-width:0;padding:5px 9px}
+}
+@media(max-width:940px){
+ .opening{grid-template-columns:1fr 1fr;margin-top:14px;gap:12px}
+ .analysis{grid-template-rows:auto}
+ .explaining .coach{grid-column:1/-1}
+ .explaining .feed{display:none}
+ .callpanel{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+ .callpanel .subhead,.callpanel .winning,.callpanel .base-line,.callpanel>.btn{grid-column:1/-1}.callpanel .call-item{margin:0}
+}
+@media(max-width:740px){
+ .opening{display:flex;flex-direction:column;margin-top:10px}
+ .opening .coach{padding:15px}
+ .hero-tiles{--size:min(13cqw,11.5cqh)}.wall1{left:92%}.wall3{left:8%}.walls{--size:min(4.6cqw,3.6cqh)}
+ .welcome .ornament:after{width:75cqw}
+ .wall2{top:10%}.wall0{top:89%}
+ .welcome .start-game{padding:10px 26px}
+ .welcome-center small{margin-top:3cqh}
+ .intro-pair{display:flow-root;margin-top:12px}
+ .intro-pair .touch-example{float:right;--size:25px;margin:2px 0 0 12px;padding:13px 10px;gap:3px}
+ .intro-pair p,.guide-foot,.opening p{font-size:.86rem}
+ .homebar.with-calls{justify-content:center}
+ .homebar.with-calls .rightActions{max-width:100%;gap:4px}
+ .homebar.with-calls .rightActions .btn{font-size:.81rem;padding:6px 8px;min-width:0}
+ .homebar.with-calls .turnhint,.homebar.with-calls:has(.rightActions .btn:nth-child(2)) .turnhint{position:absolute;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;top:-25px;text-shadow:0 2px 3px #072820}
+ .with-calls .rightActions .btn.call-btn small{font-size:.74rem}
+ .callpanel{display:block}.callpanel .call-item{margin:8px 0}
+ .explaining .coach{padding:14px}.explaining .panelHead{margin-bottom:5px}
+ .chance-grid{padding:8px 5px;font-size:.85rem;gap:4px}
+ .dir-row>small,.dir-row small{font-size:.85rem}
+ .path-block .btn{padding:6px 10px}
+}
+@media(max-width:420px){.path-block .badge{font-size:.72rem;padding:3px 4px}.path-block h3{font-size:1rem}.path-block .row{gap:5px}.path-block .btn.small{font-size:.8rem}.homebar.with-calls .rightActions .btn{padding:6px}.homebar.with-calls{left:2%;right:2%}}
+
+/* Only the opening hand moves. Each tile stays in its own final slot. */
+.felt.tf-dealing :is(.op, .rack) { z-index: 3; pointer-events: none; }
+.felt.tf-dealing .homebar { z-index: 4; }
+.felt.tf-dealing .tf-deal-card {
+  --tf-turn: 0deg;
+  --tf-scale: .88;
+  transition: none;
+  pointer-events: none;
+  animation: tf-flight 408ms linear var(--tf-delay, 0ms) both;
+}
+.felt.tf-dealing .standing .tf-deal-card {
+  --tf-turn: 180deg;
+  --tf-scale: .55;
+}
+.felt.tf-dealing .standing .tf-deal-card::before { display: none; }
+/* The back disappears edge-on, as the tile turns towards the player. */
+.felt.tf-dealing .standing .tf-deal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(133deg, #93d6bd, #439883 64%, #347963);
+  box-shadow: inset 0 0 0 1px #e2ffe193, inset 0 0 0 4px #407f71b8, inset 0 0 0 5px #c2f4d36b;
+  animation: tf-face 408ms step-end var(--tf-delay, 0ms) both;
+}
+.felt.tf-dealing .compass::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  border: 1px solid #efdb93;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: tf-round 400ms ease-out 5 both;
+}
+@keyframes tf-flight {
+  0% {
+    opacity: 0;
+    transform: perspective(520px) translate3d(var(--tf-x), var(--tf-y), 0) rotateZ(var(--tf-tilt)) rotateY(var(--tf-turn)) scale(var(--tf-scale));
+    animation-timing-function: cubic-bezier(.26,.12,.43,1);
+  }
+  10% { opacity: 1; }
+  54% {
+    transform: perspective(520px) translate3d(calc(var(--tf-x) * .2), calc(var(--tf-y) * .2 - 9px), 20px) rotateZ(calc(var(--tf-tilt) * .28)) rotateY(calc(var(--tf-turn) * .5)) scale(.97);
+    animation-timing-function: cubic-bezier(.22,.6,.35,1);
+  }
+  86% {
+    transform: perspective(520px) translate3d(0, 1px, 0) rotateZ(0deg) rotateY(0deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(520px) translate3d(0,0,0) rotateZ(0deg) rotateY(0deg) scale(1);
+  }
+}
+@keyframes tf-face {
+  0% { opacity: 1; }
+  54%, 100% { opacity: 0; }
+}
+@keyframes tf-round {
+  from { transform: scale(.85); opacity: .46; }
+  to { transform: scale(1.62); opacity: 0; }
+}
+@keyframes tf-appear { from { opacity: 0; } to { opacity: 1; } }
+.felt.tf-dealing.tf-quiet .tf-deal-card { animation: tf-appear 150ms ease-out both; }
+.felt.tf-dealing.tf-quiet .standing .tf-deal-card::after,
+.felt.tf-dealing.tf-quiet .compass::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .felt.tf-dealing .tf-deal-card { animation: tf-appear 150ms ease-out both; }
+  .felt.tf-dealing .standing .tf-deal-card::after,
+  .felt.tf-dealing .compass::after { display: none; }
+}
+</style><style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}</style></head>
+<body><header><div id="head"></div></header><main id="content"></main><dialog id="modal"></dialog><div role="status" id="toast"></div><noscript>请用浏览器打开并启用 JavaScript。</noscript>
+<script>(function(){
+'use strict';
+const seq=n=>Array.from({length:n},(_,i)=>i), ids=seq(34), wind='东南西北', num='一二三四五六七八九';
+const suit=t=>Math.floor(t/9), rank=t=>t%9+1, tileName=t=>t<0?'暗牌':t<27?num[t%9]+'万筒条'[suit(t)]:['东风','南风','西风','北风','红中','发财','白板'][t-27];
+function counts(h){let c=Array(34).fill(0);for(let t of h)c[t]++;return c}
+const sorted=a=>[...a].sort((a,b)=>a-b),unique=a=>[...new Set(a)],remove=(h,t)=>{let a=h.slice(),i=a.indexOf(t);if(i<0)throw Error('手牌中没有这张牌');a.splice(i,1);return a};
+const sets=(t,k)=>k==='吃'||k==='顺'?[t,t+1,t+2]:Array(k.endsWith('杠')?4:k==='将'?2:3).fill(t);
+const group=(t,k)=>({t,k,a:sets(t,k)}), packs=m=>m.flatMap(g=>g.a), kong=g=>g.k.endsWith('杠'), chow=g=>g.k==='吃'||g.k==='顺', openSet=g=>['吃','碰','明杠'].includes(g.k);
+const orphans=[0,8,9,17,18,26,27,28,29,30,31,32,33],knits=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.flatMap((s,i)=>[0,3,6].map(x=>s*9+i+x)));
+const guide={};
+function define(n,str){for(let row of str.trim().split('|')){let [k,d]=row.split(' ');guide[k]={n,d}}}
+define(88,'大四喜 东南西北各一刻或杠，不再算风刻和碰碰和。|大三元 中、发、白各成刻或杠，箭刻不重复计。|绿一色 只用二三四六八条和发财，可以没有发财。|九莲宝灯 清一门，听牌前是1112345678999，九面听。|四杠 四组杠与一对将牌，不再计单钓将。|连七对 同一花色连续七个对子，不另计清一色或七对。|十三幺 三门的一九加七种字牌，其中一种作对子。')
+define(64,'清幺九 全部用一、九，各组为刻、杠或对子。|小四喜 三种风刻，余下一种风牌作将。|小三元 两种箭刻，第三种箭牌作将。|字一色 只用风牌和箭牌，可按七对拆牌。|四暗刻 四副暗刻或暗杠，点和补成的刻子不算暗刻。|一色双龙会 一门内两组123、两组789，以55作将。')
+define(48,'一色四同顺 同花色、同起点的四组顺子。|一色四节高 同一花色四副刻子，点数逐一递增。')
+define(32,'一色四步高 同门四个顺子的起点等距递增，每步一或二。|三杠 共三副杠，明暗不限。|混幺九 只使用字牌和序数牌的一、九。')
+define(24,'七对 门清七个对子，同牌四张可作两对。|七星不靠 七种字牌齐全，另七张属于同一组组合龙，无重复。|全双刻 用二四六八的刻、杠与将牌组成。|清一色 全部牌属于同一种数牌，没有字牌。|一色三同顺 同门三个完全相同的顺子。|一色三节高 同门三个连续点数的刻子或杠。|全大 只用七八九。|全中 只用四五六。|全小 只用一二三。')
+define(16,'清龙 一门内有123、456、789三顺。|三色双龙会 两门分别有123和789，第三门的五作将。|一色三步高 同门三顺，起点依次增加一或二。|全带五 每组面子和将都含五。|三同刻 万筒条各有一副同点数刻子或杠。|三暗刻 共三副暗刻或暗杠。')
+define(12,'全不靠 三门按147、258、369分配，搭配字牌，共十四张互异。|组合龙 三门分别凑齐147、258、369，花色可互换。|大于五 只用六至九。|小于五 只用一至四。|三风刻 三种风牌各成刻或杠。')
+define(8,'花龙 三门各贡献一顺，合起来是123、456、789。|推不倒 只用一二三四五八九筒、二四六八九条和白板。|三色三同顺 万筒条各有一组相同点数的顺子。|三色三节高 三门各有一刻，点数连续。|无番和 牌型完整且除花牌外无任何番种。|妙手回春 自摸牌墙最后一张成和，不重复计自摸。|海底捞月 和他人摸完最后一张后打出的牌。|杠上开花 自己开杠后补到的牌正好成和，补花不算。|抢杠和 他家将明刻加杠时，以该张成和，不再算和绝张。')
+define(6,'碰碰和 四副刻子或杠，另有一对将。|混一色 一门数牌搭配字牌。|三色三步高 三门各取一顺，起点逐一递增。|五门齐 万筒条、风牌、箭牌全部出现。|全求人 四副面子都已明露，和他人打出的将牌。|双暗杠 两副暗杠，不另算双暗刻。|双箭刻 两副不同的箭牌刻子或杠。')
+define(4,'全带幺 每副面子和将牌均含一、九或字牌。|不求人 无吃碰明杠，自摸成和。|双明杠 两副明杠，包括加杠。|和绝张 和牌之前同牌已有三张明示。')
+define(2,'箭刻 中发白任一成刻或杠。|圈风刻 与当圈风相同的刻子或杠。|门风刻 与自己座风相同的刻子或杠。|门前清 无吃碰明杠，和别人打出的牌。|平和 四顺搭配数牌将，组合龙可替代三顺。|四归一 同一种牌四张散用于手牌或副露，未开杠。|双同刻 不同花色同点数的两刻。|双暗刻 两副暗刻或暗杠。|暗杠 自己摸齐同牌四张并报杠。|断幺 没有一、九和字牌。')
+define(1,'一般高 两个完全相同的顺子。|喜相逢 不同门的两组同点顺子。|连六 同门两顺首尾相接，组成连续六个点数。|老少副 同门一组123与一组789。|幺九刻 一、九或不另计分的字牌刻子。|明杠 取弃牌开杠，或为已有明刻补第四张。|缺一门 数牌只有两种花色。|无字 全手没有风牌和箭牌。|边张 只听12等3或89等7。|坎张 唯一的听牌在顺子中间。|单钓将 只能等一张牌来配将。|自摸 从牌墙取得和牌。|花牌 每花一分，只在达到八番后加入总分。')
+define(5,'明暗杠 一明杠加一暗杠，按国际麻将联盟补充细则合计五番。')
+// Enumerate every legal decomposition, including competing seven-pair and regular paths.
+function patterns(h,m=[],first=false){
+ let c=counts(h),p=[],n=m.length,types=ids.filter(t=>c[t]),done=()=>first&&p.length;
+ function walk(left,pair,gs,kind,knit){
+  if(done())return;
+  let t=c.findIndex(v=>v>0);
+  if(t<0){if(!left&&pair!=null)p.push({kind,pair,gs:[...m,...gs],knit});return}
+  if(pair==null&&c[t]>=2){c[t]-=2;walk(left,t,gs,kind,knit);c[t]+=2}
+  if(!left)return;
+  if(c[t]>=3){c[t]-=3;walk(left-1,pair,[...gs,group(t,'刻')],kind,knit);c[t]+=3}
+  if(t<27&&rank(t)<=7&&c[t+1]&&c[t+2]){c[t]--;c[t+1]--;c[t+2]--;walk(left-1,pair,[...gs,group(t,'顺')],kind,knit);c[t]++;c[t+1]++;c[t+2]++}
+ }
+ if(!n&&h.length===14){
+  if(orphans.every(t=>c[t])&&types.length===13)p.push({kind:'十三幺'});
+  if(types.every(t=>!(c[t]%2)))p.push({kind:types.length===7&&types[6]<27&&suit(types[0])===suit(types[6])&&types[6]-types[0]===6?'连七对':'七对'});
+  if(types.length===14&&knits.some(k=>types.every(t=>t>=27||k.includes(t))))p.push({kind:types.filter(t=>t>=27).length===7?'七星不靠':'全不靠'});
+ }
+ if(n<=1)for(let k of knits)if(k.every(t=>c[t])){k.forEach(t=>c[t]--);walk(1-n,null,[],'组合龙',k);k.forEach(t=>c[t]++)}
+ walk(4-n,null,[],'基本和型');return p
+}
+function validate(h,m,o,full=true){
+ if(['self','after','rob','last','fourth'].some(k=>k in o&&typeof o[k]!=='boolean'))return '和牌条件格式不合法';
+ if(!Array.isArray(h)||!Array.isArray(m)||m.length>4)return '面子数量有误';
+ for(let g of m)if(!g||!['吃','碰','明杠','暗杠'].includes(g.k)||!Array.isArray(g.a)||!Number.isInteger(g.t)||sets(g.t,g.k).join()!=g.a.join()||(g.k==='吃'&&(g.t>=27||rank(g.t)>7)))return '副露组成不合法';
+ let a=h.concat(packs(m));
+ if(a.some(t=>!Number.isInteger(t)||t<0||t>=34)||counts(a).some(x=>x>4))return '同一种牌最多四张';
+ if(h.length+3*m.length>(full?14:13)||(full&&h.length+3*m.length!==14))return '杠按三张计，和牌须满十四张';
+ if(!Number.isInteger(o.flowers)||o.flowers<0||o.flowers>8)return '花牌数量需在 0 到 8 之间';
+ if(![o.round,o.seat].every(v=>[0,1,2,3].includes(v)))return '风位有误';
+ if(o.after&&(!o.self||!m.some(kong)))return '杠上开花需要先开杠并自摸';
+ if(o.rob&&(o.self||o.after||o.last||o.fourth))return '抢杠和不能与自摸、海底或和绝张同时选择';
+ let t=h.at(-1);
+ if(full&&o.rob&&a.filter(x=>x===t).length>1)return '抢杠和要求其余三张都在他家明刻中';
+ if(full&&o.fourth&&h.slice(0,-1).includes(t))return '和绝张要求另外三张均已明示，立牌中不能留有同牌';
+ return ''
+}
+function combinations(a,n){
+ if(n===0)return [[]];let r=[];for(let i=0;i<=a.length-n;i++)for(let tail of combinations(a.slice(i+1),n-1))r.push([a[i],...tail]);return r
+}
+function sequenceFans(s,pair,add){
+ let four='', hi='', bonus='', max=0;
+ const same=a=>unique(a.map(suit)).length===1, isStep=(a,n)=>a.slice(1).every((v,i)=>v-a[i]===n);
+ const rel=(a,b)=>a===b?'一般高':rank(a)===rank(b)?'喜相逢':suit(a)!==suit(b)?'':Math.abs(a-b)===3?'连六':Math.abs(a-b)===6?'老少副':'';
+ let rs=sorted(s.map(rank));
+ if(s.length===4){
+  if(same(s)){
+   if(rs.join()==='1,1,7,7'&&pair<27&&suit(pair)===suit(s[0])&&rank(pair)===5)four='一色双龙会';
+   else if(isStep(rs,0))four='一色四同顺';
+   else if(isStep(rs,1)||isStep(rs,2))four='一色四步高'
+  }else if(rs.join()==='1,1,7,7'&&unique(s.map(suit)).length===2&&unique(s).length===4&&rank(pair)===5&&!s.map(suit).includes(suit(pair)))four='三色双龙会';
+ }
+ if(four){add(four);return}
+ for(let idx of combinations(seq(s.length),3)){
+  let a=idx.map(i=>s[i]),r=sorted(a.map(rank)),f='';
+  if(same(a))f=isStep(r,0)?'一色三同顺':isStep(r,3)?'清龙':isStep(r,1)||isStep(r,2)?'一色三步高':'';
+  if(unique(a.map(suit)).length===3)f=isStep(r,0)?'三色三同顺':isStep(r,3)?'花龙':isStep(r,1)?'三色三步高':'';
+  if(f){let rem=s.find((x,i)=>!idx.includes(i)),extra=rem===undefined?'':a.map(x=>rel(x,rem)).find(Boolean)||'';
+   let value=guide[f].n+!!extra;if(value>max){hi=f;bonus=extra;max=value}}
+ }
+ if(hi){add(hi);if(bonus)add(bonus);return}
+ // A set cannot be paired twice for the same fan. Do not close a cycle of reused sets.
+ let edges=combinations(seq(s.length),2).map(([i,j])=>[i,j,rel(s[i],s[j])]).filter(e=>e[2]),best=[];
+ function choose(i,a){
+  if(a.length>best.length)best=a;
+  if(a.length>=s.length-1)return;
+  for(let j=i;j<edges.length;j++){
+   let [u,v,f]=edges[j];if(a.some(([x,y,g])=>f===g&&[x,y].some(t=>t===u||t===v)))continue;
+   let line=[u];for(let z=0;z<line.length;z++)for(let [x,y] of a)if(line[z]===x||line[z]===y){let t=line[z]===x?y:x;if(!line.includes(t))line.push(t)}
+   if(!line.includes(v))choose(j+1,[...a,edges[j]])
+  }
+ }choose(0,[]);best.forEach(e=>add(e[2]))
+}
+const exclusions={
+ 大四喜:'三风刻 碰碰和 圈风刻 门风刻',大三元:'双箭刻 箭刻',绿一色:'混一色',
+ 九莲宝灯:'清一色 门前清 不求人 无字',四杠:'三杠 双明杠 双暗杠 明杠 暗杠 碰碰和 单钓将',
+ 连七对:'七对 清一色 门前清 不求人 无字 单钓将',十三幺:'五门齐 混幺九 门前清 不求人 单钓将',
+ 清幺九:'混幺九 碰碰和 全带幺 双同刻 无字 幺九刻',小四喜:'三风刻',小三元:'双箭刻 箭刻',
+ 字一色:'碰碰和 混幺九 全带幺 幺九刻',四暗刻:'碰碰和 门前清 不求人 三暗刻 双暗刻',
+ 一色双龙会:'平和 清一色 无字 七对 一般高 老少副',一色四同顺:'一色三同顺 四归一 一般高 一色三节高',
+ 一色四节高:'一色三节高 一色三同顺 碰碰和',一色四步高:'一色三步高 连六 老少副',
+ 混幺九:'碰碰和 全带幺 幺九刻',七对:'门前清 不求人 单钓将',七星不靠:'全不靠 五门齐 门前清 不求人',
+ 全双刻:'断幺 碰碰和 无字',清一色:'无字',全大:'大于五 无字',全中:'断幺 无字',全小:'小于五 无字',
+ 三色双龙会:'平和 无字 喜相逢 老少副',全带五:'断幺 无字',三同刻:'双同刻',三暗刻:'双暗刻',
+ 全不靠:'五门齐 门前清 不求人',大于五:'无字',小于五:'无字',推不倒:'缺一门',
+ 妙手回春:'自摸',杠上开花:'自摸',抢杠和:'和绝张',全求人:'单钓将',双暗杠:'暗杠 双暗刻',
+ 双箭刻:'箭刻',不求人:'自摸',双明杠:'明杠',平和:'无字',断幺:'无字'
+};
+function score(h,m=[],opt={}){
+ let o={round:0,seat:0,flowers:0,...opt},error=validate(h,m,o),fail=error=>({error,ok:false,base:0,total:0,fans:[],groups:[]});
+ if(error)return fail(error);
+ let ps=patterns(h,m);if(!ps.length)return fail('尚未组成和牌牌型');
+ let w=h.at(-1),pre=h.slice(0,-1),all=h.concat(packs(m)),c=counts(all),kinds=unique(all),suits=unique(all.filter(t=>t<27).map(suit)),hasZi=all.some(t=>t>=27);
+ let single=!ids.some(t=>t!==w&&patterns([...pre,t],m,true).length);
+ let top=null,ways=0,variants=new Map(),allRanks=all.map(rank),ranks=(lo,hi)=>!hasZi&&allRanks.every(v=>lo<=v&&v<=hi);
+ for(let p of ps){
+  let {kind,gs=[],pair,knit}=p,special=!p.gs;
+  let finishes=special?[-1]:gs.map((g,i)=>i>=m.length&&g.a.includes(w)?i:-9).filter(i=>i>=0);
+  if(w===pair)finishes.push(-1);if(knit?.includes(w))finishes.push(-2);
+  for(let finish of finishes){
+   ways++;let fan={},skipped=[],add=(name,n=1)=>{if(n>0)fan[name]=(fan[name]||0)+n};
+   if(kind!=='基本和型')add(kind);
+   if(kind==='全不靠'&&kinds.filter(t=>t<27).length===9)add('组合龙');
+   if(o.last)add(o.self?'妙手回春':'海底捞月');
+   if(o.rob)add('抢杠和');if(o.after)add('杠上开花');if(o.fourth)add('和绝张');
+   let closed=!m.some(openSet);
+   if(o.self)add('自摸');
+   if(all.every(t=>[19,20,21,23,25,32].includes(t)))add('绿一色');
+   if(all.every(t=>[9,10,11,12,13,16,17,19,21,23,25,26,33].includes(t)))add('推不倒');
+   if(!suits.length)add('字一色');
+   if(suits.length===1)add(hasZi?'混一色':'清一色');
+   if(suits.length===2)add('缺一门');
+   if(suits.length===3&&all.some(t=>t>=27&&t<=30)&&all.some(t=>t>30))add('五门齐');
+   if(!hasZi)add('无字');
+   if(all.every(t=>orphans.includes(t)))add(hasZi?'混幺九':'清幺九');
+   if(ranks(7,9))add('全大');if(ranks(4,6))add('全中');if(ranks(1,3))add('全小');
+   if(ranks(6,9))add('大于五');if(ranks(1,4))add('小于五');if(ranks(2,8))add('断幺');
+   add('四归一',c.filter(v=>v===4).length-m.filter(kong).length);
+   if(!special){
+    let s=gs.filter(chow).map(x=>x.t),k=gs.filter(g=>!chow(g)).map(x=>x.t);
+    let dark=gs.filter((g,i)=>g.k==='暗杠'||(g.k==='刻'&&(o.self||i!==finish))).length;
+    let ng=m.filter(kong).length,ak=m.filter(g=>g.k==='暗杠').length;
+    let nine=!m.length&&!!fan.清一色&&sorted(pre.map(rank)).join('')==='1112345678999';
+    if(nine)add('九莲宝灯');
+    if(ng)add(['',ak?'暗杠':'明杠',['双明杠','明暗杠','双暗杠'][ak],'三杠','四杠'][ng]);
+    if(dark>=2)add(['','','双暗刻','三暗刻','四暗刻'][dark]);
+    if(!k.length&&pair<27)add('平和');
+    if(k.length===4)add('碰碰和');
+    if(k.length===4&&ranks(2,8)&&allRanks.every(v=>!(v%2)))add('全双刻');
+    if(!knit&&orphans.includes(pair)&&gs.every(g=>g.a.some(t=>orphans.includes(t))))add('全带幺');
+    if(!knit&&pair<27&&rank(pair)===5&&gs.every(g=>g.a.some(t=>t<27&&rank(t)===5)))add('全带五');
+    if(m.filter(openSet).length===4&&!o.self)add('全求人');
+    let wc=k.filter(t=>t>=27&&t<=30).length,dc=k.filter(t=>t>=31).length;
+    if(wc===4)add('大四喜');else if(wc===3)add(pair>=27&&pair<=30?'小四喜':'三风刻');
+    if(dc===3)add('大三元');else if(dc===2)add(pair>=31?'小三元':'双箭刻');else if(dc)add('箭刻');
+    if(k.includes(27+o.round))add('圈风刻');if(k.includes(27+o.seat))add('门风刻');
+    add('幺九刻',nine?+([2,5,8].includes(rank(w))):k.filter(t=>t<27?orphans.includes(t):t<31&&wc<3&&t!==27+o.seat&&t!==27+o.round).length);
+    sequenceFans(s,pair,add);
+    let numk=sorted(k.filter(t=>t<27)),runs=(a)=>a.every((t,i)=>!i||t===a[i-1]+1);
+    if(numk.length===4&&suit(numk[0])===suit(numk[3])&&runs(numk))add('一色四节高');
+    let bestK='';
+    for(let a of combinations(numk,3)){
+     let same=unique(a.map(suit)).length,r=sorted(a.map(rank)),f=same===1&&runs(r)?'一色三节高':same===3&&runs(r)?'三色三节高':same===3&&r[0]===r[2]?'三同刻':'';
+     if(f&&(!bestK||guide[f].n>guide[bestK].n))bestK=f
+    }
+    if(bestK)add(bestK);
+    let byRank=counts(numk.map(rank));add('双同刻',byRank.filter(n=>n===2).length);
+    if(single){
+     if(finish===-1)add('单钓将');
+     else if(finish>=0&&chow(gs[finish])){
+      let t=gs[finish].t;if(w===t+1)add('坎张');else if((rank(t)===1&&rank(w)===3)||(rank(t)===7&&rank(w)===7))add('边张')
+     }
+    }
+   }
+   if(closed&&!special&&!fan.九莲宝灯&&!fan.四暗刻)add(o.self?'不求人':'门前清');
+   for(let f of Object.keys(fan))for(let hide of (exclusions[f]||'').split(' '))if(fan[hide]){delete fan[hide];skipped.push(f+' 已含 '+hide)}
+   if(!Object.keys(fan).length)add('无番和');
+   let base=Object.entries(fan).reduce((a,[f,n])=>a+guide[f].n*n,0);
+   if(base>=8)add('花牌',o.flowers);
+   let fans=Object.entries(fan).map(([name,n])=>({name,n,points:guide[name].n*n})).sort((a,b)=>b.points-a.points);
+   let groups;
+   if(special){
+    let z=sorted(h);groups=kind.includes('对')?seq(7).map(i=>({k:'对',a:z.slice(2*i,2*i+2)})):kind==='十三幺'?[{k:'幺九',a:z.filter(t=>t<27)},{k:'字牌',a:z.filter(t=>t>=27)}]:[0,1,2,3].map(i=>({k:i===3?'字牌':'不靠',a:z.filter(t=>i===3?t>=27:suit(t)===i)}))
+   }else groups=[...(knit?seq(3).map(i=>({k:'组合龙',a:knit.slice(i*3,i*3+3)})):[]),...gs,group(pair,'将')];
+   let scored={base,ok:base>=8,total:base+(base>=8?o.flowers:0),fans,groups,kind,skipped,win:w};
+   let summary=fans.map(f=>f.name+(f.n>1?'×'+f.n:'')).join('、');
+   if(!variants.has(summary))variants.set(summary,{summary,base,kind});
+   if(!top||scored.total>top.total)top=scored
+  }
+ }
+ return top?{...top,ways,variants:[...variants.values()].sort((a,b)=>b.base-a.base).slice(0,6)}:fail('和牌位置不合法')
+}
+// Cached suit profiles (melds, incomplete groups, reserved pair).
+const profiles=new Map;
+function profile(c,honor=false){
+ let key=(honor?'z':'s')+c.join('');if(profiles.has(key))return profiles.get(key);
+ let i=c.findIndex(v=>v);if(i<0)return [[0,0,0]];
+ let res=new Map;
+ function take(a,m=0,b=0,p=0){
+  if(a.some(t=>!c[t]))return;
+  a.forEach(t=>c[t]--);
+  for(let [x,y,z] of profile(c,honor)){
+   if(p+z>1)continue;
+   let k=(x+m)*2+z+p;
+   if(!res.has(k)||res.get(k)[1]<y+b)res.set(k,[x+m,y+b,z+p])
+  }
+  a.forEach(t=>c[t]++)
+ }
+ take([i]);if(c[i]>=3)take([i,i,i],1);
+ if(c[i]>=2){take([i,i],0,1);take([i,i],0,0,1)}
+ if(!honor){take([i,i+1,i+2],1);take([i,i+1],0,1);take([i,i+2],0,1)}
+ let v=[...res.values()];if(profiles.size>60000)profiles.clear();profiles.set(key,v);return v
+}
+function standard(c,n){
+ let parts=[0,9,18,27].map(i=>profile(c.slice(i,i+9),i===27)),val=8;
+ function join(i,m,b,p){
+  if(i===4){val=Math.min(val,8-2*m-Math.min(b,4-m)-p);return}
+  for(let [x,y,z] of parts[i])if(p+z<=1&&m+x<=4)join(i+1,m+x,b+y,p+z)
+ }
+ join(0,n,0,0);return val
+}
+function shanten(c,n=0){
+ let d=standard(c,n);
+ if(n===0){
+  let k=0,dup=0,pairs=0;for(let t of orphans){if(c[t])k++;if(c[t]>1)dup=1}
+  for(let v of c)pairs+=v>>1;
+  d=Math.min(d,6-pairs,13-k-dup)
+ }
+ if(n<=1){
+  let z=0;for(let t=27;t<34;t++)if(c[t])z++;
+  for(let a of knits){
+   let hits=0;for(let t of a)if(c[t])hits++;
+   if(!n)d=Math.min(d,13-hits-z);
+   if(8-hits>=d)continue;
+   let rest=c.slice();for(let t of a)if(rest[t])rest[t]--;
+   d=Math.min(d,9-hits+standard(rest,3+n))
+  }
+ }
+ return d
+}
+function improve(h,m,seen,opts={},detail=true){
+ let c=counts(h),d=shanten(c,m.length),outs=[],total=0,legal=0,ronCount=0;
+ for(let t of ids){
+  let left=4-seen[t];if(left<=0)continue;
+  c[t]++;let nd=shanten(c,m.length);c[t]--;
+  if(nd>=d)continue;
+  let hit={t,left};if(d===0&&detail){
+   let a=[...h,t],fourth=seen[t]===3&&!h.includes(t),ron=score(a,m,{...opts,self:false,fourth}),draw=score(a,m,{...opts,self:true,fourth});
+   if(ron.ok)ronCount+=left;hit.fourth=fourth;
+   hit.ron=ron.base;hit.draw=draw.base;hit.valid=ron.ok||draw.ok;if(hit.valid)legal+=left
+  }
+  total+=left;outs.push(hit)
+ }
+ return {d,outs,total,legal,ronCount}
+}
+function advice(h,m,seen=counts(h.concat(packs(m))),opts={},detail=true){
+ let c=counts(h),n=m.length;
+ if(h.length+3*n===13)return [improve(h,m,seen,opts,detail)];
+ if(h.length+3*n!==14)return [];
+ let list=unique(h).map(t=>{c[t]--;let d=shanten(c,n);c[t]++;return {t,d}}),best=Math.min(...list.map(x=>x.d));
+ let rows=list.filter(x=>x.d===best).map(({t,d})=>{
+  let r=improve(remove(h,t),m,seen,opts,detail);
+  let cost=(c[t]>1?4:0)+(t>=27?0:5-Math.abs(5-rank(t)));
+  return {...r,t,cost}
+ });
+ return rows.sort((a,b)=>b.ronCount-a.ronCount||b.legal-a.legal||b.total-a.total||a.cost-b.cost||a.t-b.t)
+}
+
+const flowers='春夏秋冬梅兰竹菊', bots=['青竹','白露','云山','松月'];
+const rnd=n=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n);
+const seatOf=(g,i)=>(i-g.dealer+4)%4,roundName=g=>wind[g.round]+'风'+num[g.handNo%4]+'局', who=(g,i)=>wind[seatOf(g,i)]+'家';
+const fmt=x=>x>0?'+'+x:String(x);
+function logPlay(g,i,msg,t=null){g.log.unshift({i,msg,t});g.log=g.log.slice(0,60)}
+function newGame(names=['我',...bots.slice(0,3)],handNo=0,totals=[0,0,0,0]){
+ let wall=[...ids,...ids,...ids,...ids,...seq(8).map(x=>34+x)];
+ for(let i=143;i>0;i--){let j=rnd(i+1);[wall[i],wall[j]]=[wall[j],wall[i]]}
+ let g={id:Date.now().toString(36)+rnd(1e8),rev:0,ps:names.map((name,i)=>({name,h:[],m:[],river:[],flowers:[],score:totals[i]})),handNo,dealer:handNo%4,round:Math.floor(handNo/4)%4,wall,log:[],events:[],phase:'turn',last:null,after:false,drawn:false};
+ // Three passes of four tiles, then one per player, starting at the dealer.
+ for(let batch of [4,4,4,1])for(let n=0;n<4;n++){
+  let p=g.ps[(g.dealer+n)%4];
+  for(let a=0;a<batch;a++){
+   let t=wall.pop();while(t>=34){p.flowers.push(t);t=wall.shift()}p.h.push(t)
+  }
+ }
+ for(let p of g.ps)p.h=sorted(p.h);
+ logPlay(g,-1,roundName(g)+' · 开局');drawTile(g,g.dealer);return g
+}
+function drawTile(g,i,after=false){
+ if(!g.wall.length){finish(g);return}
+ let p=g.ps[i],t=after?g.wall.shift():g.wall.pop();
+ while(t>=34){
+  if(!g.wall.length){logPlay(g,i,'末张花牌');finish(g);return}
+  p.flowers.push(t);logPlay(g,i,'补花 · '+flowers[t-34]);t=g.wall.shift();after=false
+ }
+ p.h.push(t);g.turn=i;g.phase='turn';g.drawn=true;g.after=after;g.offer=null
+}
+function context(g,i){return {round:g.round,seat:seatOf(g,i),flowers:g.ps[i].flowers.length}}
+function publicTiles(g){return g.ps.flatMap(p=>p.river.concat(packs(p.m.filter(openSet))))}
+function visibleCounts(g,i){let p=g.ps[i];return counts(publicTiles(g).concat(p.h,packs(p.m.filter(x=>x.k==='暗杠'))))}
+function evaluateWin(g,i,self){
+ let p=g.ps[i],t=self?p.h.at(-1):g.offer.t,rob=!self&&g.offer.rob;
+ let fourth=!rob&&counts(publicTiles(g))[t]===(self?3:4);
+ return score(self?p.h:[...p.h,t],p.m,{...context(g,i),self,after:self&&g.after,last:!g.wall.length,rob,fourth})
+}
+function payment(i,from,points){
+ if(i===null)return [0,0,0,0];
+ let changes=seq(4).map(j=>i===j?0:-8-((from===i||from===j)?points:0));changes[i]=-changes.reduce((a,b)=>a+b,0);return changes
+}
+function finish(g,i=null,from=null,result=null){
+ let changes=payment(i,from,result?.total||0);g.ps.forEach((p,j)=>p.score+=changes[j]);
+ g.phase='end';g.end={i,from,result,changes,when:Date.now(),id:g.id,names:g.ps.map(p=>p.name),totals:g.ps.map(p=>p.score),round:roundName(g)};
+ logPlay(g,i??-1,i===null?'荒庄流局':(i===from?'自摸':'和牌')+' · '+result.total+' 番',result?.win??null)
+}
+function ownActions(g,i){
+ if(g.phase!=='turn'||g.turn!==i)return [];
+ let p=g.ps[i],c=counts(p.h),out=unique(p.h).map(t=>'打'+t);
+ if(g.drawn){
+  if(evaluateWin(g,i,true).ok)out.unshift('和');
+  if(g.wall.length){
+   for(let t of ids)if(c[t]===4)out.push('暗杠'+t);
+   for(let a of p.m)if(a.k==='碰'&&c[a.t]&&a.t===p.h.at(-1))out.push('加杠'+a.t)
+  }
+ }
+ return out
+}
+function responses(g,i){
+ let {t,from,rob}=g.offer,opts=[],p=g.ps[i],c=counts(p.h);
+ if(i===from)return [];
+ if(evaluateWin(g,i,false).ok)opts.push('和');
+ if(!rob&&g.wall.length){
+  if(c[t]===3)opts.push('明杠');
+  if(c[t]>=2)opts.push('碰');
+  if(i===(from+1)%4&&t<27)for(let a=t-2;a<=t;a++)if(suit(a)===suit(t)&&rank(a)<=7&&sets(a,'吃').every(x=>x===t||c[x]>0))opts.push('吃'+a)
+ }
+ return opts.length?[...opts,'过']:[]
+}
+function available(g,i){
+ if(g.phase==='turn')return ownActions(g,i);
+ if(g.phase==='ask'&&!g.offer.replies[i])return g.offer.options[i]||[];
+ return []
+}
+function offer(g,i,t,rob=false){
+ g.phase='ask';g.drawn=false;g.after=false;g.offer={from:i,t,rob,rev:g.rev,replies:{},options:{}};
+ for(let j=1;j<=3;j++){let k=(i+j)%4,opts=responses(g,k);if(opts.length)g.offer.options[k]=opts}
+ settleOffer(g)
+}
+function settleOffer(g){
+ let {from,t,rob,replies,options}=g.offer;
+ if(Object.keys(options).some(i=>!replies[i]))return;
+ let order=[1,2,3].map(d=>(from+d)%4);
+ let i=order.find(i=>replies[i]==='和');
+ if(i!=null){finish(g,i,from,evaluateWin(g,i,false));return}
+ if(rob){
+  let p=g.ps[from];p.h=sorted(remove(p.h,t));p.m[p.m.findIndex(a=>a.t===t&&a.k==='碰')]=group(t,'明杠');
+  drawTile(g,from,true);return
+ }
+ i=order.find(i=>['碰','明杠'].includes(replies[i]))??order.find(i=>replies[i]?.startsWith('吃'));
+ if(i==null){drawTile(g,(from+1)%4);return}
+ let p=g.ps[i],action=replies[i],m=action.startsWith('吃')?group(+action.slice(1),'吃'):group(t,action);
+ g.ps[from].river.pop();g.last=null;
+ for(let a of remove(m.a,t))p.h=remove(p.h,a);p.m.push(m);p.h=sorted(p.h);
+ logPlay(g,i,m.k,t);
+ if(m.k==='明杠')drawTile(g,i,true);
+ else {g.phase='turn';g.turn=i;g.offer=null;g.drawn=false}
+}
+function act(g,i,a){
+ if(!Number.isInteger(i)||i<0||i>3||typeof a!=='string'||!available(g,i).includes(a))return false;
+ g.rev++;let p=g.ps[i];
+ if(g.phase==='ask'){g.offer.replies[i]=a;settleOffer(g);return true}
+ if(a==='和'){finish(g,i,i,evaluateWin(g,i,true));return true}
+ if(a.startsWith('打')){
+  let t=+a.substring(1);p.h=sorted(remove(p.h,t));p.river.push(t);g.last={i,t};logPlay(g,i,'打出',t);offer(g,i,t)
+ }else if(a.startsWith('暗杠')){
+  let t=+a.substring(2);p.h=p.h.filter(x=>x!==t);p.m.push(group(t,'暗杠'));logPlay(g,i,'暗杠');drawTile(g,i,true)
+ }else if(a.startsWith('加杠')){let t=+a.substring(2);logPlay(g,i,'加杠',t);offer(g,i,t,true)}
+ return true
+}
+function botMove(g,i){
+ let p=g.ps[i],opts=available(g,i);if(!opts.length)return null;
+ if(opts.includes('和'))return '和';
+ let kg=opts.find(x=>x.includes('杠'));if(kg)return kg;
+ if(g.phase==='ask'){
+  let best=shanten(counts(p.h),p.m.length),a='过';
+  for(let x of opts)if(x==='碰'||x.startsWith('吃')){
+   let t=g.offer.t,need=remove(x==='碰'?[t,t,t]:sets(+x.slice(1),'吃'),t),h=need.reduce((h,y)=>remove(h,y),p.h);
+   let d=shanten(counts(h),p.m.length+1),value=x==='碰'&&(t>=31||t===27+g.round||t===27+seatOf(g,i));
+   if(d<best&&(value||p.m.some(openSet)||rnd(4)===0)){best=d;a=x}
+  }return a
+ }
+ let choices=advice(p.h,p.m,visibleCounts(g,i),context(g,i),true);
+ return '打'+choices[0].t
+}
+function botTurn(g,human){
+ if(g.phase==='end')return -1;
+ if(g.phase==='turn')return human.has(g.turn)?-1:g.turn;
+ return seq(4).find(i=>!human.has(i)&&available(g,i).length)??-1
+}
+// Seat-specific snapshots never include the wall order, opponents' concealed tiles or claims.
+function viewFor(g,i){
+ let p=g.ps[i],actions=available(g,i);
+ let candidate=g.phase==='turn'&&g.turn===i&&g.drawn?evaluateWin(g,i,true):g.phase==='ask'&&g.offer.from!==i?evaluateWin(g,i,false):null;
+ return {below:candidate&&!candidate.error&&!candidate.ok?candidate.base:null,id:g.id,rev:g.rev,round:g.round,handNo:g.handNo,dealer:g.dealer,turn:g.turn,phase:g.phase,drawn:g.drawn,last:g.last,
+  end:g.end,remain:g.wall.length,log:g.log,actions,seat:i,offer:g.phase==='ask'?{t:g.offer.t,from:g.offer.from,rob:g.offer.rob}:null,
+  winning:actions.includes('和')?evaluateWin(g,i,g.phase==='turn'):null,
+  ps:g.ps.map((p,j)=>({...p,h:j===i?p.h:p.h.map(()=>-1),m:p.m.map(a=>j!==i&&a.k==='暗杠'?{k:a.k,t:-1,a:[-1,-1,-1,-1]}:a)}))}
+}
+function saveRecord(list,v,mode){
+ if(!v.end||list.some(x=>x.id===v.end.id))return list;
+ return [{...v.end,mode,seat:v.seat,log:v.log},...list].slice(0,100)
+}
+
+const ink='#152936',red='#bc3030',blue='#215083',green='#117558';
+const svg=(body,view='0 0 48 64')=>`<svg viewBox="${view}" aria-hidden="true" focusable="false">${body}</svg>`;
+const words=(s,x,y,sz,col)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="middle" font-weight="900" font-family="STKaiti,KaiTi,Songti SC,Noto Serif CJK SC,serif">${s}</text>`;
+const gridPos={1:[[24,32]],2:[[24,18],[24,46]],3:[[12,15],[24,32],[36,49]],4:[[13,18],[35,18],[13,46],[35,46]],5:[[12,14],[36,14],[24,32],[12,50],[36,50]],6:[[14,13],[34,13],[14,32],[34,32],[14,51],[34,51]],7:[[10,11],[24,17],[38,23],[14,34],[34,34],[14,51],[34,51]],8:[11,25,39,53].flatMap(y=>[[14,y],[34,y]]),9:[13,32,51].flatMap(y=>[[9,y],[24,y],[39,y]])};
+function art(t){
+ let n=rank(t);
+ if(t<0)return '';
+ if(t<9)return words(num[n-1],24,26,27,ink)+words('萬',24,56,31,red);
+ if(t>=27)return t===33?'<rect x="7" y="7" width="34" height="50" rx="3" fill="none" stroke="#1b5388" stroke-width="3"/><rect x="10" y="10" width="28" height="44" rx="1" fill="none" stroke="#1b5388"/>':words('東南西北中發'[t-27],24,46,41,t===31?red:t===32?green:ink);
+ if(t===9)return `<circle cx="24" cy="32" r="20" fill="${green}"/><circle cx="24" cy="32" r="16" stroke="white" fill="${red}" stroke-width="1.8"/>${seq(8).map(i=>`<ellipse cx="24" cy="22" rx="2.1" ry="3.2" fill="#fffbed" transform="rotate(${i*45} 24 32)"/>`).join('')}<circle cx="24" cy="32" r="5" fill="${blue}" stroke="white"/>`;
+ if(t===18)return `<path fill="${green}" d="M10 59L15 36Q10 19 24 18Q26 6 36 8L34 16L42 18L33 21Q34 43 21 43Z"/><path fill="${blue}" d="M9 49Q8 24 27 23Q28 39 9 49M17 60L21 43L25 43Z"/><path stroke="${red}" stroke-width="2.7" fill="none" d="M25 14Q29 6 40 6M25 40L28 50H34M25 30L15 38"/><circle fill="white" cx="30" cy="14" r="1.7"/>`;
+ return gridPos[n].map(([x,y],i)=>{
+  let col=[[],[],[green,blue],[blue,red,green],[blue,green,green,blue],[green,blue,red,blue,green],[green,green,red,red,red,red],[green,green,green,red,red,red,red],Array(8).fill(blue),[green,green,green,red,red,red,blue,blue,blue]][n][i];
+  if(t<18){let r=n<=2?11:n===3?8.5:n>=7?6.6:n===4?9.8:8.1;
+   return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${col}"/><circle r="${r*.61}" stroke="#fffbea" stroke-width="${r*.24}" fill="none"/><circle r="1.2" fill="#fffbea"/></g>`}
+  col=n===5&&i===2||n===7&&!i||n===9&&i%3===1?red:(n===2&&i===1||n===4&&(i===1||i===2)||n===8&&i>=4)?blue:green;
+  let scale=n<=4?1.15:n===8?.7:.85;
+  return `<g transform="translate(${x} ${y}) rotate(${n===8?(i%2?1:-1)*(i%4<2?24:-24):0}) scale(${scale})"><rect x="-3.2" y="-9" width="6.4" height="18" rx="2.5" fill="${col}"/><path stroke="${col}" stroke-width="2.6" stroke-linecap="round" d="M-3.4 -7H3.4M-3.4 0H3.4M-3.4 7H3.4"/><path stroke="#fff9" stroke-width="1.2" d="M-1 -5V-2M-1 2V5"/></g>`
+ }).join('')
+}
+const tiles=ids.map(t=>svg(art(t)));
+const esc=s=>String(s??'').replace(/[<>"'&]/g,x=>'&#'+x.charCodeAt(0)+';');
+function tile(t,cl='',action='',extra=''){
+ let tag=action?'button':'span';
+ return `<${tag} class="tile ${cl} ${t<0?'back':''}" ${action?'data-a="'+action+'"':''} ${extra} title="${tileName(t)}" aria-label="${tileName(t)}">${tiles[t]||''}</${tag}>`
+}
+const strip=(a,cl='')=>`<span class="tiles ${cl}">${a.map(t=>tile(t)).join('')}</span>`;
+const icons={
+ play:'M4 5h16v14H4z M8 10v4m-2-2h4m5 1h.1m2-2h.1',
+ calc:'M6 3h12q2 0 2 2v14q0 2-2 2H6q-2 0-2-2V5q0-2 2-2 M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16h.2M12 16h.2M16 16h.2',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14',
+ history:'M3 5v5h5 M3 10a9 9 0 1 1 1.6 7M12 7v5l3 2',
+ users:'M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7m1 3q5 1 5 6',
+ audio:'M3 10h4l5-5v14l-5-5H3z M16 8q4 4 0 8m3-11q7 7 0 14',
+ mute:'M3 10h4l5-5v14l-5-5H3z M16 10l5 5m0-5-5 5',
+ restart:'M4 4v6h6 M4 10a8.5 8.5 0 1 1 .6 6',
+ bulb:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9zM10 21h4M10 10l2 2 2-2m-2 2v6',
+ close:'M6 6l12 12M6 18 18 6',copy:'M9 8h11v13H9z M15 5V3H4v13h2',
+ wand:'M12 2q0 9 9 10-9 0-9 10 0-10-10-10 10-1 10-10zM19 3v4m-2-2h4',
+ bars:'M4 20v-7m5 7V5m6 15V9m5 11V3',
+ settings:'M3 7h7m4 0h7M3 17h3m4 0h11 M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M10 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2q-2 1-2 3M12 17h.1',
+ check:'M4 12l5 5L20 6',undo:'M8 4 3 9l5 5M3 9h11a6 6 0 1 1 0 12h-2'};
+function ic(k){return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`}
+function portrait(i){
+ let [sky,orb,far,near]=[['#fcda9a','#da6f44','#6d9676','#134844'],['#acd8cb','#ffedb9','#558e83','#17444d'],['#bfd5e1','#fff9da','#7d9eae','#334562'],['#efbe9b','#faefd1','#c77958','#733e3e']][i];
+ return `<span class="portrait">${svg(`<path fill="${sky}" d="M0 0h60v60H0z"/><circle cx="${i%2?21:40}" cy="19" r="10" fill="${orb}"/><path fill="${far}" d="M0 34L14 19 22 29 28 24 39 37 52 22 60 29V60H0"/><path fill="${near}" d="M0 42L7 38 22 46 34 39 48 36 60 31V60H0Z"/><g stroke="${near}" stroke-width="1.7" fill="none"><path d="M12 14q4 0 5 3 1-4 5-4M25 9q2 0 4 2 1-3 4-3"/></g><path fill="${near}" d="M43 40l4-7h-3l4-6h-2l3-7 3 7h-2l4 6h-3l5 7zM8 43l5-9h-3l4-7 4 7h-3l6 9z"/>`,'0 0 60 60')}</span>`
+}
+
+// A counterfactual is computed solely from the seat view, never from the live wall.
+// The offered tile is already in a river. Moving it to a meld, and moving our
+// discard to the river, do not change the total number of tiles we have seen.
+function callAdvice(v){
+ const actions=v.actions.filter(a=>a==='碰'||a==='明杠'||/^(吃|暗杠|加杠)\d+$/.test(a));
+ if(!actions.length)return [];
+ if(v.winning)return actions.map(a=>({a,level:'no',reason:'已经够 8 番，优先和牌',detail:'现在就可以和牌。改为吃、碰、杠会放弃这次和牌。',discard:null,outs:[]}));
+ const i=v.seat,p=v.ps[i],seen=visibleCounts(v,i),opts={...context(v,i),flowers:0};
+ if(p.h.length+3*p.m.length!==(v.phase==='ask'?13:14))return [];
+ const closed=!p.m.some(openSet);
+ // For a wait, three seen copies with none concealed must all be public.
+ // A concealed kong cannot make a wait, because it consumes all four copies.
+ function waits(h,m,r,known,supplement){
+  let ronCount=0,legalCount=0;
+  let outs=r.outs.map(({t,left})=>{
+   const full=[...h,t],fourth=known[t]===3&&!h.includes(t);
+   const ron=score(full,m,{...opts,fourth}).base;
+   const draw=score(full,m,{...opts,fourth,self:true}).base;
+   const valid=ron>=8||draw>=8;
+   if(ron>=8)ronCount+=left;
+   if(valid)legalCount+=left;
+   const o={t,left,ron,draw,valid,fourth};
+   if(supplement)o.supplement=score(full,m,{...opts,fourth,self:true,after:true,last:v.remain===1}).base;
+   return o
+  });
+  return {...r,outs,ronCount,legal:legalCount}
+ }
+ function best(h,m,supplement=false){
+  let rows=advice(h,m,seen,opts,false);
+  if(rows[0].d===0){
+   rows=rows.map(r=>waits(r.t==null?h:remove(h,r.t),m,r,seen,supplement));
+   // Prioritize routes that allow a win on an opponent's discard, then
+   // use the total number of live, legal tiles to break ties.
+   rows.sort((a,b)=>b.ronCount-a.ronCount||b.legal-a.legal||b.total-a.total)
+  }
+  return rows[0]
+ }
+ const before=best(p.h,p.m);
+ const summary=r=>r.d>0?` ${r.d} 向听，${r.total} 张有效进张`:`听牌，点和够番的余张 ${r.ronCount} 张，仅自摸够番的余张 ${r.legal-r.ronCount} 张`;
+ const prior=`${v.phase==='ask'?'过牌':'不杠，打'+tileName(before.t)}后${summary(before)}。`;
+ // For one-shanten, search a short, concrete path rather than assuming
+ // that the next improvement is sufficient for an eight-point hand.
+ function findRoute(h,m,r){
+  const rest=r.t==null?h:remove(h,r.t);
+  for(const {t:next} of r.outs){
+   const drawn=[...rest,next],known=seen.slice();known[next]++;
+   for(const drop of unique(rest)){
+    let hand=remove(drawn,drop);
+    if(shanten(counts(hand),m.length)!==0)continue;
+    const wr=waits(hand,m,improve(hand,m,known,opts,false),known,false);
+    const win=wr.outs.find(o=>o.ron>=8)||wr.outs.find(o=>o.valid);
+    if(win)return `例如进${tileName(next)}打${tileName(drop)}，${tileName(win.t)}${win.ron>=8?'点和 '+win.ron:'自摸 '+win.draw} 番。`
+   }
+  }
+  return ''
+ }
+ return actions.map(a=>{
+  const chowCall=a.startsWith('吃'),added=a.startsWith('加杠'),hidden=a.startsWith('暗杠'),kg=a.includes('杠');
+  const exposed=!(hidden||added);
+  const t=exposed?v.offer.t:+a.slice(2);
+  const m=p.m.slice();
+  let h=p.h.slice();
+  if(added){
+   m[m.findIndex(g=>g.k==='碰'&&g.t===t)]=group(t,'明杠');h=remove(h,t)
+  }else{
+   const set=chowCall?group(+a.slice(1),'吃'):group(t,hidden?'暗杠':a);
+   for(const x of (exposed?remove(set.a,t):set.a))h=remove(h,x);
+   m.push(set)
+  }
+  const r=best(h,m,kg),discard=r.t??null;
+  const lead=kg?'杠后若维持听牌':`打${tileName(discard)}后`;
+  const parts=[prior,`${kg?'杠后补牌前':lead}${summary(r)}。`];
+  if(closed&&exposed)parts.push('开门后不能再计门前清或不求人。');
+  if(hidden&&closed)parts.push('暗杠保留门清。');
+  if(added)parts.push('加杠可能被抢杠和。');
+  if(kg){
+   const hit=r.d===0&&r.outs.find(o=>o.supplement>=8);
+   parts.push(hit?`补牌未知，若直接补中${tileName(hit.t)}可计杠上开花，共 ${hit.supplement} 番，不含花牌。`:'补牌未知，杠上开花另算。')
+  }
+  function result(level,reason){
+   return {a,level,reason,detail:parts.join(''),discard,outs:r.d===0?r.outs:[],d:r.d,total:r.total}
+  }
+  if(r.d>0){
+   if(kg&&v.remain===1)return result('no','只剩一次补牌，当前无法直接和牌');
+   if(r.d>before.d)return result('no',`退至 ${r.d} 向听，离和牌更远`);
+   if(!r.total)return result('no','当前有效牌已全部可见');
+   const route=r.d===1&&v.remain>1?findRoute(h,m,r):'';
+   if(route)parts.push(route);
+   else parts.push('目前还没听牌，后续能否凑足 8 番要看进张。');
+   if(r.d===before.d&&closed&&exposed)return result('no','向听不变，建议保留门清');
+   if(r.d===before.d&&r.total<before.total)return result('no',`向听不变，少 ${before.total-r.total} 张进张`);
+   if(route&&r.d<before.d)return result('yes',`${kg?'补牌前':lead} 1 向听，有机会达到 8 番`);
+   if(route)return result('maybe','仍为 1 向听，有机会达到 8 番');
+   return result('maybe',`${kg?'补牌前':lead} ${r.d} 向听，能否够 8 番待定`)
+  }
+  if(!r.total)return result('no','已听牌，但所等的牌已全部可见');
+  const strongest=[...r.outs].sort((a,b)=>b.ron-a.ron||b.draw-a.draw)[0];
+  const high=Math.max(...r.outs.map(o=>Math.max(o.ron,o.draw)));
+  if(r.outs.some(o=>o.fourth))parts.push('已计公开三张的和绝张。');
+  if(kg&&v.remain===1)return result('maybe','只剩最后一张，须补中听牌才能和');
+  if(!r.legal){
+   parts.push('按这条听牌路线，花牌不能补足 8 番。还可改听或等特殊和法。');
+   return result('no',`${lead}常规最高 ${high} 番，不足 8 番`)
+  }
+  if(before.d===0&&before.ronCount>r.ronCount){
+   return result('no',r.ronCount?`可点和的余张少 ${before.ronCount-r.ronCount} 张`:'原可点和，现需自摸或特殊和法')
+  }
+  if(!r.ronCount)return result('maybe',`常规点和不足 8 番，自摸最高 ${high} 番`);
+  if(before.d===0&&r.ronCount===before.ronCount&&r.legal<=before.legal&&closed&&exposed)return result('no','可和余张没增加，建议保留门清');
+  return result('yes',`${lead}，${tileName(strongest.t)}点和 ${strongest.ron} 番`)
+ })
+}
+
+// Patterns describe the minimum sets for a fan, not a complete winning hand.
+const routeSets=(()=>{
+ const list=[],add=(name,t,ch=true)=>list.push({name,t,ch});
+ const orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+ for(let s of [0,9,18]){
+  add('清龙',[s,s+3,s+6]);
+  for(let n=0;n<7;n++){
+   let t=s+n;
+   add('一色三同顺',[t,t,t]);
+   add('一色三节高',[t,t+1,t+2],false);
+   for(let d of [1,2])if(n+2*d<=6)add('一色三步高',[t,t+d,t+2*d])
+  }
+ }
+ for(let n=0;n<9;n++){
+  let a=[n,n+9,n+18];
+  if(n<=6)add('三色三同顺',a);
+  add('三同刻',a,false)
+ }
+ for(let o of orders){
+  add('花龙',o.map((s,i)=>s*9+i*3));
+  for(let n=0;n<=6;n++){
+   let a=o.map((s,i)=>s*9+i+n);
+   if(n<5)add('三色三步高',a);
+   add('三色三节高',a,false)
+  }
+ }
+ for(let a of combinations([27,28,29,30],3))add('三风刻',a,false);
+ for(let a of combinations([31,32,33],2))add('双箭刻',a,false);
+ add('大三元',[31,32,33],false);
+ return list
+})();
+function fanRoutes(v,preferred='',efficiency=null){
+ if(v.phase==='end')return [];
+ let i=v.seat,p=v.ps[i],h=p.h,m=p.m,seen=visibleCounts(v,i),cnt=counts(h),all=h.concat(m.flatMap(g=>g.a.slice(0,3)));
+ let candidates=[],canDrop=all.length===14,opts=context(v,i),stats=efficiency||advice(h,m,seen,opts),best=stats[0];
+ if(!best||all.length<13)return [];
+ const wanted=(name,key)=>preferred===name||preferred===key;
+ const targetLabel=(a,ch)=>a.map(t=>ch?''+rank(t)+(rank(t)+1)+(rank(t)+2)+'万筒条'[suit(t)]:tileName(t)+'刻').join('、');
+ const proven=new Map();
+ if(best.d===0)for(let r of stats)for(let o of r.outs){
+  if(!o.valid)continue;
+  let hand=(r.t==null?h:remove(h,r.t)).concat(o.t);
+  for(let self of [false,true]){
+   if((self?o.draw:o.ron)<8)continue;
+   let z=score(hand,m,{...opts,flowers:0,self,fourth:!!o.fourth});
+   for(let {name} of z.fans){
+    if(!proven.has(name))proven.set(name,[]);
+    proven.get(name).push({t:o.t,discard:r.t??null,self,points:z.base,groups:z.groups,fans:z.fans})
+   }
+  }
+ }
+ function hasRequiredGroups(proof,spec){
+  if(!spec)return true;
+  let groups=proof.groups.filter(g=>spec.ch?chow(g):kong(g)||['碰','刻','暗刻','明刻'].includes(g.k)).map(g=>g.t);
+  for(let t of spec.t){let j=groups.indexOf(t);if(j<0)return false;groups.splice(j,1)}
+  return true
+ }
+ function submit(name,key,keep,need,target,used,note,bonus=0,flex=false,spec=null){
+  let required=counts(need);
+  if(need.some(t=>seen[t]+required[t]>4))return;
+  let gap=target-used,fan=guide[name].n;
+  if(gap>0&&v.remain===0)return;
+  let protect=counts(keep),unlocked=unique(h).filter(t=>cnt[t]>protect[t]);
+  if(canDrop&&!unlocked.length&&gap>0)return;
+  if(canDrop&&!unlocked.length)unlocked=unique(h);
+  let proof=proven.get(name)?.find(z=>(z.discard==null||unlocked.includes(z.discard))&&
+   (flex||need.length<=1&&need.every(t=>t===z.t))&&hasRequiredGroups(z,spec))||null;
+  let rankScore=(1-gap/target)*50-6*gap+Math.min(fan,24)*.39+bonus+(proof?40:0)+(fan>=8?3:0);
+  if(!flex)rankScore-=unique(need).filter(t=>4-seen[t]===required[t]).length*2;
+  let drop=null;
+  if(canDrop){
+   drop=proof?.discard??stats.find(x=>unlocked.includes(x.t))?.t??null;
+   if(drop===null)drop=unlocked.sort((a,b)=>{let cost=t=>(cnt[t]>1?5:0)+(t>=27?0:5-Math.abs(5-rank(t)));return cost(a)-cost(b)})[0]
+  }
+  candidates.push({name,key,used,target,need:sorted(need),keep:sorted(keep),unlocked,note,points:fan,discard:drop,proof,rankScore,flex})
+ }
+ for(let {name,t,ch} of routeSets){
+  let key=name+'-'+t.join('.'),rest=t.slice(),usedSets=0;
+  for(let g of m)if(ch===chow(g)){let j=rest.indexOf(g.t);if(j>=0){rest.splice(j,1);usedSets++}}
+  if(rest.length+m.length>4)continue;
+  let keep=[],need=[],pool=cnt.slice(),matches=0;
+  for(let start of rest){
+   let hits=0;
+   for(let x of sets(start,ch?'顺':'刻')){
+    if(pool[x]>0){pool[x]--;keep.push(x);hits++}else need.push(x)
+   }
+   if(hits)matches++
+  }
+  let target=t.length*3,used=keep.length+3*usedSets;
+  if(!wanted(name,key)&&(used<(target===9?5:4)||matches+usedSets<t.length-1||(!ch&&need.length>3)))continue;
+  let note=(ch?'凑齐':'保留')+targetLabel(t,ch)+'。';
+  if(name==='三色三步高')note+=m.every(chow)?'其余一组也做顺子，用数牌作将，可配平和凑满 8 番。':'已有刻子或杠，可配箭刻、门风刻或圈风刻补足 2 番。';
+  if(name==='双箭刻')note+='可搭配门风刻或圈风刻。';
+  submit(name,key,keep,need,target,used,note,usedSets*1.6,false,{t,ch})
+ }
+ // Flexible suit plans do not require a fixed rank. Show the permitted suit
+ // instead of listing a sample draw as though it were compulsory.
+ for(let s=0;s<3;s++)for(let mix of [false,true]){
+  let name=mix?'混一色':'清一色',key=name+'-'+s,ok=t=>suit(t)===s||(mix&&t>=27);
+  if(m.some(g=>!g.a.every(ok)))continue;
+  let keep=h.filter(ok),used=all.filter(ok).length,letters=all.filter(t=>t>=27);
+  if(mix&&(!letters.length||!all.some(t=>suit(t)===s)))continue;
+  if(!wanted(name,key)&&(used<(mix?10:9)||mix&&all.filter(t=>suit(t)===s).length<5))continue;
+  let label='万筒条'[s];
+  submit(name,key,keep,[],14,used,mix?'留'+label+'牌和字牌，优先把箭牌或本家风、圈风做成刻子。':'只留'+label+'牌，先打其他花色和字牌。',mix?-1:2,true)
+ }
+ for(let [name,lo,hi] of [['全大',7,9],['全中',4,6],['全小',1,3],['大于五',6,9],['小于五',1,4],['推不倒',0,0]]){
+  const ok=t=>lo?t<27&&rank(t)>=lo&&rank(t)<=hi:[9,10,11,12,13,16,17,19,21,23,25,26,33].includes(t);
+  let used=all.filter(ok).length;
+  if((used<10&&preferred!==name)||m.some(g=>!g.a.every(ok)))continue;
+  if((name==='大于五'&&!all.some(t=>t<27&&rank(t)===6))||(name==='小于五'&&!all.some(t=>t<27&&rank(t)===4)))continue;
+  submit(name,name,h.filter(ok),[],14,used,guide[name].d+' 先打不合条件的牌，再凑面子和将。',0,true)
+ }
+ if(!m.length){
+  // Scattered hands can use any fourteen distinct tiles of a knitted suit
+  // pattern and the seven honors. The seven-honor version needs every honor.
+  for(let k of knits){
+   let honors=ids.slice(27),letters=honors.filter(t=>cnt[t]),numbers=k.filter(t=>cnt[t]);
+   let label=seq(3).map(j=>['147','258','369'][j]+'万筒条'[suit(k[j*3])]).join('、');
+   let name=letters.length===7?'七星不靠':'全不靠',key=name+'-'+k.join('.');
+   let keep=[...letters,...numbers],pool=[...honors,...k].filter(t=>!cnt[t]&&seen[t]<4);
+   if(keep.length+pool.length<14||keep.length>=14||keep.length<9&&!wanted(name,key))continue;
+   if(letters.length<7&&numbers.length+pool.filter(t=>t<27).length<8)continue;
+   let options=pool.filter(t=>letters.length!==6||t<27||numbers.length<8);
+   submit(name,key,keep,[],14,keep.length,'只留互不重复的'+label+'与字牌。不要吃碰杠。可补'+options.map(tileName).join('、')+'中的 '+(14-keep.length)+' 种。',0,true)
+  }
+  let pairs=ids.flatMap(t=>Array(Math.floor(cnt[t]/2)*2).fill(t));
+  let singles=ids.filter(t=>cnt[t]%2&&seen[t]<4);
+  if((pairs.length>=8||preferred==='七对')&&pairs.length<14)submit('七对','七对',pairs,singles,14,pairs.length,'每两张相同的牌算一对，四张算两对。不要吃碰或开杠。',6,true);
+  let distinct=orphans.filter(t=>cnt[t]),need=orphans.filter(t=>!cnt[t]),pair=distinct.find(t=>cnt[t]>=2);
+  if(distinct.length>=9||preferred==='十三幺'){
+   let keep=pair==null?distinct:[...distinct,pair];
+   submit('十三幺','十三幺',keep,need,14,keep.length,'集齐三门一九和七种字牌，任选一种配对。',1)
+  }
+ }
+ if(!m.some(chow)){
+  let melds=ids.filter(t=>cnt[t]>=3),pairs=ids.filter(t=>cnt[t]===2);
+  let completed=m.length+melds.length;
+  if((completed+pairs.length>=4||preferred==='碰碰和')&&completed<=4){
+   let dead=pairs.filter(t=>seen[t]===4);
+   if(dead.length<=1){
+    let suitedPairs=pairs.sort((a,b)=>seen[a]-seen[b]),toPung=suitedPairs.filter(t=>seen[t]<4).slice(0,4-completed);
+    let eye=suitedPairs.find(t=>!toPung.includes(t));
+    let keep=[...melds.flatMap(t=>[t,t,t]),...toPung.flatMap(t=>[t,t]),...(eye==null?[]:[eye,eye])];
+    submit('碰碰和','碰碰和',keep,toPung,14,3*m.length+keep.length,'留一对做将，其他对子争取碰成刻子，另配箭刻或风刻可到 8 番。',2)
+   }
+  }
+ }
+ if(m.length<=1)for(let k of knits){
+  let key='组合龙-'+k.join('.'),keep=k.filter(t=>cnt[t]),need=k.filter(t=>!cnt[t]);
+  if(keep.length>=6||wanted('组合龙',key))submit('组合龙',key,keep,need,9,keep.length,'立牌集齐'+[0,1,2].map(j=>['147','258','369'][j]+'万筒条'[suit(k[j*3])]).join('、')+'，最多另有一组副露。',-1)
+ }
+ candidates.sort((a,b)=>Number(wanted(b.name,b.key))-Number(wanted(a.name,a.key))||b.rankScore-a.rankScore||b.used-a.used||a.key.localeCompare(b.key));
+ let list=[],names=new Set();
+ for(let row of candidates){
+  if(names.has(row.name))continue;
+  if(best.d===0&&best.legal>0&&!row.proof&&!wanted(row.name,row.key))continue;
+  if(row.discard!=null&&!row.proof&&!stats.some(x=>x.t===row.discard)){
+   let byD=row.unlocked.map(t=>({t,d:shanten(counts(remove(h,t)),m.length)}));
+   byD.sort((a,b)=>a.d-b.d);row.discard=byD[0]?.t??row.discard
+  }
+  if(row.discard!=null){
+   if(row.name==='七对')row.need=row.need.filter(t=>t!==row.discard);
+   if(counts(row.keep)[row.discard]===cnt[row.discard])row.keep=remove(row.keep,row.discard)
+  }
+  names.add(row.name);list.push(row)
+ }
+ if(!list.length&&proven.size){
+  let [name,proof]=[...proven].flatMap(([name,proofs])=>proofs.map(proof=>[name,proof])).sort((a,b)=>b[1].points-a[1].points||guide[b[0]].n-guide[a[0]].n)[0];
+  let keep=proof.discard==null?h.slice():remove(h,proof.discard);
+  list.push({name,proof,key:'win-'+name,used:13,target:14,need:[proof.t],keep:sorted(keep),note:'已经有够番的和牌路线，优先保留听口。',points:guide[name].n,discard:proof.discard,instant:true})
+ }
+ return list
+}
+function afterCallView(v,action){
+ const i=v.seat,p=v.ps[i],m=p.m.slice(),ps=v.ps.slice();let h=p.h.slice();
+ const hidden=action.startsWith('暗杠'),added=action.startsWith('加杠'),ch=action[0]==='吃';
+ let t=hidden||added?+action.slice(2):v.offer.t;
+ if(added){m[m.findIndex(g=>g.k==='碰'&&g.t===t)]=group(t,'明杠');h=remove(h,t)}
+ else{
+  let g=ch?group(+action.slice(1),'吃'):group(t,hidden?'暗杠':action);
+  m.push(g);
+  for(let x of hidden?g.a:remove(g.a,t))h=remove(h,x);
+  if(!hidden){let j=v.offer.from;ps[j]={...ps[j],river:ps[j].river.slice(0,-1)}}
+ }
+ ps[i]={...p,h,m};return {...v,ps,phase:'turn',turn:i,actions:[],winning:null,offer:null}
+}
+
+// Animate the real tiles in their final flex slots. Side racks have a rotated
+// coordinate system, so convert the table offset back into rack coordinates.
+const activeDeals = new WeakMap();
+function runDeal(felt, dealerRelative, done) {
+  let stopped = false, timer;
+  const cards = [];
+  const vars = ['--tf-x', '--tf-y', '--tf-tilt', '--tf-delay'];
+  function cancel() {
+    if (stopped) return;
+    stopped = true;
+    clearTimeout(timer);
+    if (!felt || activeDeals.get(felt) !== cancel) return;
+    activeDeals.delete(felt);
+    felt.classList.remove('tf-dealing', 'tf-quiet');
+    for (const {el} of cards) {
+      el.classList.remove('tf-deal-card');
+      for (const name of vars) el.style.removeProperty(name);
+    }
+  }
+  function finish() {
+    if (stopped) return;
+    cancel();
+    done();
+  }
+  if (!felt?.querySelectorAll || !felt.classList) {
+    timer = setTimeout(finish, 0);
+    return cancel;
+  }
+  activeDeals.get(felt)?.();
+  activeDeals.set(felt, cancel);
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const center = (felt.querySelector('.compass') || felt).getBoundingClientRect();
+  const x = center.left + center.width / 2, y = center.top + center.height / 2;
+  for (let seat = 0; seat < 4; seat++) {
+    const selector = seat ? '.op' + seat + ' .hiddenHand .tile' : '.standing .tile';
+    const order = (seat + 4 - dealerRelative) % 4;
+    felt.querySelectorAll(selector).forEach((el, j) => {
+      // Three circuits of four tiles, one circuit of singles, then dealer's draw.
+      const packet = j < 12 ? Math.floor(j / 4) * 4 + order : j === 12 ? 12 + order : 16;
+      const index = j < 12 ? j % 4 : 0;
+      const delay = 40 + packet * 100 + index * 14;
+      if (reduced) { cards.push({el}); return; }
+      const r = el.getBoundingClientRect();
+      let dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+      if (seat === 1) [dx, dy] = [-dy, dx];
+      if (seat === 3) [dx, dy] = [dy, -dx];
+      const spread = j < 12 ? index - 1.5 : 0;
+      const width = Math.min(r.width, r.height);
+      cards.push({el, dx: dx + spread * width * 0.46, dy, tilt: spread * 7 - 8, delay});
+    });
+  }
+  if (!cards.length) {
+    timer = setTimeout(finish, 0);
+    return cancel;
+  }
+  for (const {el, dx, dy, tilt, delay} of cards) {
+    if (!reduced) {
+      el.style.setProperty('--tf-x', dx.toFixed(2) + 'px');
+      el.style.setProperty('--tf-y', dy.toFixed(2) + 'px');
+      el.style.setProperty('--tf-tilt', tilt + 'deg');
+      el.style.setProperty('--tf-delay', delay + 'ms');
+    }
+    el.classList.add('tf-deal-card');
+  }
+  if (reduced) felt.classList.add('tf-quiet');
+  felt.classList.add('tf-dealing');
+  timer = setTimeout(finish, reduced ? 180 : 2100);
+  return cancel;
+}
+
+const $=id=>document.getElementById(id);
+function get(key,fallback){try{return JSON.parse(localStorage.getItem('tingfeng1:'+key))??fallback}catch{return fallback}}
+function save(key,v){try{localStorage.setItem('tingfeng1:'+key,JSON.stringify(v))}catch{}}
+let page='play',game=newGame(),me=0,mode='单机',v=viewFor(game,0),selected=-1,logList=get('history',[]),sound=get('sound',true),hint=get('hint',true),speed=get('speed',660),timer=null,dialog='',ad=[],stage='ready',calls=[],sending=false;
+const button=(a,title,cl='',attrs='')=>`<button data-a="${a}" class="btn ${cl}" ${attrs}>${title}</button>`;
+const mini=(a,icon,label,cl='')=>button(a,ic(icon),'square '+cl,`title="${label}" aria-label="${label}"`);
+const disabled=b=>b?'disabled':'';
+const progress=d=>d===-1?'成型':d===0?'听牌':d+' 向听';
+const sign=x=>`<span class="${x>0?'plus':x<0?'minus':''}">${fmt(x)}</span>`;
+const options=(a,x)=>a.map((s,i)=>`<option value="${i}" ${i===x?'selected':''}>${s}</option>`).join('');
+function notify(s){if($('modal').open)$('modal').appendChild($('toast'));$('toast').textContent=s;$('toast').className='on';clearTimeout(notify.id);notify.id=setTimeout(()=>$('toast').className='',2600)}
+let audioCtx;
+function tick(done=false){
+ if(!sound)return;try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();let c=audioCtx;
+  if(c.state==='suspended')c.resume().catch(()=>{});
+  (done?[440,554,660]:[610,421]).forEach((freq,i)=>{let o=c.createOscillator(),gain=c.createGain(),t=c.currentTime+i*(done?.1:.023);o.type='triangle';o.frequency.value=freq;gain.gain.setValueAtTime(.09,t);gain.gain.exponentialRampToValueAtTime(.0001,t+(done?.35:.07));o.connect(gain);gain.connect(c.destination);o.start(t);o.stop(t+.4)})
+ }catch{}
+}
+function render(){
+ $('head').innerHTML=`<div class="brand"><a class="portal" aria-label="回到小站首页" title="回到小站首页" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></svg></a><span class="mark">${svg(art(18))}</span><b>听风</b><span>国标麻将</span></div>
+ <nav>${[['play','牌桌'],['calc','算番器'],['book','番种学习'],['history','对局记录']].map(([key,title])=>button('page:'+key,ic(key)+title,page===key?'current':'')).join('')}</nav>
+ <div class="toolbar">${mini('sound',sound?'audio':'mute',sound?'关闭音效':'打开音效') }${mini('settings','settings','对局设置') }${button('room',ic('users')+(mode==='单机'?'好友联机':'我的房间'),'invite')}</div>`;
+ $('content').className=page;
+ $('content').innerHTML=page==='play'?board():page==='calc'?calcPage():page==='book'?bookPage():historyPage();
+ if(dialog)renderModal();
+}
+function player(i){
+ let p=v.ps[i],active=v.phase==='turn'&&v.turn===i||v.phase==='ask'&&i===me&&v.actions.length;
+ return `<div class="player ${active?'active':''}">${portrait(i)}<div><div class="pname"><em>${wind[seatOf(v,i)]}</em><span title="${esc(p.name)}">${i===me&&p.name!=='我'?'我 · ':''}${esc(p.name)}</span></div><div class="subscore">${sign(p.score)} <small title="${p.flowers.map(t=>flowers[t-34]).join('')}">✿ ${p.flowers.length}</small></div></div></div>`
+}
+const relative=n=>(me+n)%4;
+function other(n){
+ let i=relative(n),p=v.ps[i];
+ return `<div class="op op${n}">${player(i)}<div class="hiddenHand">${strip(p.h)}${p.m.map(x=>strip(x.a)).join('')}</div></div>`
+}
+function river(n){
+ let i=relative(n),a=v.ps[i].river;
+ return `<div class="river r${n}">${a.map((t,j)=>tile(t,j===a.length-1&&v.last?.i===i?'latest':'')).join('')}</div>`
+}
+function compass(){
+ return `<div class="compass">${seq(4).map(n=>`<span class="dir d${n} ${v.phase!=='end'&&relative(n)===(v.phase==='ask'?v.offer.from:v.turn)?'lit':''}">${wind[seatOf(v,relative(n))]}</span>`).join('')}<div><strong>${v.remain}</strong><small>余牌</small></div></div>`
+}
+function actionLabel(a){
+ if(a[0]==='吃')return '吃 '+sets(+a.slice(1),'吃').map(rank).join('');
+ if(a.length>2)return a.slice(0,2)+' '+tileName(+a.slice(2));
+ if(a==='和')return (v.phase==='ask'?'和牌':'自摸')+' '+v.winning.total+'番';
+ return a
+}
+function status(){
+ if(stage==='dealing')return '正在发牌…';
+ if(sending)return '已提交，等待同步';
+ if(v.phase==='end')return v.end.i==null?'本局流局':esc(v.ps[v.end.i].name)+' · '+v.end.result.total+' 番';
+ if(v.phase==='ask')return (v.actions.length?'可操作 · ':'等待响应 · ')+esc(v.ps[v.offer.from].name)+(v.offer.rob?' 加杠 ':' 打出 ')+tileName(v.offer.t);
+ if(v.turn===me)return selected>=0?'已选 '+tileName(v.ps[me].h[selected])+' · 再点出牌':'轮到你出牌';
+ return esc(v.ps[v.turn].name)+' 正在出牌'
+}
+function board(){
+ if(stage==='ready')return welcome();
+ let p=v.ps[me],my=stage==='active'&&v.phase==='turn'&&v.turn===me,done=v.phase==='end',canNext=!room||room.host;
+ let actionButtons=stage==='dealing'?button('skip','跳过发牌','skip'):v.actions.filter(a=>a[0]!=='打').map(actionButton).join('');
+ let large=p.h.length>10;
+ return `<div class="mainboard">
+ <div class="tableTop"><div class="row"><b>${roundName(v)}</b><span class="divider"></span><span class="modeTag">${mode==='单机'?'单机对局':mode+' · '+esc(room?.code||'')}</span>${plans.length?button('plans',lockedRoute?'目标 · '+plans[0].name:'做牌方向','plan-shortcut'):'<span class="stake">8 番起和</span>'}</div><div class="row">${mini('help','help','玩法说明') }${mode==='单机'?button('new',ic('restart')+'重新开局','ghost'):button('room','房间详情','ghost')}</div></div>
+ <section class="felt ${stage==='dealing'?'starting':''}">
+ <div class="ornament"></div>
+ ${other(2)}${other(1)}${other(3)}
+ <div class="center">${compass()}${[0,1,2,3].map(river).join('')}</div>
+ <div class="homebar ${calls.length?'with-calls':''}">${player(me)}${calls.length?`<button data-a="compare" class="turnhint call-link" aria-live="polite"><span>${my?'<i></i>':''}${status()}</span> · <u>试算详情</u></button>`:`<div class="turnhint" aria-live="polite">${my?'<i></i>':''}${status()}</div>`}<div class="rightActions">${actionButtons}${my?button('discard','出牌','gold',disabled(selected<0||sending)):''}${done?button('settled','结算详情','')+(canNext?button('next','下一局','gold'):''):''}</div></div>
+ <div class="rack ${large?'':'short'}">${p.m.map(g=>strip(g.a,'meld')).join('')}<div class="tiles standing">${p.h.map((t,j)=>handSlot(t,j,p,my)).join('')}</div></div>
+ </section></div>
+ <aside class="analysis ${calls.length?'explaining':''}"><section class="coach"><div class="panelHead"><h3>${ic('wand')} 牌局助手</h3><button data-a="hint" role="switch" aria-label="牌局助手" aria-checked="${hint}" class="switch ${hint?'on':''}"></button></div>
+ ${stage==='dealing'?'<p class="muted quiet">发牌完毕后显示手牌分析。</p>':hint?coach()+routeStrip():`<p class="muted quiet">辅助已关闭。可随时开启向听数、推荐出牌和进张分析。</p>`}
+ </section><section class="feed"><div class="panelHead"><h3>${ic('history')} 行牌记录</h3>${button('log','查看全部','plain')}</div>${events(v.log.slice(0,5),v.ps.map(p=>p.name))}</section></aside>`
+}
+function events(log,names){
+ return `<div class="events">${log.map(({i,msg,t})=>`<div class="event">${i>=0?`<span class="dot dot${i}"></span><b>${esc(names[i])}</b>`:''}<span>${esc(msg)}</span>${t!=null?tile(t):''}</div>`).join('')}</div>`
+}
+function outList(r,clickable=false,cap=40){
+ return `<div class="outs">${r.outs.slice(0,cap).map(o=>`<div class="out ${o.valid===false?'notready':''}">${tile(o.t,'',clickable?'add:'+o.t:'')}<small>${o.ron!=null?o.ron+'/'+o.draw:'×'+o.left}</small></div>`).join('') || '<span class="muted">目前没有可见余张</span>'}${r.outs.length>cap?button('detail','+'+(r.outs.length-cap),'extra'):''}</div>`
+}
+function coach(){
+ if(calls.length)return callPanel();
+ if(v.phase==='end')return `<h2>${status()}</h2>${v.end.result?fansHTML(v.end.result):'<p>牌墙已尽，本局无人和牌。</p>'}${button('settled','查看四家结算','wide light')}`;
+ if(v.winning)return `<div class="winning">可和牌 <b>${v.winning.total} 番</b></div>${fansHTML(v.winning)}${button('detail','查看最优拆牌','wide light')}`;
+ let r=ad[0];if(!r)return '<p>等待下一张牌…</p>';
+ return `${v.below!=null?`<p class="warn">牌型完整，只有 ${v.below} 番，未达到起和标准。</p>`:''}<div class="metrics"><div><span>${r.t!=null?'打出后':'当前'}向听</span><strong>${r.d||'听牌'}${r.d>0?'<small> 向听</small>':''}</strong></div><div><span>有效进张</span><strong>${r.outs.length}<small> 种 </small>${r.total}<small> 张</small></strong></div></div>
+ ${r.t!=null?`<div class="recommend">${tile(r.t)}<div><span>${lockedRoute?'按目标打出':'建议打出'}</span><b>${tileName(r.t)}</b></div>${button('use','选中','small')}</div>`:''}
+ <div class="subhead"><span>${r.d===0?'听牌 · 点和 / 自摸':'有效牌及剩余张数'}</span>${button('detail','详细分析','plain')}</div>
+ ${outList(r,false,12)}
+ ${r.d===0?'<p class="muted">橙色表示点和及自摸均不足 8 番</p>':''}`
+}
+function analyze(){
+ ad=[];calls=[];
+ plans=[];
+ if(!hint||stage!=='active'||v.phase==='end')return;
+ let p=v.ps[me];ad=advice(p.h,p.m,visibleCounts(v,me),context(v,me));
+ if(v.actions.some(a=>/^(吃|碰|明杠|暗杠|加杠)/.test(a)))calls=callAdvice(v);
+ if(!v.winning)planTurn()
+}
+function fansHTML(z){return `<div class="fans">${z.fans.map(f=>`<button data-a="fan:${f.name}">${f.name}${f.n>1?' ×'+f.n:''} <strong>${f.points}</strong></button>`).join('')}</div>`}
+function comparePaths(z){
+ let alts=(z.variants||[]).slice(1);
+ if(!alts.length)return '';
+ return `<details class="variants"><summary>其他拆法的基础番数</summary>${alts.map(x=>`<p><b>${x.base} 番</b> · ${esc(x.kind)}<br><small>${esc(x.summary)}</small></p>`).join('')}</details>`
+}
+function breakdown(z){
+ if(!z||z.error)return `<p class="warn">${esc(z?.error)}</p>`;
+ return `<div class="result"><div class="scoreRow"><b>${z.total} 番</b><span class="${z.ok?'plus':'minus'}">${z.ok?'达到起和标准':'未满 8 番，不能和牌'}</span></div>${fansHTML(z)}
+ <h4>最优拆牌 <small>比较了 ${z.ways} 种组合与和牌位置</small></h4>
+ <div class="groups">${z.groups.map(g=>`<label>${strip(g.a)}<small>${g.k}</small></label>`).join('')}</div>
+ <p class="muted">和牌为 ${tileName(z.win)} · 基础 ${z.base} 番${z.ok?(' · 花牌 '+(z.total-z.base)+' 番'):' · 花牌不计入起和门槛'}</p>
+ ${comparePaths(z)}${z.skipped.length?`<p class="muted">已排除重复计分 · ${z.skipped.join('，')}</p>`:''}</div>`
+}
+function ranking(e){
+ return `<div class="ranking"><div><span>玩家</span><span>本局</span><span>累计</span></div>${e.names.map((n,i)=>`<div><b>${esc(n)} ${i===e.i?'· 和':i===e.from?'· 点炮':''}</b>${sign(e.changes[i])}<span>${fmt(e.totals[i])}</span></div>`).join('')}</div>`
+}
+function detailRows(list){
+ return list.map((r,j)=>`<div class="optionrow"><div class="row">${r.t==null?'当前手牌':'打 '+tileName(r.t)} ${j===0&&r.t!=null?'<em class="badge">首选</em>':''}<span class="push">${progress(r.d)} · ${r.outs.length} 种 ${r.total} 张</span></div>${outList(r)}</div>`).join('')
+}
+function historyPage(){
+ let wins=logList.filter(e=>e.i===e.seat).length,points=logList.reduce((n,e)=>n+e.changes[e.seat],0);
+ return `<div class="wrap"><div class="titlebar"><h1>对局记录</h1><span class="muted">本机最近 100 局</span></div>
+ <div class="sheet"><div class="stats"><b>${logList.length} <small>局</small></b><b>${wins} <small>次和牌</small></b><b>${sign(points)} <small>净得分</small></b></div>
+ ${logList.map((e,j)=>`<button class="record" data-a="record:${j}"><span>${e.round}<small>${new Date(e.when).toLocaleString('zh-CN')} · ${esc(e.mode)}</small></span><b>${e.i==null?'流局':esc(e.names[e.i])+' '+(e.i===e.from?'自摸':'和牌')+' '+e.result.total+' 番'}</b>${sign(e.changes[e.seat])}</button>`).join('')||'<div class="empty">还没有已结束的对局。<br>'+button('page:play','回到牌桌','light')+'</div>'}
+ </div></div>`
+}
+
+// The front page keeps the four hands concealed until a game is started.
+const levels={yes:'推荐',maybe:'谨慎',no:'不建议'};
+function welcome(){
+ const wall=strip(Array(14).fill(-1),'wallrow');
+ return `<div class="mainboard">
+ <div class="tableTop"><div class="row"><b>四人牌桌</b><span class="divider"></span><span class="modeTag">东风一局</span><span class="stake">8 番起和</span></div>${button('help',ic('help')+'玩法说明','ghost')}</div>
+ <section class="felt welcome"><div class="ornament"></div>
+ <div class="walls" aria-hidden="true">${seq(4).map(n=>`<div class="wall wall${n}">${wall}</div>`).join('')}</div>
+ <div class="welcome-center">
+ <div class="hero-tiles" aria-hidden="true">${tile(18)}${tile(31)}${tile(13)}</div>
+ <h1>听风麻将</h1><p class="welcome-caption">国标规则 · 8 番起和</p>
+ ${button('begin',`<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2q0-1 1.5-.3l9 5.3q1.6 1 0 2l-9 5.3Q3 15 3 14Z"/></svg>开始对局`,'gold start-game')}
+ <small>单机 · 三位电脑陪练</small>
+ </div></section></div>
+ <aside class="opening"><section class="coach"><div class="panelHead"><h3>${ic('wand')} 牌局助手</h3><button data-a="hint" role="switch" aria-label="牌局助手" aria-checked="${hint}" class="switch ${hint?'on':''}"></button></div>
+ <div class="intro-pair"><div class="touch-example" aria-hidden="true">${tile(2)}${tile(3,'selected')}${tile(4)}</div>
+ <h3>点两次，打出一张牌</h3><p>第一次点选，再点同一张打出。点另一张即可改选。</p></div>
+ <div class="guide-foot">${hint?'在「做牌方向」选中番型并点「跟做」，金色标记会提示先打哪张。吃碰杠前可试算能否够 8 番。':'助手已关闭，出牌和吃碰杠时将隐藏建议。'}</div>
+ </section>
+ <section class="coach example"><h3>${ic('bulb')} 吃哪组才够番？</h3>
+ <div class="demo-row">${tile(2)}<div>上家打出三万<small>可以吃 123、234 或 345</small></div></div>
+ <p>对比三种吃法，看看哪种能听牌、哪种还能凑够 8 番。</p>
+ ${button('sample','查看试算','wide light')}</section></aside>`
+}
+function demoView(){
+ const h=[0,1,3,4,5,13,13,15,16,17,21,22,27];
+ return {seat:0,round:0,dealer:0,phase:'ask',offer:{t:2,from:3},remain:58,
+  actions:['吃0','吃1','吃2','过'],ps:seq(4).map(i=>({h:i?[]:h,m:[],river:i===3?[2]:[],flowers:[]}))}
+}
+function handSlot(t,j,p,my){
+ const sel=selected===j,mark=hint&&my&&ad[0]?.t===t&&p.h.indexOf(t)===j&&!v.winning;
+ const plan=hint&&lockedRoute&&plans.find(r=>r.key===lockedRoute);
+ const keep=plan&&!mark&&p.h.slice(j).filter(x=>x===t).length<=plan.keep.filter(x=>x===t).length;
+ return `<button type="button" class="hand-slot ${keep?'keep ':''}${v.drawn&&v.turn===me&&j===p.h.length-1?'draw':''}" data-a="hand:${j}" aria-label="${tileName(t)}${keep?'，优先保留':mark?'，建议打出':''}" aria-pressed="${sel}" ${disabled(!my||sending)}>${tile(t,(sel?'selected ':'')+(mark?'suggest':''))}</button>`
+}
+// Preserve button identity and its original hit area when the tile is lifted.
+function pickHand(j){
+ if(stage!=='active'||v.phase!=='turn'||v.turn!==me||sending||dialog)return;
+ const h=v.ps[me].h;if(j!==-1&&(!Number.isInteger(j)||j<0||j>=h.length))return;
+ selected=j;
+ const slots=$('content').querySelectorAll?.('.hand-slot');
+ if(!slots?.length){render();return}
+ slots.forEach((b,k)=>{b.setAttribute('aria-pressed',String(j===k));b.firstElementChild.classList.toggle('selected',j===k)});
+ let label=$('content').querySelector('.turnhint'),confirm=$('content').querySelector('[data-a="discard"]');
+ if(label)(label.querySelector?.('span')||label).innerHTML='<i></i>'+status();
+ if(confirm)confirm.disabled=j<0;
+ if(j>=0)tick()
+}
+function actionButton(a){
+ const info=calls.find(x=>x.a===a);
+ if(!info)return button('act:'+a,actionLabel(a),a==='和'?'gold':a==='过'?'':'light',disabled(sending));
+ return button('act:'+a,`<b>${actionLabel(a)}</b><small>${levels[info.level]}</small>`,'call-btn '+info.level,`title="${esc(info.reason)}" ${disabled(sending)}`)
+}
+function callSummary(x){
+ return `<div class="call-item ${x.level}"><div><b>${actionLabel(x.a)}</b><strong>${levels[x.level]}</strong></div><p>${esc(x.reason)}</p></div>`
+}
+function callPanel(){
+ const r=ad[0];
+ return `<div class="callpanel" aria-live="polite">
+ <div class="subhead"><span>${v.phase==='ask'?tileName(v.offer.t)+' · 8 番判断':'开杠前试算'}</span>${button('compare','对比详情','plain')}</div>
+ ${v.winning?`<div class="winning">优先和牌 · ${v.winning.total} 番</div>`:''}
+ ${calls.map(callSummary).join('')}
+ <div class="base-line">${v.phase==='ask'?'过牌后':'不杠打'+tileName(r.t)} · ${progress(r.d)} · ${r.total} 张进张</div>
+ ${button('detail',v.winning?'查看和牌拆解':'查看当前进张','plain')}</div>`
+}
+function explainCall(x){
+ const isKong=x.a.includes('杠'),outs=x.outs||[];
+ return `<div class="call-breakdown">${callSummary(x)}<p class="muted">${esc(x.detail)}</p>
+ ${outs.length?`<div class="chance-grid ${isKong?'kong-grid':''}"><span>听牌</span><span>点和</span><span>自摸</span>${isKong?'<span>杠上开花</span>':''}
+ ${outs.map(o=>`<b>${tileName(o.t)} <small>×${o.left}</small></b>${[o.ron,o.draw,...(isKong?[o.supplement]:[])].map(n=>`<span class="${n>=8?'plus':'minus'}">${n} 番</span>`).join('')}`).join('')}</div>`:''}</div>`
+}
+function callDetails(example=false){
+ const sample=example?demoView():v;
+ let body=example?`<p>东圈东家，上家打出三万。试算下面这手牌的三种吃法。</p><div class="sample-hand">${strip(sample.ps[0].h)}</div>`:'';
+ let list=example?callAdvice(sample):calls;
+ return body+list.map(explainCall).join('')+'<p class="muted">花牌不计入起和门槛。余张是尚未看见的张数，可能在对手手中。特殊和法、后续改听可能改变结果。</p>'
+}
+function riskPanel(a){
+ const x=calls.find(y=>y.a===a);if(!x)return '';
+ const pass=v.phase==='ask'?'pass':'close',name=pass==='pass'?'过牌':'暂不杠';
+ return `${explainCall(x)}<div class="risk-actions">${button('proceed:'+a,'仍要'+actionLabel(a),'ghost') }${v.winning?button('takewin','和牌 '+v.winning.total+' 番','gold'):button(pass,name,'light')}</div>`
+}
+let dealCancel=null,dealBeats=[],dealSerial=0;
+function stopDeal(){
+ dealSerial++;dealCancel?.();dealCancel=null;
+ for(const id of dealBeats)clearTimeout(id);
+ dealBeats=[]
+}
+function completeDeal(){
+ if(stage!=='dealing')return;
+ stopDeal();stage='active';analyze();render();scheduleBot()
+}
+function animateDeal(){
+ const table=$('content').querySelector?.('.felt');
+ if(!table){completeDeal();return}
+ const id=++dealSerial;
+ try{
+  dealCancel=runDeal(table,(v.dealer-me+4)%4,()=>{if(id===dealSerial)completeDeal()});
+  tick();
+  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+   dealBeats=[410,810,1210,1630].map(t=>setTimeout(()=>{if(id===dealSerial)tick()},t));
+ }catch{completeDeal()}
+}
+
+// Separate the efficiency recommendation from an optional, explicit fan goal.
+let lockedRoute='',plans=[],routeMessage='';
+function planTurn(){
+ let p=v.ps[me],seen=visibleCounts(v,me),eff=ad;
+ if(lockedRoute)routeMessage='';
+ plans=fanRoutes(v,lockedRoute,eff);
+ if(!lockedRoute)return;
+ let chosen=plans.find(x=>x.key===lockedRoute);
+ if(!chosen&&v.phase==='ask'&&calls.length&&seen[v.offer.t]===4){
+  // The last copy can still be claimed while this response window is open.
+  let j=v.offer.from,ps=v.ps.slice();ps[j]={...ps[j],river:ps[j].river.slice(0,-1)};
+  let prior=fanRoutes({...v,ps},lockedRoute).find(r=>r.key===lockedRoute);
+  let live=prior&&calls.find(x=>fanRoutes(afterCallView(v,x.a),lockedRoute).some(r=>r.key===lockedRoute));
+  if(live){
+   chosen=prior;plans=[prior,...plans.filter(x=>x.name!==prior.name)];
+   routeMessage='最后一张'+tileName(v.offer.t)+'，现在可'+actionLabel(live.a)+'保留目标。'
+  }
+ }
+ if(!chosen){
+  routeMessage=lockedRoute.split('-')[0]+'的原路线已不适合，已恢复自动建议。';
+  lockedRoute='';plans=fanRoutes(v,'',eff);return
+ }
+ let drop=chosen.discard;
+ if(drop!=null&&v.phase==='turn'&&v.turn===me){
+  let r=eff.find(x=>x.t===drop)||{...improve(remove(p.h,drop),p.m,seen,context(v,me)),t:drop};
+  if(eff[0].d===0&&eff[0].legal>0&&(!r.legal||r.d>0)){
+   routeMessage='优先保留已够 8 番的听牌，已恢复自动建议。';
+   lockedRoute='';plans=fanRoutes(v,'',eff);return
+  }
+  ad=[r,...eff.filter(x=>x.t!==drop)]
+ }
+ for(let x of calls){
+  let sim=afterCallView(v,x.a),next=fanRoutes(sim,lockedRoute).find(r=>r.key===lockedRoute);
+  if(!next){
+   x.detail=x.reason+'。'+x.detail;
+   x.reason='会破坏目标「'+chosen.name+'」';x.level='no'
+  }else if(x.discard!=null&&next.discard!=null&&x.discard!==next.discard&& !next.unlocked?.includes(x.discard)){
+   x.detail+=' 若优先做'+chosen.name+'，可改打'+tileName(next.discard)+'。';
+   if(x.level==='yes'){x.level='maybe';x.reason='与目标舍牌不同，请比较两条路线'}
+  }
+ }
+}
+function missingText(r){
+ if(r.proof)return tileName(r.proof.t)+(r.proof.self?'自摸':'点和')+' '+r.proof.points+' 番';
+ if(['全不靠','七星不靠'].includes(r.name))return '已有 '+r.used+' 种，缺 '+(14-r.used)+' 种';
+ if(['全大','全中','全小','小于五','大于五','推不倒'].includes(r.name))return '符合条件 '+r.used+'/14';
+ if(r.name==='七对')return '已有 '+(r.used/2)+' 对，还需 '+(7-r.used/2)+' 对';
+ if(r.name==='混一色'||r.name==='清一色')return '留'+('万筒条'[+r.key.split('-')[1]])+'牌'+(r.name==='混一色'?'和字牌':'')+' · '+r.used+'/14';
+ if(r.need.length)return (r.name==='碰碰和'?'可碰 ':'缺 ')+r.need.map(tileName).join('、');
+ if(r.name==='十三幺'&&r.used<14)return '等任意一种幺九牌配对';
+ return r.target===14?'继续整理面子和将牌':'目标组合已齐，检查其余手牌'
+}
+function routeStrip(){
+ if(v.winning||v.phase==='end')return '';
+ if(!plans.length&&!routeMessage)return '<div class="directions"><b>做牌方向</b><p class="dir-empty">暂时没有明显的目标番型，先按进张建议整理手牌。</p></div>';
+ let top=plans[0];
+ return `<div class="directions"><div class="subhead"><b>${lockedRoute?'当前目标':'做牌方向'}</b>${top?button('plans','看留牌与打法','plain'):''}</div>
+ ${routeMessage?`<div class="muted">${esc(routeMessage)}</div>`:''}
+ ${plans.slice(0,3).map((r,j)=>`<button data-a="plans:${r.key}" class="dir-row ${lockedRoute===r.key?'tracking':''}"><span>${lockedRoute===r.key?ic('check'):''}${r.name} <small>${r.points} 番</small></span><small>${esc(missingText(r))}</small></button>`).join('')}
+ ${lockedRoute?`<div class="plan-key"><span>青线标出优先留牌</span>${button('auto','恢复自动建议','plain')}</div>`:''}</div>`
+}
+function routeDetails(){
+ let rows=plans.slice(0,4);
+ if(modalArg)rows.sort((a,b)=>Number(b.key===modalArg)-Number(a.key===modalArg));
+ return `<p class="muted">根据手牌和桌面明牌估算。标题标注的是单个番型的分值，已够 8 番的听口会另列算番明细。</p>
+ ${lockedRoute?button('auto','恢复自动建议','small'):''}
+ ${rows.map(r=>{
+ let gap=r.points<8&&!r.proof?' · 另需至少 '+(8-r.points)+' 番':'',active=r.key===lockedRoute;
+ let cost=r.discard!=null?shanten(counts(remove(v.ps[me].h,r.discard)),v.ps[me].m.length)-Math.min(...ad.map(x=>x.d)):0;
+ let choices=r.name==='七对'?'待配单张':r.name==='碰碰和'?'可碰的牌':'还缺';
+ return `<section class="path-block"><div class="row"><h3>${r.name}</h3><span class="badge">${r.points} 番${gap}</span>
+ ${r.instant?'':button(active?'auto':'focus:'+r.key,active?'取消目标':'跟做','push small '+(active?'':'light'))}</div>
+ <p>${esc(r.note)}</p>
+ ${cost>0?`<p class="warn">保留这组牌会比最快的打法多 ${cost} 向听。</p>`:''}
+ ${r.keep.length?`<div class="tileline"><small>优先留</small>${strip(r.keep)}</div>`:''}
+ ${r.need.length?`<div class="tileline"><small>${choices}</small>${strip(r.need)}</div>`:''}
+ <div class="route-bottom">${r.discard!=null?'建议先打 '+tileName(r.discard)+' · ':''}${esc(missingText(r))}</div>
+ ${r.proof?`<div class="proof-line">按这条听口可达 8 番 · ${r.proof.fans.map(f=>esc(f.name)+' '+f.points).join(' + ')} = ${r.proof.points} 番</div>`:''}
+ </section>`
+ }).join('')||'<p>牌型已变化，请回到牌桌查看最新建议。</p>'}
+ <p class="muted">「跟做」会优先留住目标牌，可能牺牲部分进张。若目标与当前可和的听牌冲突，助手会优先保留和牌机会。</p>`
+}
+
+const starter=()=>({h:[],m:[],o:{self:false,after:false,rob:false,last:false,fourth:false,round:0,seat:0,flowers:0},k:'立牌'});let cal=starter(),undo=[],chosen='全部',search='',learning='guide',quiz=null,quizWins=0,quizCount=0;
+const tests=[
+ {label:'两面听',h:[0,1,2,3,4,5,15,16,17,21,22,13,13]},
+ {label:'十三幺',h:[...orphans,27]},
+ {label:'连七对',h:[0,0,1,1,2,2,3,3,4,4,5,5,6,6]},
+ {label:'九莲宝灯',h:[0,0,0,1,2,3,4,5,6,7,8,8,8,4]},
+ {label:'明暗杠',h:[4,5,6,9,10,11,30,30],m:[group(31,'明杠'),group(28,'暗杠')]},
+ {label:'组合龙',h:[...knits[0],14,15,16,31,31]},
+ {label:'拆法对比',h:[1,2,3,1,2,3,1,2,3,23,24,25,30,30]}
+];
+function updateCal(f){
+ let c=structuredClone(cal);f(c);if(!c.m.some(kong))c.o.after=false;
+ if(c.h.length+3*c.m.length>14||c.m.length>4)return notify('已满十四张，请先移除一张牌');
+ let err=validate(c.h,c.m,c.o,c.h.length+3*c.m.length===14);
+ if(err){notify(err);render();return}
+ undo.push(cal);if(undo.length>90)undo.shift();cal=c;render()
+}
+function canAdd(t){
+ let {h,m,k}=cal,n=h.length+3*m.length;
+ if(n+(k==='立牌'?1:3)>14||k==='吃'&&(t>=27||rank(t)>7))return false;
+ return !counts([...h,...packs(m),...(k==='立牌'?[t]:sets(t,k))]).some(x=>x>4)
+}
+function changeOpt(key,val){
+ updateCal(c=>{
+  let o=c.o;o[key]=val;
+  if(key==='self'){if(val)o.rob=false;else o.after=false}
+  if(key==='rob'&&val)Object.assign(o,{fourth:false,self:false,last:false,after:false});
+  if(key==='after'&&val)Object.assign(o,{self:true,rob:false});
+  if(['fourth','last'].includes(key)&&val)o.rob=false
+ })
+}
+function calcResult(){
+ let {h,m,o}=cal,n=h.length+m.length*3;
+ if(n<13)return `<div class="empty"><div class="emptytile">${ic('calc')}</div><h3>再选 ${13-n} 张查看听牌</h3><p>13 张分析进张，14 张自动算番。<br>最后选入的立牌作为和牌。</p><div class="row wraprow">${tests.map((e,i)=>button('example:'+i,e.label,'small')).join('')}</div></div>`;
+ let r=n===14?score(h,m,o):null;
+ if(r&&!r.error)return breakdown(r);
+ if(n===14&&validate(h,m,o))return `<p class="warn">${r.error}</p>`;
+ let a=advice(h,m,counts(h.concat(packs(m))),{seat:o.seat,round:o.round,flowers:o.flowers});
+ if(n===13&&a[0].d===0){
+  let waits=a[0].outs.map(({t,left})=>({t,left,z:score([...h,t],m,o)}));
+  return `<h2>听 ${waits.length} 种牌</h2><p class="muted">按左侧选项试算，点击牌面补入和牌。</p><div class="waits">${waits.map(({t,left,z})=>`<div>${tile(t,'','wait:'+t,disabled(z.error))}<strong class="${z.ok?'plus':'minus'}">${z.error?'不兼容':z.total+'番'}</strong><small>${z.error?'条件冲突':z.ok?'可和':'未起和'}</small></div>`).join('')}</div>`
+ }
+ return `<h2>${n===14?'尚未成和，建议打出 '+tileName(a[0].t):progress(a[0].d)}</h2><p class="muted">进张只减去已录入的牌。听牌时标注常规点和 / 自摸番数。</p>${detailRows(a)}`
+}
+function calcPage(){
+ let {h,m,o,k}=cal,n=h.length+3*m.length;
+ let indices=seq(h.length);if(n===14&&h.length)indices.pop();indices.sort((a,b)=>h[a]-h[b]);if(n===14&&h.length)indices.push(h.length-1);
+ return `<div class="wrap"><div class="titlebar"><h1>国标算番器</h1>${button('import','导入我的手牌','light',stage==='active'?'':'disabled title="开始对局后可以导入"')}</div>
+ <div class="cols"><section class="sheet"><div class="row wraprow modes">${['立牌','吃','碰','明杠','暗杠'].map(s=>button('mode:'+s,s,s===k?'light':'')).join('')}<span class="push"></span>${mini('undo','undo','撤销') }${button('reset','清空')}</div>
+ <div class="palette">${[ids.slice(0,9),ids.slice(9,18),ids.slice(18,27),ids.slice(27)].map(a=>`<div class="tiles">${a.map(t=>tile(t,'','add:'+t,disabled(!canAdd(t)))).join('')}</div>`).join('')}</div>
+ <div class="subhead"><span>手牌 ${n} / 14</span><small>${k==='吃'?'点顺子的第一张':n===14?'金框为和牌，点牌移除':'点牌移除，杠按三张计'}</small></div>
+ <div class="calrack">${m.map((g,j)=>`<button data-a="rmM:${j}">${strip(g.a)}<small>${g.k}</small></button>`).join('')}${indices.map(i=>tile(h[i],n===14&&i===h.length-1?'latest':'','rmH:'+i)).join('')||(!m.length?'在上方选择麻将牌':'')}</div>
+ <div class="row wraprow opts">${[['self','自摸'],['fourth','和绝张'],['rob','抢杠和'],['last',o.self?'妙手回春':'海底捞月'],['after','杠上开花']].map(([key,title])=>`<label><input type="checkbox" data-opt="${key}" ${o[key]?'checked':''} ${disabled(key==='after'&&!m.some(kong))}>${title}</label>`).join('')}</div>
+ <div class="row wraprow opts">${[['round','圈风'],['seat','门风'],['flowers','花牌']].map(([key,label])=>`<label>${label}<select data-opt="${key}">${options(key==='flowers'?seq(9):[...wind],o[key])}</select></label>`).join('')}</div></section>
+ <section class="sheet calcresult"><h3>${ic('bars')} 牌型分析</h3>${calcResult()}${n>=13?`<hr><div class="row wraprow">${tests.map((e,i)=>button('example:'+i,e.label,'small')).join('')}</div>`:''}</section></div></div>`
+}
+function fanInfo(key){
+ let f=guide[key];return `<p>${f.d}</p>${exclusions[key]?'<p class="muted">不另计 '+exclusions[key]+'</p>':''}${key==='明暗杠'?'<p class="muted">这是 81 个基础番种以外的补充计分项。</p>':''}`
+}
+function fanList(){
+ return Object.keys(guide).filter(k=>(chosen==='全部'||guide[k].n===+chosen)&&(!search||k.includes(search)||guide[k].d.includes(search))).map(k=>`<details><summary><span>${guide[k].n} 番</span>${k}</summary>${fanInfo(k)}</details>`).join('')||'<p class="muted">没有匹配的番种</p>'
+}
+function shuffled(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=rnd(i+1);[x[i],x[j]]=[x[j],x[i]]}return x}
+function nextQuiz(){
+ let prior=quiz?.id,kind=rnd(4);
+ if(kind===3){
+  for(let trial=0;trial<10;trial++){
+   let h=sorted(newGame().ps[0].h),a=advice(h,[]);
+   if(!a[0]||a[0].d<1)continue;
+   let r=a[0],choices=shuffled(unique(h).filter(t=>!a.some(x=>x.t===t&&x.total===r.total))).slice(0,3);
+   if(choices.length<3)continue;
+   let ans=tileName(r.t);
+   quiz={id:'何切',title:'只看牌效率，四个选项中打哪张最好？',h,m:[],ans,choices:shuffled([ans,...choices.map(tileName)]),why:'优先向听数更低，其次进张更多。打出 '+ans+' 后为 '+progress(r.d)+'，共有 '+r.outs.length+' 种、'+r.total+' 张有效牌。',row:r};
+   return
+  }
+  kind=0
+ }
+ if(kind===0){
+  let key=shuffled(Object.keys(guide).filter(k=>k!==prior))[0],ans=guide[key].n+' 番';
+  quiz={id:key,title:key+' 计多少番？',choices:shuffled([ans,...shuffled(unique(Object.values(guide).map(f=>f.n+' 番')).filter(x=>x!==ans)).slice(0,3)]),ans,why:guide[key].d};return
+ }
+ let src=shuffled(tests.filter(x=>x.label!==prior))[0],h=src.h.slice(),m=src.m||[],self=!!rnd(2);
+ if(kind===1){
+  if(h.length+3*m.length===14)h.pop();
+  let outs=improve(h,m,counts(h.concat(packs(m)))).outs,ans=outs.length+' 种';
+  quiz={id:src.label,title:'这手牌有几种结构听牌？',h,m,choices:shuffled([ans,...shuffled([1,2,3,4,6,9,13].map(x=>x+' 种').filter(x=>x!==ans)).slice(0,3)]),ans,why:'暂不考虑八番门槛，可成型的牌有 '+outs.map(x=>tileName(x.t)).join('、')+'。'};return
+ }
+ if(h.length===13&&!m.length)h.push(rnd(2)?20:23);
+ let z=score(h,m,{self}),ans=z.total+' 番';
+ quiz={id:src.label,title:'东圈东家，'+(self?'自摸':'点和')+tileName(h.at(-1))+'，共几番？',h,m,choices:shuffled([ans,...shuffled([-2,-1,1,2,4,8].map(n=>z.total+n+' 番')).slice(0,3)]),ans,why:z.ok?'可以起和。':'未达到起和标准。',z}
+}
+function practice(){
+ if(!quiz)nextQuiz();let q=quiz;
+ return `<div class="sheet quiz"><div class="subhead">模拟练习<span>答对 ${quizWins} / ${quizCount}</span></div><h2>${q.title}</h2>
+ ${q.h?`<div class="groups">${q.m.map(g=>`<label>${strip(g.a)}<small>${g.k}</small></label>`).join('')}${strip(q.h)}</div>`:''}
+ <div class="answers">${q.choices.map((s,i)=>button('answer:'+i,s,!q.given?'':s===q.ans?'light':s===q.given?'bad':'',disabled(q.given))).join('')}</div>
+ ${q.given?`<h3>${q.ans===q.given?'回答正确':'正确答案为 '+q.ans}</h3><p>${q.why}</p>${q.z?breakdown(q.z):q.row?outList(q.row):''}${button('nextquiz','下一题','gold')}`:'<p class="muted">按本页国标口径作答，选择后查看解析。</p>'}</div>`
+}
+function bookPage(){
+ return `<div class="wrap"><div class="titlebar"><h1>番种学习</h1><div class="row">${button('guide','番种表',learning==='guide'?'light':'') }${button('quiz','模拟练习',learning==='quiz'?'light':'')}</div></div>
+ ${learning==='quiz'?practice():`<section class="sheet"><div class="row wraprow"><h3>81 个基础番种 · 明暗杠补充项</h3><input class="push" id="search" placeholder="搜索番种或规则" value="${esc(search)}"></div><div class="row wraprow filters">${['全部',88,64,48,32,24,16,12,8,6,5,4,2,1].map(s=>button('filter:'+s,s+(s==='全部'?'':'番'),String(s)===chosen?'light':'')).join('')}</div><div id="fanlist">${fanList()}</div>
+ <footer>计分参考 <a href="https://mahjong-europe.org/portal/images/docs/mcr_EN.pdf" target="_blank" rel="noopener noreferrer">麻将竞赛规则</a> 与 <a href="https://majiang.world/pdf/mcr2025.pdf" target="_blank" rel="noopener noreferrer">国际麻将联盟 2025 试行补充细则</a>。用于练习，赛事以当场裁判为准。</footer></section>`}</div>`
+}
+
+let room=null,roomNote='',connecting=false,netPeer=null,invited=new Map(),connectionAttempt=0,localChild=false;
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const makeCode=()=>seq(8).map(()=>alphabet[rnd(alphabet.length)]).join('');
+const clean=s=>String(s||'').replace(/[^\u3400-\u9fffA-Za-z0-9 _-]/g,'').trim().slice(0,8)||'牌友';
+function roomUI(){
+ if(room)return `<p>${room.local?'本机测试 · 仅限当前设备':'好友对局 · 房主保持页面开启'}</p><div class="roomcode">${esc(room.code)} ${!room.local?mini('copy','copy','复制房间码'):''}</div>
+ <div class="players">${seq(4).map(i=>`<div>${portrait(i)} <b>${esc(room.names[i]||'空位')}</b> <span>${i===0?'房主':room.names[i]?'已入座':'电脑补位'}</span></div>`).join('')}</div>
+ ${room.host&&!room.started?`<div class="row wraprow">${room.local?button('popup','打开测试窗口','light',disabled(room.names.filter(Boolean).length===4)):''}${button('start','开始对局','gold')}</div><p class="muted">${room.local?'每开一个窗口就多一位玩家。允许弹窗后切换到另一个窗口操作。':'把房间码分享给使用同一版本的朋友。最多四人，空位由电脑补齐。'}</p>`:`<p>${room.started?'对局进行中':room.note||'等待房主开始…'}</p>`}
+ ${room.host&&room.started?room.names.map((name,i)=>name&&i!==0?button('replace:'+i,esc(name)+' 改电脑','small'):'').join(''):''}
+ <p class="muted">${roomNote?esc(roomNote):''}</p>${button('leave',room.host?'解散房间':'离开房间','ghost')}`;
+ return `<label class="field">昵称<input id="nickname" maxlength="8" value="${esc(get('nickname','牌友'))}"></label>
+ <div class="row">${button('local','本机双窗口测试','wide light',disabled(connecting))}</div><p class="muted">同一台电脑分窗口入座，无需网络或注册。开局后空座由电脑补齐。</p>
+ <hr><h4>异地好友房</h4>
+ <div class="row">${button('host','创建房间','gold',disabled(connecting))}<input class="codeInput" id="code" maxlength="8" autocomplete="off" placeholder="8 位房间码">${button('join','加入','',disabled(connecting))}</div>
+ <p class="muted">使用好友房时才会加载 PeerJS 并通过公共信令服务建立点对点连接。房主负责发牌和裁决，请与信任的朋友游玩。部分网络无法直连。</p>
+ <p class="warn">${esc(roomNote)}</p><p class="muted">进入房间后当前单机牌局暂停，退出可继续。</p>`
+}
+let paused=null,pausedStage='ready';
+function pauseSolo(){
+ if(!paused){paused=game;pausedStage=stage;clearTimeout(timer);selected=-1}
+}
+function hostRoom(local,code,name){
+ pauseSolo();room={local,host:true,code,names:[name,null,null,null],links:new Map(),started:false};
+ mode=local?'本机房':'好友房';roomNote='';connecting=false;me=0;dialog='room';render()
+}
+function inform(){
+ if(!room?.host)return;
+ for(let [i,link] of room.links){
+  let msg=room.started?{type:'state',v:viewFor(game,i)}:{type:'lobby',seat:i};
+  try{link.send({...msg,names:room.names.slice()})}catch{}
+ }
+}
+function acceptLink(link,name){
+ if(!room?.host||room.started||!room.names.includes(null)){link.send({type:'exit',message:'房间已满或已开局'});return}
+ roomNote='';let i=room.names.indexOf(null);room.links.set(i,link);let label=clean(name);
+ let count=2;while(room.names.includes(label))label=clean(name).slice(0,6)+' '+(count++);
+ room.names[i]=label;
+ link.data(msg=>{
+  if(!room?.host||room.links.get(i)!==link)return;
+  if(msg?.type==='leave'){removeSeat(i);return}
+  let sameOffer=game.phase==='ask'&&Number.isInteger(msg?.rev)&&msg.rev>=game.offer.rev&&msg.rev<=game.rev;
+  if(!room.started||msg?.type!=='move'||(msg.rev!==game.rev&&!sameOffer)||msg.id!==game.id){inform();return}
+  if(act(game,i,msg.a))syncGame();else inform()
+ });
+ link.end(()=>{if(room?.links?.get(i)===link)removeSeat(i)});
+ inform();render()
+}
+function removeSeat(i){
+ let l=room?.links?.get(i);if(!l)return;room.links.delete(i);room.names[i]=null;
+ try{l.send({type:'exit',message:'你已离开房间'})}catch{}
+ if(room.started){game.ps[i].name=bots[i];logPlay(game,i,'电脑接管');syncGame()}else{inform();render()}
+}
+function attachGuest(link,code,local){
+ pauseSolo();room={host:false,code,local,link,names:[],started:false};mode=local?'本机房':'好友房';connecting=false;roomNote='';dialog='room';render();
+ link.data(msg=>{
+  if(room?.link!==link)return;
+  if(msg?.type==='exit')return leaveRoom(msg.message);
+  if(!Array.isArray(msg?.names)||msg.names.length!==4)return;
+  room.names=msg.names.map(n=>n&&clean(n));
+  if(msg.type==='lobby'){me=msg.seat;dialog='room';render();return}
+  if(msg.type!=='state'||!msg.v)return;
+  if(!Number.isInteger(msg.v.seat)||msg.v.seat<1||msg.v.seat>3||!Array.isArray(msg.v.ps)||msg.v.ps.length!==4||!Array.isArray(msg.v.actions)||msg.v.actions.some(x=>typeof x!=='string'||! /^(打\d+|吃\d+|碰|明杠|暗杠\d+|加杠\d+|和|过)$/.test(x)))return;
+  if(!room.started){room.started=true;page='play';dialog=''}
+  receive(msg.v,msg.v.id!==v.id&&msg.v.rev===0)
+ });
+ link.end(()=>{if(room?.link===link)leaveRoom('与房主的连接已断开')})
+}
+function leaveRoom(note='已退出房间'){
+ connectionAttempt++;clearTimeout(timer);connecting=false;roomNote='';
+ let old=room;room=null;
+ if(old?.host)for(let link of old.links.values()){try{link.send({type:'exit',message:'房间已解散'})}catch{}}
+ else if(old)try{old.link.send({type:'leave'})}catch{}
+ let prev=netPeer;netPeer=null;if(prev)setTimeout(()=>prev.destroy(),200);
+ stopDeal();stage=pausedStage;invited.clear();mode='单机';me=0;game=paused||game;paused=null;page='play';dialog='';closeModal();syncGame();if(note)notify(note)
+}
+function localLink(port,win){
+ let cb=()=>{},stop=()=>{};port.onmessage=e=>cb(e.data);port.start();
+ let interval=setInterval(()=>{if(!room||win.closed){clearInterval(interval);if(win.closed)stop()}},1200);
+ return {send:x=>port.postMessage(x),data:f=>cb=f,end:f=>stop=f}
+}
+function popup(){
+ let key=makeCode()+makeCode(),url=location.href.split('#')[0]+'#seat='+key;
+ let w=window.open(url,'tf'+key,'popup,width=1120,height=800');
+ if(!w){roomNote='当前浏览器阻止了弹窗，请允许弹窗后重试。';renderModal();return}
+ invited.set(key,w);roomNote='等待测试窗口入座…';renderModal()
+}
+function localBoot(){
+ const key=location.hash.match(/^#seat=([A-Z2-9]{16})$/)?.[1];
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
+  if(e.data?.type==='tf:ready'&&room?.local&&room.host&&e.source&&invited.get(e.data.key)===e.source){
+   invited.delete(e.data.key);let pair=new MessageChannel();
+   e.source.postMessage({type:'tf:port',key:e.data.key,code:room.code},'*',[pair.port2]);
+   acceptLink(localLink(pair.port1,e.source),'测试玩家'+(room.names.indexOf(null)+1))
+  }else if(key&&e.data?.type==='tf:port'&&e.data.key===key&&e.source===window.opener&&e.ports[0]&&!localChild){
+   localChild=true;attachGuest(localLink(e.ports[0],window.opener),e.data.code,true)
+  }
+ });
+ if(key&&window.opener)window.opener.postMessage({type:'tf:ready',key},'*');
+ window.addEventListener('pagehide',()=>{if(room&&!room.host)try{room.link.send({type:'leave'})}catch{}})
+}
+function loadPeer(){
+ if(window.Peer)return Promise.resolve();
+ return new Promise((ok,no)=>{
+  let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+  s.onload=()=>window.Peer?ok():no();s.onerror=no;document.head.appendChild(s)
+ })
+}
+function parsePacket(s){
+ return JSON.parse(s,(k,val)=>{
+  if(['__proto__','constructor','prototype'].includes(k))throw Error('无效数据');
+  if(typeof val==='string'&&(val.length>500||/[<>"'&\u0000-\u001f]/.test(val)))throw Error('无效数据');
+  return val
+ })
+}
+function peerLink(c){return {send:m=>c.send(JSON.stringify(m)),data:f=>c.on('data',s=>{if(typeof s==='string'&&s.length<65000)try{f(parsePacket(s))}catch{}}),end:f=>{c.on('close',f);c.on('error',f)}}}
+async function connectRoom(host,name,code){
+ if(!host&&!/^[A-Z2-9]{8}$/.test(code)){roomNote='请填写 8 位房间码';renderModal();return}
+ let ticket=++connectionAttempt;connecting=true;roomNote='正在连接好友房…';renderModal();
+ function fail(message){
+  if(ticket!==connectionAttempt)return;
+  if(room){roomNote=message;if(dialog==='room')renderModal();else notify(message);return}
+  connectionAttempt++;netPeer?.destroy();netPeer=null;connecting=false;roomNote=message;if(dialog==='room')renderModal()
+ }
+ setTimeout(()=>{if(connecting&&ticket===connectionAttempt)fail('连接超时，请检查网络或使用本机测试。')},18000);
+ try{
+  await loadPeer();if(ticket!==connectionAttempt)return;
+  let id='tingfeng-v1-'+code,peer=netPeer=host?new Peer(id,{debug:0,secure:true}):new Peer({debug:0,secure:true});
+  peer.on('error',e=>fail(e.type==='peer-unavailable'?'找不到房间，请核对房间码。':'未能连接到好友房，可重试或用本机测试。'));
+  peer.on('open',()=>{
+   if(ticket!==connectionAttempt||room)return;
+   if(host){
+    hostRoom(false,code,name);
+    peer.on('connection',c=>{c.on('open',()=>{if(ticket===connectionAttempt)acceptLink(peerLink(c),c.metadata?.name)})})
+   }else{
+    let c=peer.connect(id,{reliable:true,metadata:{name}});
+    c.on('open',()=>{if(ticket===connectionAttempt)attachGuest(peerLink(c),code,false)});
+    c.on('error',()=>fail('无法建立直连，请检查网络。'))
+   }
+  })
+ }catch{fail('无法加载联机组件。单机与本机测试仍可使用。')}
+}
+
+let modalArg='',beforeDialog=null;
+function openModal(id,arg=''){
+ if(id==='fan'&&dialog&&dialog!=='fan')beforeDialog=[dialog,modalArg];
+ else beforeDialog=null;
+ dialog=id;modalArg=arg;renderModal()
+}
+function closeModal(force=false){
+ if(!force&&beforeDialog){[dialog,modalArg]=beforeDialog;beforeDialog=null;renderModal();return}
+ if(!force&&room&&!room.started){if(dialog!=='room')openModal('room');return}
+ if(connecting&&!room){connecting=false;connectionAttempt++;netPeer?.destroy();netPeer=null;roomNote=''}
+ dialog='';beforeDialog=null;if($('toast').parentNode===$('modal'))document.body.appendChild($('toast'));$('modal').close()
+}
+function renderModal(){
+ let title='',body='',arg=modalArg;
+ switch(dialog){
+ case 'plans':title='这手牌适合做什么？';body=routeDetails();break;
+ case 'sample':title='三万的三种吃法';body=callDetails(true);break;
+ case 'compare':title='吃碰杠 · 8 番试算';body=callDetails();break;
+ case 'risk':title='不建议'+actionLabel(arg);body=riskPanel(arg);break;
+ case 'room':title=room?'我的房间':'好友联机';body=roomUI();break;
+ case 'leave':title=room?.host?'解散房间？':'退出房间？';body=`<p>${room?.host?'其他玩家也会离开此房间。':'你的座位将由电脑接管。'}当前未结束的联机牌局不会记入历史。</p>${button('room','返回') } ${button('bye','确认退出','gold')}`;break;
+ case 'settings':title='对局设置';body=`<h4>电脑出牌速度</h4><div class="row">${[[1100,'慢速'],[660,'正常'],[240,'快速']].map(([n,s])=>button('speed:'+n,s,n===speed?'light':'')).join('')}</div>
+ <h4>辅助与音效</h4><div class="row">${button('hint','牌局助手 · '+(hint?'开':'关'),hint?'light':'')}${button('sound','出牌音效 · '+(sound?'开':'关'),sound?'light':'')}</div><p class="muted">联机速度由房主控制。设置与对局记录保存在本机浏览器。</p>`;break;
+ case 'new':title='重新开局？';body=`<p>未完成的本局不会结算，新牌桌的累计分从零开始。历史记录保留。</p><div class="row">${button('close','继续对局') }${button('fresh','重新发牌','gold')}</div>`;break;
+ case 'help':title='牌桌玩法';body=`<p>点击「开始对局」发牌。点手牌选中，再点同一张或按「出牌」。点击其他手牌改选。金色小标记是建议舍牌，也可关闭助手。电脑自动摸打，轮到你响应时会等待。</p><p>开启牌局助手后，每项吃碰杠都会显示「推荐」「谨慎」或「不建议」。在「做牌方向」中点「看留牌与打法」，选择「跟做」后，建议舍牌会优先照顾这个目标。点「对比详情」查看舍牌、进张和点和、自摸的基础番数。若选择不建议的操作，可先查看理由再决定。</p><p>和牌优先于碰和杠，其次为吃。只可吃上家的牌。多家同时和时按出牌者下家起的顺序截和。</p><p>八番起和，花牌在达到门槛后才计入总分。自摸时三家各付 8 加总番数，点和时点炮者付 8 加总番数，其余两家各付 8。流局不计分。</p><p>每盘顺次轮庄，每四盘换圈。练习桌不设罚分与局时限制。好友房可由房主将离线玩家换为电脑。</p>`;break;
+ case 'detail':title=v.winning?'和牌分析':'进张分析';body=v.winning?breakdown(v.winning):`<p class="muted">${lockedRoute?'首选舍牌优先保留「'+lockedRoute.split('-')[0]+'」所需的牌，其余按牌效排列。':'按最少向听筛选，听牌时优先考虑够番的余张，再按有效进张数排序。'}余张已扣除自己的牌和桌面明牌，可能仍在他人手里。听牌时牌下为常规点和 / 自摸番数，已计明示三张的和绝张，不含花牌和其他特殊和法。</p>${detailRows(ad)}`;break;
+ case 'log':title='本局行牌记录';body=events(v.log,v.ps.map(p=>p.name));break;
+ case 'fan':if(!Object.hasOwn(guide,arg))return;title=arg+' · '+guide[arg].n+' 番';body=fanInfo(arg);break;
+ case 'record':case 'settled':{
+  let e=dialog==='record'?logList[+arg]:v.end;if(!e){closeModal(true);return}
+  title=e.round+' · '+(e.i==null?'荒庄流局':esc(e.names[e.i])+(e.i===e.from?'自摸':'和牌'));
+  body=ranking(e)+(e.result?breakdown(e.result):'<p>本局无人和牌。</p>')+(dialog==='record'?`<details><summary>最后 60 条行牌记录</summary>${events(e.log,e.names)}</details>`:!room||room.host?button('next','下一局','wide gold'):'<p>等待房主开下一局。</p>');break
+ }
+ default:return
+ }
+ if($('toast').parentNode===$('modal'))document.body.appendChild($('toast'));
+ $('modal').innerHTML=`<div class="modalhead"><h2>${title}</h2>${room&&!room.started&&dialog==='room'?'':mini('close','close','关闭')}</div><div class="modalbody">${body}</div>`;
+ if(!$('modal').open)$('modal').showModal()
+}
+function receive(snapshot,deal=false){
+ let prev=v;v=snapshot;me=v.seat;sending=false;
+ if(stage==='dealing'&&prev.id===v.id&&prev.rev===v.rev&&!deal)return;
+ if(stage==='dealing')stopDeal();
+ if(prev.rev!==v.rev&&!lockedRoute)routeMessage='';
+ if(prev.id!==v.id||deal){closeModal(true);page='play';lockedRoute='';routeMessage=''}
+ if(deal)stage='dealing';else if(stage==='dealing')stage='active';
+ if(prev.id!==v.id||prev.rev!==v.rev||prev.seat!==me)selected=-1;
+ if((dialog==='risk'&&!v.actions.includes(modalArg))||(dialog==='compare'&&!v.actions.some(a=>/^(吃|碰|明杠|暗杠|加杠)/.test(a))))closeModal(true);
+ if((v.phase==='end'||v.winning)&&dialog==='plans')closeModal(true);
+ if(v.phase==='end'&&dialog==='detail')closeModal(true)
+ if(v.end&&(prev.id!==v.id||!prev.end)){
+  logList=saveRecord(logList,v,mode);if(!localChild)save('history',logList);if(page==='play'){dialog='settled';beforeDialog=null}
+ }
+ analyze();if(page==='play')render();
+ if(deal)animateDeal();
+ else if(stage==='active'&&((v.end&&!prev.end)||prev.rev!==v.rev&&page==='play'))tick(!!v.end)
+}
+function syncGame(deal=false){
+ clearTimeout(timer);
+ if(room&&(!room.host||!room.started))return;
+ receive(viewFor(game,0),deal);inform();scheduleBot()
+}
+function scheduleBot(){
+ clearTimeout(timer);
+ if(stage!=='active'||room&&(!room.host||!room.started))return;
+ let i=botTurn(game,new Set([0,...(room?.links.keys()||[])]));
+ if(i>=0)timer=setTimeout(()=>{let a=botMove(game,i);if(act(game,i,a))syncGame()},game.phase==='ask'?200:speed)
+}
+function playAction(a){
+ if(stage!=='active'||sending||!v.actions.includes(a)||room&&!room.started)return;
+ if(dialog)closeModal(true);
+ if(room&&!room.host){
+  sending=true;selected=-1;render();
+  try{room.link.send({type:'move',a,rev:v.rev,id:v.id})}catch{sending=false;render();notify('发送失败，请检查连接')}
+  return
+ }
+ if(act(game,0,a))syncGame()
+}
+function startNext(reset=false){
+ if(room&&!room.host)return;
+ let names=room?room.names.map((n,i)=>n||bots[i]):undefined;
+ game=newGame(names,reset?0:game.handNo+1,reset?undefined:game.ps.map(p=>p.score));closeModal(true);syncGame(true)
+}
+function doClick(key){
+ let [a,b]=key.split(':'),p=v.ps[me];
+ if(stage==='dealing'){
+  if(a==='skip')return completeDeal();
+  if(!['page','room','sound','settings','help','new','log','hint'].includes(a))return;
+  completeDeal()
+ }
+ switch(a){
+ case 'focus':{
+  let row=plans.find(x=>x.key===b);
+  if(!row||row.instant)return;
+  lockedRoute=row.key;routeMessage='';selected=-1;closeModal(true);analyze();notify(lockedRoute?'优先做'+row.name:routeMessage||'已恢复自动建议');break
+ }
+ case 'auto':lockedRoute='';routeMessage='';selected=-1;closeModal(true);analyze();break;
+ case 'begin':if(stage==='ready'&&!room)startNext(true);return;
+ case 'skip':return;
+ case 'proceed':if(dialog==='risk'&&modalArg===b)return playAction(b);return;
+ case 'pass':return playAction('过');
+ case 'takewin':return playAction('和');
+ case 'page':page=b;window.scrollTo(0,0);break;
+ case 'hand':if(stage!=='active'||sending||dialog||v.phase!=='turn'||v.turn!==me)return;
+  if(selected===+b)return playAction('打'+p.h[selected]);return pickHand(+b);
+ case 'use':if(ad[0]?.t!=null)pickHand(p.h.indexOf(ad[0].t));return;
+ case 'discard':if(selected>=0)return playAction('打'+p.h[selected]);return;
+ case 'act':if(sending||!v.actions.includes(b))return;
+  if(calls.some(x=>x.a===b&&x.level==='no'))return openModal('risk',b);
+  return playAction(b);
+ case 'sound':sound=!sound;save('sound',sound);tick();break;
+ case 'hint':hint=!hint;if(!hint){lockedRoute='';routeMessage=''}save('hint',hint);analyze();break;
+ case 'speed':speed=+b;save('speed',speed);break;
+ case 'close':return closeModal();
+ case 'fresh':return startNext(true);
+ case 'next':if(v.phase==='end')startNext();return;
+ case 'mode':cal.k=b;break;
+ case 'reset':undo.push(cal);cal=starter();break;
+ case 'undo':if(!undo.length)return notify('还没有可撤销的操作');cal=undo.pop();break;
+ case 'example':{undo.push(cal);let e=tests[+b];cal={...starter(),h:e.h.slice(),m:structuredClone(e.m||[])};break}
+ case 'import':{if(stage!=='active')return;undo.push(cal);cal={...starter(),h:p.h.slice(),m:structuredClone(p.m),o:{...starter().o,...context(v,me),self:v.turn===me&&v.phase==='turn'&&v.drawn}};break}
+ case 'wait':return updateCal(c=>{c.k='立牌';c.h.push(+b)});
+ case 'add':if(canAdd(+b))updateCal(c=>{if(c.k==='立牌')c.h.push(+b);else{c.m.push(group(+b,c.k));c.k='立牌'}});return;
+ case 'rmM':return updateCal(c=>c.m.splice(+b,1));
+ case 'rmH':return updateCal(c=>c.h.splice(+b,1));
+ case 'guide':case 'quiz':learning=a;break;
+ case 'answer':if(!quiz.given){quiz.given=quiz.choices[+b];quizCount++;if(quiz.ans===quiz.given)quizWins++}break;
+ case 'nextquiz':nextQuiz();break;
+ case 'filter':chosen=b;break;
+ case 'local':case 'host':case 'join':{
+  let name=clean($('nickname').value);save('nickname',name);
+  if(a==='local')hostRoom(true,makeCode(),name);else connectRoom(a==='host',name,a==='join'?$('code').value.trim().toUpperCase():makeCode());return
+ }
+ case 'popup':return popup();
+ case 'start':if(room?.host){room.started=true;page='play';startNext(true)}return;
+ case 'replace':return removeSeat(+b);
+ case 'bye':return leaveRoom();
+ case 'copy':if(!navigator.clipboard)return notify('请手动复制房间码');navigator.clipboard.writeText(room.code).then(()=>notify('房间码已复制')).catch(()=>notify('请手动复制房间码'));return;
+ default:return openModal(a,b)
+ }
+ render()
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button[data-a]');if(!b||b.disabled)return;doClick(b.dataset.a)});
+document.addEventListener('change',e=>{let k=e.target.dataset.opt;if(k)changeOpt(k,e.target.type==='checkbox'?e.target.checked:+e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value.trim();$('fanlist').innerHTML=fanList()}});
+$('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+document.addEventListener('keydown',e=>{if(!dialog&&page==='play'&&selected>=0){if(e.key==='Escape'){pickHand(-1)}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')doClick('discard')}});
+analyze();render();localBoot();
+
+})();</script></body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d181b">
+<meta name="description" content="手机上的德州扑克胜率计算器，2 至 10 人，点击手牌和公共牌即可估算胜率。">
+<title>掌上德扑 · 胜率计算器</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="preflop.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+<style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}</style></head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10.4A9 9 0 1 1 5 18"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5.5 0 0 1 14 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 5 0 0 1 4 5v1"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.1.7-1.6 1-1.6 2.3M12 17h.01"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="m6 18-3-12a2 2 0 0 1 1.5-2.5L12 2M15 10v6m-3-3h6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+<symbol id="percent" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M5 19 19 5"/></symbol>
+<symbol id="s0" viewBox="0 0 32 32"><path d="M16 1C13.4 6 2 11.4 2 19a7.5 7.5 0 0 0 13 5c-.5 3-2 5-4.2 7h10.4c-2.2-2-3.7-4-4.2-7a7.5 7.5 0 0 0 13-5C30 11.4 18.6 6 16 1Z"/></symbol>
+<symbol id="s1" viewBox="0 0 32 32"><path d="M16 30C12.5 26.4 1 18 1 10.4 1 1.8 11.9-.5 16 7.4 20.1-.5 31 1.8 31 10.4 31 18 19.5 26.4 16 30Z"/></symbol>
+<symbol id="s2" viewBox="0 0 32 32"><path d="M17 24c.5 3 2 5 4 7H11c2-2 3.5-4 4-7a7.9 7.9 0 1 1-4.2-12 7.3 7.3 0 1 1 10.4 0A7.9 7.9 0 1 1 17 24Z"/></symbol>
+<symbol id="s3" viewBox="0 0 32 32"><path d="M16 0 29 16 16 32 3 16Z"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="brand"><a class="portal" aria-label="回到小站首页" title="回到小站首页" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></svg></a><img src="logo.svg" alt="" width="38" height="38"><h1>掌上德扑</h1><span>胜率计算器</span></div>
+ <div class="head-tools"><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
+</header>
+<main>
+<section class="felt" aria-label="胜率和手牌">
+ <div class="gauge">
+  <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+   <circle cx="100" cy="100" r="95" class="ticks" pathLength="300"/>
+   <circle cx="100" cy="100" r="85" class="track"/>
+   <circle cx="100" cy="100" r="85" class="arc" id="arc" pathLength="100" transform="rotate(-90 100 100)" stroke-dasharray="0 100"/>
+  </svg>
+  <button class="gauge-read metric" id="winNote" aria-haspopup="dialog" aria-controls="metricBox"><span>预计胜率<svg aria-hidden="true"><use href="#help"/></svg></span><strong id="rate" aria-live="polite">—<small>%</small></strong><span id="method">等待选牌</span></button>
+ </div>
+ <div class="stats">
+  <div class="counter"><div class="person"><svg><use href="#people"/></svg>在局人数<small>含自己</small></div>
+   <div class="step"><button id="less" aria-label="减少一人"><svg><use href="#minus"/></svg></button><button id="many" aria-label="选择人数">6</button><button id="more" aria-label="增加一人"><svg><use href="#plus"/></svg></button></div>
+  </div>
+  <div class="substats">
+   <button id="tieNote" class="metric" aria-haspopup="dialog" aria-controls="metricBox"><span>平局率<svg aria-hidden="true"><use href="#help"/></svg></span><b id="tie">—</b></button>
+   <button id="equityNote" class="metric" aria-haspopup="dialog" aria-controls="metricBox"><span>底池权益<svg aria-hidden="true"><use href="#help"/></svg></span><b id="equity">—</b></button>
+  </div>
+ </div>
+ <div class="board">
+  <div class="holes"><div class="rowLabel"><span>我的手牌</span><strong id="combo"></strong></div><div class="slotrow" id="hand"></div></div>
+  <div class="common"><div class="rowLabel"><span>公共牌</span><span id="street">翻牌前</span></div><div class="slotrow" id="community"></div></div>
+ </div>
+ <div id="analysis" hidden></div>
+</section>
+<section class="picker" aria-label="选牌区">
+ <div class="pickbar">
+  <div class="picktitle"><h2 id="prompt">选择手牌</h2><span id="progress">0 / 2</span></div>
+  <div class="tools"><button id="cancel" class="plain" hidden>取消</button><button id="erase" class="plain" hidden>移除</button><button id="undoBtn" class="plain" disabled><svg><use href="#undo"/></svg>撤销</button></div>
+ </div>
+ <div id="deck"></div>
+</section>
+<div class="extras">
+ <details id="chart"><summary><svg><use href="#grid"/></svg>起手牌胜率图<span class="meta">169 种</span><svg class="down"><use href="#down"/></svg></summary>
+  <div class="detail-body">
+   <div class="matrixRead" aria-live="polite"><b id="cellName"></b><span id="cellText"></span><span id="cellRank"></span></div>
+   <div id="matrix" role="group" aria-label="起手牌独赢率" aria-describedby="matrixHint"></div>
+   <div class="legend" id="bands" aria-label="翻前独赢率从低到高"></div>
+   <p id="matrixHint">按当前人数下的翻前独赢率排名分色。点格子查胜率，不会改动手牌。未选手牌时默认展示 22。</p>
+   <p class="notation">对角线为对子 · s 同花色 · o 不同花色 · T 代表 10</p>
+  </div>
+ </details>
+ <details id="price"><summary><svg><use href="#percent"/></svg>跟注门槛与主动下注<svg class="down"><use href="#down"/></svg></summary>
+  <div class="detail-body">
+   <div class="modeSwitch" role="group" aria-label="比较哪一种情况"><button id="modeCall" aria-pressed="true">考虑跟注</button><button id="modeBet" aria-pressed="false">主动下注</button></div>
+   <p class="intro" id="betPrompt">对手下注占下注前底池的比例</p>
+   <div id="bets"></div>
+   <div id="callPanel">
+   <div class="priceRead">
+    <button id="needNote" class="metric" aria-haspopup="dialog" aria-controls="metricBox"><span>盈亏平衡权益<svg aria-hidden="true"><use href="#help"/></svg></span><b id="need"></b></button>
+    <button id="haveNote" class="metric" aria-haspopup="dialog" aria-controls="metricBox"><span>当前底池权益<svg aria-hidden="true"><use href="#help"/></svg></span><b id="have">—</b></button>
+   </div>
+   <p id="edge" aria-live="polite"></p><p>仅适用于单挑、无抽水、跟注后直接摊牌。对手按随机手牌估算。点数字可查看例子。</p>
+   </div>
+   <div id="betPanel" hidden>
+    <p class="betLead">比较不同下注额的期望收益，也要考虑过牌。胜率不能直接换算成下注比例。</p>
+    <h3>想让更差的牌跟注</h3>
+    <p>例如单挑河牌，你确定独赢，对手只会跟注或弃牌。底池 100，你下 50，若有 70% 的机会被跟注，平均多赢 35。下 100 若只有 25% 的机会被跟注，平均只多赢 25。</p>
+    <h3>想让更好的牌弃牌</h3>
+    <div class="bluffRead" aria-live="polite"><span>纯诈唬打平所需弃牌率</span><strong id="foldRate"></strong></div>
+    <p id="bluffExample"></p>
+    <p class="limits">假设单挑河牌、不抽水，被跟就输。这里算的是所需弃牌率，无法预测对手会不会弃牌。</p>
+   </div>
+  </div>
+ </details>
+</div>
+</main>
+<footer><span id="basis">按 5 名随机对手估算</span><i></i><span>本机计算</span></footer>
+</div>
+<dialog id="metricBox" aria-labelledby="metricTitle" aria-describedby="metricDescription">
+ <div class="modalhead"><h2 id="metricTitle"></h2><button class="plain close" aria-label="关闭注解"><svg><use href="#close"/></svg></button></div>
+ <p id="metricDescription"></p>
+ <div class="lesson">
+  <div class="exampleHead">举例 · 单挑 100 局</div>
+  <div class="exampleLine" id="exWin"><b>独赢率</b><span>独赢 24 局</span><strong>24%</strong></div>
+  <div class="exampleLine" id="exTie"><b>平局率</b><span>平分 4 局</span><strong>4%</strong></div>
+  <div class="exampleLine" id="exEquity"><b>底池权益</b><span>24% + 4% ÷ 2</span><strong>26%</strong></div>
+  <p id="examplePot"></p>
+  <div class="exampleLine" id="exNeed"><b>跟注门槛</b><span id="exampleCalc"></span><strong id="exampleNeed"></strong></div>
+ </div>
+ <p id="exampleCompare"></p>
+ <p class="noteBet">想决定自己下多少？展开「跟注门槛与主动下注」，切换到「主动下注」看例子。</p>
+ <p class="limits">示例假设跟注后直接摊牌、没有抽水。若后面还有人行动或还有下注轮次，不能只凭这两个数字决定。</p>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+ <div class="modalhead"><h2 id="helpTitle">使用说明</h2><button class="plain close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <h3>点牌即可计算</h3><p>先选两张手牌，再依次选翻牌三张、转牌一张、河牌一张。点上面已填的牌可以换牌或移除。点「撤销」能找回误清的一手。</p>
+ <h3>有人弃牌就点减号</h3><p>人数包含你自己。没选牌时设置开局人数，选牌后只调整本手剩余人数。点人数可直接跳到指定人数。「下一手」恢复开局人数。</p>
+ <h3>如何读懂数字</h3>
+ <p>点带问号的数字查看例子。想知道独赢的机会，看胜率。想比较跟注成本，用底池权益和盈亏平衡权益比较。胜率不能直接当作下注比例。</p>
+ <p id="tech"></p><p>只使用你选的牌和人数，假设其余玩家随机持牌且打到摊牌。没有根据下注推测对手范围，也没有求解 GTO。结果用于练习、复盘及允许辅助的牌局。</p>
+ <h3>成牌概率</h3><p>翻牌与转牌阶段显示特定听牌或牌型升级的概率。重复的牌只计一次，公共牌也可能让所有人一起升级。成牌不保证赢。</p>
+</dialog>
+<dialog id="players" aria-labelledby="pTitle"><div class="modalhead"><h2 id="pTitle">在局人数</h2><button class="plain close" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="personGrid"></div><p id="pDesc"></p></dialog>
+</body></html>
