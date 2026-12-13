@@ -67,16 +67,7 @@
  <div id="deck"></div>
 </section>
 <div class="extras">
- <details id="chart"><summary><svg><use href="#grid"/></svg>起手牌胜率图<span class="meta">169 种</span><svg class="down"><use href="#down"/></svg></summary>
-  <div class="detail-body">
-   <div class="matrixRead" aria-live="polite"><b id="cellName"></b><span id="cellText"></span><span id="cellRank"></span></div>
-   <div id="matrix" role="group" aria-label="起手牌独赢率" aria-describedby="matrixHint"></div>
-   <div class="legend" id="bands" aria-label="翻前独赢率从低到高"></div>
-   <p id="matrixHint">按当前人数下的翻前独赢率排名分色。点格子查胜率，不会改动手牌。未选手牌时默认展示 22。</p>
-   <p class="notation">对角线为对子 · s 同花色 · o 不同花色 · T 代表 10</p>
-  </div>
- </details>
- <details id="price"><summary><svg><use href="#percent"/></svg>跟注门槛与主动下注<svg class="down"><use href="#down"/></svg></summary>
+ <details id="price" open><summary><svg><use href="#percent"/></svg>跟注门槛与主动下注<svg class="down"><use href="#down"/></svg></summary>
   <div class="detail-body">
    <div class="modeSwitch" role="group" aria-label="比较哪一种情况"><button id="modeCall" aria-pressed="true">考虑跟注</button><button id="modeBet" aria-pressed="false">主动下注</button></div>
    <p class="intro" id="betPrompt">对手下注占下注前底池的比例</p>
@@ -99,6 +90,15 @@
    </div>
   </div>
  </details>
+ <details id="chart"><summary><svg><use href="#grid"/></svg>起手牌胜率图<span class="meta">169 种</span><svg class="down"><use href="#down"/></svg></summary>
+  <div class="detail-body">
+   <div class="matrixRead" aria-live="polite"><b id="cellName"></b><span id="cellText"></span><span id="cellRank"></span></div>
+   <div id="matrix" role="group" aria-label="起手牌独赢率" aria-describedby="matrixHint"></div>
+   <div class="legend" id="bands" aria-label="翻前独赢率从低到高"></div>
+   <p id="matrixHint">按当前人数下的翻前独赢率排名分色。点格子查胜率，不会改动手牌。未选手牌时默认展示 22。</p>
+   <p class="notation">对角线为对子 · s 同花色 · o 不同花色 · T 代表 10</p>
+  </div>
+ </details>
 </div>
 </main>
 <footer><span id="basis">按 5 名随机对手估算</span><i></i><span>本机计算</span></footer>
@@ -115,7 +115,7 @@
   <div class="exampleLine" id="exNeed"><b>跟注门槛</b><span id="exampleCalc"></span><strong id="exampleNeed"></strong></div>
  </div>
  <p id="exampleCompare"></p>
- <p class="noteBet">想决定自己下多少？展开「跟注门槛与主动下注」，切换到「主动下注」看例子。</p>
+ <p class="noteBet">想决定自己下多少？在「跟注门槛与主动下注」中切换到「主动下注」看例子。</p>
  <p class="limits">示例假设跟注后直接摊牌、没有抽水。若后面还有人行动或还有下注轮次，不能只凭这两个数字决定。</p>
 </dialog>
 <dialog id="helpBox" aria-labelledby="helpTitle">

@@ -111,7 +111,7 @@ h2{font-size:1.08rem;font-weight:600}
 .face.used{background:#223236;color:#708488;box-shadow:inset 0 1px 5px #0003}
 .face.used .pip{opacity:.75}
 .outs .face{display:inline-flex;flex-direction:row;width:auto;padding:5px;font-size:.88rem;border-radius:4px;box-shadow:none}
-.extras{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.extras{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .extras details{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
 summary{display:flex;align-items:center;gap:10px;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -123,6 +123,14 @@ details[open]>summary .down{transform:rotate(180deg)}
 .detail-body{padding:0 16px 16px}
 p,.legend{color:var(--sub);font-size:.9rem;line-height:1.65}
 .detail-body p{margin-top:10px}
+#chart .detail-body{max-width:700px;margin-inline:auto}
+@media(min-width:780px){
+ #price .detail-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:auto auto 1fr}
+ #price .modeSwitch,#price .intro,#price #bets{grid-column:1}
+ #price #bets{margin-bottom:0}
+ #callPanel,#betPanel{grid-column:2;grid-row:1/4}
+ #price .priceRead,#price .betLead{margin-top:0}
+}
 #matrix{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;touch-action:pan-y}
 #matrix button{aspect-ratio:1.08;border-radius:4px;font:550 .77rem/1 Arial,sans-serif;background:var(--cell);color:var(--num);letter-spacing:-.02em}
 #matrix .activeCell{outline:2px solid #fff;outline-offset:0;box-shadow:inset 0 0 0 1.5px #071719,0 1px 5px #000b;z-index:1;position:relative}
@@ -243,7 +251,7 @@ dialog h3{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
  .suitmark{justify-content:center}
  .suitmark svg{width:22px;height:22px}
  .suitrow .face{height:clamp(46px,8.5vw,58px);border-radius:6px;font-size:1.2rem;gap:2px}
- .extras{gap:8px;margin-top:16px;grid-template-columns:1fr}
+ .extras{gap:8px;margin-top:16px}
  .extras summary{min-height:50px;padding:0 13px}
  .extras .meta{display:block}
  #analysis{font-size:.86rem;padding-top:9px}
@@ -289,7 +297,7 @@ dialog h3{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
  .suitmark{display:none}
  .suitrow .face{height:clamp(45px,13vh,58px);font-size:1.06rem}
  #deck{gap:7px}
- .extras{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .extras{grid-column:1/-1}
  #combo{display:none}
  .board{gap:9px}
  .slotrow{gap:3px}
