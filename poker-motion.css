@@ -1,0 +1,110 @@
+/* Keep the table's geometry untouched. The two sides of a card are separate
+   planes only while turning; the original card is restored on landing. */
+#arena.pm-room .flip,#arena.pm-room .deal{animation:none}
+#arena.pm-room .card.pm-turning{
+  background:none;
+  box-shadow:none;
+  filter:none;
+}
+#arena .pm-rotor,#arena .pm-face,#arena .pm-reverse{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+}
+#arena .pm-rotor{
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+#arena .pm-face,#arena .pm-reverse{
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+#arena .pm-face{
+  transform:translateZ(.35px);
+  background:linear-gradient(150deg,#fffffb,#fbf5e8);
+  box-shadow:0 2px #b4beb2,0 4px 8px #001a1c66;
+}
+#arena .pm-reverse{
+  transform:rotateY(180deg) translateZ(.35px);
+  border:1.5px solid #faebcd;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 3px,#c293564d 3px 4px),
+    repeating-linear-gradient(-45deg,#133635 0 3px,#b0a86577 3px 4px);
+  box-shadow:0 2px 6px #00130699,inset 0 0 0 1px #124137;
+}
+#arena .pm-reverse:before{
+  content:"♠";position:absolute;inset:22% 12%;
+  display:grid;place-items:center;
+  font:700 .5em/1 Georgia,serif;
+  border:1px solid #e4c07c;background:#104338;color:#ffe6a9;border-radius:50%;
+}
+/* Travelling chips move between the cloth and the board/seats. Chips may
+   pass underneath exposed cards, never on top of a rank, suit or button. */
+#arena .pm-chip{
+  position:absolute;left:0;top:0;z-index:1;pointer-events:none;
+  width:clamp(12px,4.7cqmin,24px);aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(#fff5de 0 18deg,var(--rim) 18deg 60deg);
+  border:1px solid var(--edge);
+  box-shadow:0 1px var(--edge),0 2px var(--edge),0 3px 4px #04181288;
+}
+#arena .pm-chip:before{
+  content:"";position:absolute;inset:15%;border-radius:50%;
+  background:linear-gradient(125deg,#fff5,#fff0 55%,#0002),var(--rim);
+  border:1px solid #fff3daaf;
+}
+#arena .pm-chip.pm-1{--rim:#ffdb91;--edge:#ae6f2f}
+#arena .pm-chip.pm-5{--rim:#d95249;--edge:#92272b}
+#arena .pm-chip.pm-25{--rim:#2ab78c;--edge:#145243}
+#arena .pm-chip.pm-100{--rim:#394e64;--edge:#162937}
+#arena .pm-chip.pm-prize{
+  box-shadow:0 1px var(--edge),0 2px var(--edge),0 3px 5px #04181299,0 0 10px #ffdf8866;
+}
+#arena .mine{z-index:1}
+#arena .mine .pocket{
+  pointer-events:auto;cursor:zoom-in;touch-action:manipulation;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transform-origin:50% 100%;
+  transition:transform .16s ease-out;
+}
+#arena .mine .pocket:focus-visible{
+  outline:2px solid #ffdc91;outline-offset:5px;border-radius:8px;
+}
+#arena .mine .pocket.pm-peek{
+  transform:translateX(-50%) scale(var(--pm-zoom));
+  cursor:zoom-out;filter:none;opacity:1;
+}
+#arena .mine .pocket.pm-peek .card{transform:rotate(-1.5deg)}
+#arena .mine .pocket.pm-peek .card+.card{transform:rotate(1.5deg)}
+#arena .mine:has(.pm-peek){z-index:3}
+#arena .mine .pm-peek~.pos{visibility:hidden}
+#arena .mine .pocket.pm-peek .card{outline:1px solid #e9c779}
+#arena.showdown:not(.dealing):has(.best) .seat.won .pocket:not(.pm-peek) .card:not(.best,.pm-turning){
+  filter:brightness(.81) saturate(.8)
+}
+
+/* The owner's seat shows cards in place of its avatar. Give that seat a
+   countdown too, without adding a floating badge anywhere near the hand. */
+#game:not(.drilling) #timer:not(:empty){
+  display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;
+}
+#game:not(.drilling) #timer:not(:empty):before{
+  content:"";width:1em;height:1em;border-radius:50%;
+  background:conic-gradient(var(--clock) calc(var(--time)*1turn),#35504b 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+}
+#game:not(.drilling) .active .face:after{
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+}
+#arena .active .nameplate{border-color:var(--clock)}
+#game.urgent:not(.drilling) #arena .active .nameplate{
+  background:#4d2b22;box-shadow:0 0 0 1px var(--clock),0 0 14px #f2744377;
+}
+#game.urgent:not(.drilling) #arena .active .face{
+  animation:none;box-shadow:0 0 0 2px #ffad86,0 0 18px #ee754879;
+}
+#game.urgent.myTurn:not(.drilling) #timer{animation:pm-tick 1s ease-in-out infinite}
+@keyframes pm-tick{50%{text-shadow:0 0 9px #ff956ccc}}
+@media(prefers-reduced-motion:reduce){
+  #arena .pm-chip{display:none}
+  #arena .mine .pocket{transition:none}
+}

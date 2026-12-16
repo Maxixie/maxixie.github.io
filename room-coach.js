@@ -55,6 +55,7 @@ const coachMove=(()=>{
     if(!info)return null;
     const me=s.players[id],live=s.players.filter(p=>p.playing&&!p.folded&&p.id!==id);
     const {opponents,equity}=info;
+    const unit=s.small||1,bb=2*unit;
     const hole=me.cards, board=s.board, cards=hole.concat(board);
     // Cap each opponent's contribution at what we can match.
     const due=Math.min(me.stack,Math.max(0,s.current-me.bet));
@@ -106,9 +107,9 @@ const coachMove=(()=>{
       const suitedRun=suited&&lo>=4&&hi-lo<=2;
       const good=value||pair&&hi>=7||ace&&(lo>=10||suited)||hi===13&&lo>=11||suited&&(lo>=10||lo===9&&hi-lo<=2);
       const flexible=good||pair||suitedRun||broadway||suited&&hi>=12&&lo>=8;
-      const open=s.current<=2;
+      const open=s.current<=bb;
       if(open){
-        const limps=live.filter(p=>p.id!==s.bb&&p.bet===2).length;
+        const limps=live.filter(p=>p.id!==s.bb&&p.bet===bb).length;
         const blind=id===s.sb, short=opponents<=3;
         const widen=dealer||blind&&heads;
         const steal=widen&&(ace||hi===13&&(suited||lo>=7)||hi===12&&(suited&&lo>=5||lo>=9)||
@@ -117,25 +118,25 @@ const coachMove=(()=>{
           (late||short)&&(flexible||ace&&lo>=8||hi===13&&suited&&lo>=6)||steal;
         const isolate=value||good&&(limps<2||pair&&hi>=9);
         if(canBet&&(!limps?firstIn:isolate))
-          return raise(6+2*limps,limps?'前面有人跟入，主动加注':good?'牌力适合主动加注':'前面没人跟入，可以开局',
+          return raise(bb*(3+limps),limps?'前面有人跟入，主动加注':good?'牌力适合主动加注':'前面没人跟入，可以开局',
             label+(limps?'已有 '+limps+' 人跟入。以 3 个大盲为基础，每位跟入者再加 1 个大盲。':
             '用 3 个大盲开局，争取直接拿下盲注或让较弱的牌跟入。若被再加注，重新判断。'));
         if(!due)return pass('免费入池，先看翻牌',label+'保留大盲的免费选项，没必要用这手牌扩大底池。');
-        const complete=blind&&due===1&&(flexible||ace||heads&&(hi>=12||suited||lo>=6&&hi-lo<=3)||suited&&(hi>=11||hi-lo<=4)||
+        const complete=blind&&due===unit&&(flexible||ace||heads&&(hi>=12||suited||lo>=6&&hi-lo<=3)||suited&&(hi>=11||hi-lo<=4)||
           hi>=12&&lo>=8||lo>=7&&hi-lo===1||limps>=2&&(suited||lo>=7&&hi-lo<=2));
         const multiway=late&&limps>=2&&me.stack>=due*12&&
           (suited&&(hi>=12||lo>=5&&hi-lo<=3)||lo>=9&&hi-lo===1||ace&&lo>=8);
         if(flexible&&(!canBet||limps||pair||suitedRun||late||short)||complete||multiway||steal&&!limps)
-          return call(blind?'小盲只差 1，可以补齐':'可以低成本看翻牌',
+          return call(blind?'小盲只差 '+due+'，可以补齐':'可以低成本看翻牌',
             label+(blind?'你已放入小盲，身后大盲仍可加注。':multiway?'多人已跟入，你有位置优势。等击中强牌再扩大底池。':'手牌有改善空间，若身后有人加注，要重新看价格。'));
         return fold(hi>=12?'踢脚偏弱，配对仍容易落后':!suited&&hi-lo>=5?'不同花色，两张牌也难连成顺子':'成强牌的机会有限',
           label+(hi>=12?'对手拿到同样的高牌时，另一张牌可能比你的大。':'即使击中小对子，也很难承受后续加注。'))
       }
       if(heads&&(due===me.stack||!live[0].stack)&&threshold<=8&&equity>=threshold+15)
         return call('只差少量筹码即可摊牌',label+'补差成本低，跟注后不再需要额外投入。');
-      const repeat=me.bet>2, large=s.current>=18||due>=me.stack/3||repeat;
-      const bigBlind=id===s.bb&&me.bet===2;
-      const smallPrice=!large&&due<=4&&threshold<=32;
+      const repeat=me.bet>bb, large=s.current>=9*bb||due>=me.stack/3||repeat;
+      const bigBlind=id===s.bb&&me.bet===bb;
+      const smallPrice=!large&&due<=2*bb&&threshold<=32;
       const margin=equity-threshold;
       const canRealize=me.stack>=due*10;
       if(canBet&&premium&&(hi===14||pair&&hi===13||!large))
@@ -143,16 +144,16 @@ const coachMove=(()=>{
           '强起手牌，考虑再加注',label+'对方已经加注，可争取较弱的对子或大牌跟入。');
       // A blind already paid is sunk. Facing one small raise, defend a wider
       // playable range than when cold-calling or facing a second raise.
-      const minOpen=s.current<=4&&heads;
+      const minOpen=s.current<=2*bb&&heads;
       const defend=flexible||ace||hi===13&&(suited||lo>=8)||hi===12&&lo>=9||
         minOpen&&(suited||hi===13||hi>=11&&lo>=7||lo>=5&&hi-lo===1)||
         suited&&(hi>=10||lo>=3&&hi-lo<=3)||lo>=7&&hi-lo<=2;
       if(bigBlind&&smallPrice&&defend&&margin>=(tight?11:loose?2:5)&&
           (!tight||flexible||suited||lo>=9))
-        return call('已下大盲，可以低成本防守',label+'大盲已付 2，只需补差额。翻牌后若没有击中，别为弱高牌支付大注。');
+        return call('已下大盲，可以低成本防守',label+'大盲已付 '+bb+'，只需补差额。翻牌后若没有击中，别为弱高牌支付大注。');
       if(premium||(!large&&good&&margin>=(tight?5:1))||(large&&value&&margin>=(tight?17:loose?9:13)))
         return call('有继续价值，先控制投入',label+'加注玩家往往比随机手牌更强。先跟住，再按公共牌判断。');
-      if(repeat&&due<=4&&threshold<=16&&flexible&&margin>=6)
+      if(repeat&&due<=2*bb&&threshold<=16&&flexible&&margin>=6)
         return call('再加幅度很小，可以补齐',label+'已经投入的筹码不再计入本次成本。按新价格跟住，暂不扩大底池。');
       if(!large&&canRealize&&margin>=(tight?9:loose?2:4)&&
           (flexible&&(suited||pair)||smallPrice&&(broadway&&(late||heads||!tight)||late&&(ace&&lo>=8||suited&&lo>=7&&hi-lo<=3))))

@@ -10,27 +10,36 @@ function roomStorage(){
 function discardRoomRecovery() {
   try { roomStorage()?.removeItem(roomHostKey); } catch {}
 }
+function parseRoomRecord(x,random){
+  const now=Date.now();
+  const integer=n=>Number.isSafeInteger(n)&&n>=0;
+  if (!x || x.v!==1 || !integer(x.saved) || x.saved>now+5000 || x.saved+roomHostTTL<=now ||
+      typeof x.code!=='string' || !/^[1-9][0-9]{5}$/.test(x.code) || !integer(x.rev) ||
+      typeof x.locked!=='boolean' || !integer(x.deadline) || x.deadline>x.saved+45000 ||
+      !Array.isArray(x.keys) || x.keys.length>9 || !x.game) throw Error();
+  const table=newTable(Poker.rate, random, x.game);
+  const hostId=x.hostId??0, bots=x.bots??[], away=x.away??[], fill=x.fill??0;
+  const {players,hand,turn}=table.view(hostId), {name,avatar}=players[hostId];
+  const seat=id=>integer(id)&&id<players.length;
+  const group=ids=>Array.isArray(ids)&&ids.length<=players.length&&ids.every(seat)&&new Set(ids).size===ids.length;
+  if (!seat(hostId)||!group(bots)||!group(away)||bots.includes(hostId)||bots.some(id=>away.includes(id))||
+      !integer(fill)||fill===1||fill>8||bots.length>7) throw Error();
+  const humans=players.filter(p=>p.id!==hostId&&!bots.includes(p.id));
+  if ((turn===-1)!==(x.deadline===0) || humans.length!==x.keys.length ||
+      players.some(p=>[...p.name].length>8) ||
+      new Set(players.map(p=>p.name)).size!==players.length ||
+      !x.keys.every((k,i)=>Array.isArray(k)&&k.length===2&&k[1]===humans[i].id&&
+        typeof k[0]==='string'&&/^(?:[a-f0-9]{32}|[a-f0-9]{64})$/.test(k[0])) ||
+      new Map(x.keys).size!==x.keys.length) throw Error();
+  return {table,hostId,bots,away,fill,keys:x.keys,locked:x.locked,rev:x.rev,deadline:x.deadline,
+    info:{code:x.code,name,avatar,hand,expires:x.saved+roomHostTTL}};
+}
 function readRoomCheckpoint(store,random){
   try {
     const raw=store?.getItem(roomHostKey);
     if (!raw) return null;
-    if (raw.length>64000) throw Error();
-    const x=JSON.parse(raw), now=Date.now();
-    const integer=n=>Number.isSafeInteger(n)&&n>=0;
-    if (!x || x.v!==1 || !integer(x.saved) || x.saved>now+5000 || x.saved+roomHostTTL<=now ||
-        typeof x.code!=='string' || !/^[1-9][0-9]{5}$/.test(x.code) || !integer(x.rev) ||
-        typeof x.locked!=='boolean' || !integer(x.deadline) || x.deadline>x.saved+45000 ||
-        !Array.isArray(x.keys) || x.keys.length>9 || !x.game) throw Error();
-    const table=newTable(Poker.rate, random, x.game);
-    const {players,hand,turn}=table.view(0), {name,avatar}=players[0];
-    if ((turn===-1)!==(x.deadline===0) || players.length!==x.keys.length+1 ||
-        players.some(p=>[...p.name].length>8) ||
-        new Set(players.map(p=>p.name)).size!==players.length ||
-        !x.keys.every((k,i)=>Array.isArray(k)&&k.length===2&&k[1]===i+1&&
-          typeof k[0]==='string'&&/^[a-f0-9]{32}$/.test(k[0])) ||
-        new Map(x.keys).size!==x.keys.length) throw Error();
-    return {table,keys:x.keys,locked:x.locked,rev:x.rev,deadline:x.deadline,
-      info:{code:x.code,name,avatar,hand,expires:x.saved+roomHostTTL}};
+    if (raw.length>512000) throw Error();
+    return parseRoomRecord(JSON.parse(raw),random);
   } catch {
     try { store?.removeItem(roomHostKey); } catch {}
     return null;
@@ -71,12 +80,12 @@ function roomBotPlan(s,chance,bot,rand) {
   // Multiway tables need lower absolute strength than heads-up. An unopened
   // hand still has to clear a style-specific floor, even when blinds are cheap.
   const share=1/(others+1), strength=chance+bonus+(rand()-.5)*.065;
-  const cheapOpen=pre&&s.current===2&&p.stack>12;
-  const price=(cheapOpen?Math.min(threshold,.9*share):threshold)+(pay>15 ? .04 : 0)+(.5-loose)*.22;
-  const opening=pre&&p.bet<=2?share+(.52-loose)*.28:0;
+  const unit=s.small||1, cheapOpen=pre&&s.current===2*unit&&p.stack>12*unit;
+  const price=(cheapOpen?Math.min(threshold,.9*share):threshold)+(pay>15*unit ? .04 : 0)+(.5-loose)*.22;
+  const opening=pre&&p.bet<=2*unit?share+(.52-loose)*.28:0;
   const need=Math.max(price,opening);
   const value=strength>=Math.max(share+(pre ? .102 : .16)+(.5-aggr)*.13,need+.035);
-  const bluffRate=bot.bluff/100*(.30+.7*aggr)*2*share*(s.current>2 ? .25 : 1);
+  const bluffRate=bot.bluff/100*(.30+.7*aggr)*2*share*(s.current>2*unit ? .25 : 1);
   const raise=s.canRaise&&rand()<(value ? .05+.89*aggr:bluffRate);
   const reason=favorite?'符合起手偏好，':'';
   let action,to=null,why;
@@ -99,10 +108,11 @@ function roomBotPlan(s,chance,bot,rand) {
   return {id,phase:s.phase,action,to,odds:chance*100,threshold:threshold*100,why,profile};
 }
 function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onError,
-  resume=false, untimed=false, botConfig=[], onBotAction, onConnection=()=>{}}) {
-  const guest = mode === 'join', practice = mode === 'practice';
-  const prefix = 'mxpkr-v1-', key = prefix + code;
-  const store=roomStorage(), owner=mode==='host', recovering=owner&&resume;
+  resume=false, untimed=false, tournament=false, botSpeed='normal', botConfig=[], onBotAction, onConnection=()=>{}}) {
+  const practice = mode === 'practice', tour=practice && tournament===true;
+  let guest=mode==='join', owner=mode==='host', hostId=0;
+  const prefix='mxpkr-v1-', storageKey=()=>prefix+code;
+  const store=roomStorage(), recovering=owner&&resume;
   let locked=false, connection='', heldTurn=-1, lastSaved=0, storageWarning=false;
   function status(s) {
     if (connection!==s) {connection=s;onConnection(s);}
@@ -122,6 +132,78 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     ?botConfig.length:4;
   let nextBots=practice?Array.from({length:seats},(_,i)=>roomBotConfig(botConfig?.[i])):[];
   let handBots=[];
+  const away=new Set(), fillerIds=new Set();
+  const speeds={normal:1,fast:0.3,instant:0};
+  let speed=Object.hasOwn(speeds,botSpeed)?botSpeed:'normal', skipHand=0, fill=0, botDue=null;
+  let transfer=null, consent=null, acquiring=false, guestSeat=-1, lastGuestState;
+  const seatToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('');
+  const idle=s=>s.phase==='waiting'||s.phase==='end';
+  const botTurn=id=>practice?id>0:fillerIds.has(id);
+  const botWait=s=>practice&&(skipHand===s.hand||speed==='instant')?0:
+    Math.round((670+rand()*620)*(practice?speeds[speed]:1));
+  function setSpeed(v){
+    if(!practice||closed||finished||!Object.hasOwn(speeds,v))return false;
+    speed=v;
+    if(inRoom){
+      const s=table.view(0);
+      if(botTurn(s.turn)){
+        const delay=botWait(s);
+        botDue=Date.now()+delay;
+        clearTimeout(timer);timer=setTimeout(computer,delay);
+      }
+    }
+    return true;
+  }
+  function fastForward(){
+    if(!practice||!inRoom||closed||finished)return false;
+    const s=table.view(0);
+    if(!s.players[0].folded||s.turn<1)return false;
+    skipHand=s.hand;
+    return setSpeed(speed);
+  }
+  // Bot ledgers stay attached to their own IDs even while sitting out.
+  // Never reuse debts, results or private cards as a new human's seat.
+  function fillPlan(s){
+    const count=s.players.filter(p=>!fillerIds.has(p.id)&&!away.has(p.id)&&p.online&&p.stack).length;
+    const wanted=count>0?Math.min(7,Math.max(0,fill-count)):0;
+    return {count,wanted,playing:new Set([...fillerIds].slice(0,wanted))};
+  }
+  function prepareSeats(){
+    const s=table.view(hostId);
+    if(!fill||!idle(s))return;
+    const {wanted}=fillPlan(s), names=new Set(s.players.map(p=>p.name));
+    for(let i=s.players.length;i<10&&fillerIds.size<wanted;i++){
+      let k=fillerIds.size+1;
+      while(names.has('电脑·'+k))k++;
+      const nick='电脑·'+k;
+      names.add(nick);
+      fillerIds.add(table.add(nick,(avatar+i)%12));
+    }
+  }
+  function deal(){
+    if(practice){
+      const s=table.view(0);
+      if(!tour&&s.phase==='end')for(const p of s.players)if(p.id&&!p.stack)table.borrow(p.id);
+      if(tour)table.start(Math.min(256,2**Math.floor(s.hand/5)));
+      else table.start();
+      selectBots();
+      return;
+    }
+    prepareSeats();
+    const s=table.view(hostId), {count,playing}=fillPlan(s);
+    if(!idle(s))throw Error('请在两手之间操作');
+    if(!count||count+playing.size<2)throw Error('至少需要两位未暂离且有筹码的玩家');
+    const skipped=s.players.filter(p=>p.online&&(away.has(p.id)||fillerIds.has(p.id)&&!playing.has(p.id)));
+    // Keep presence and action rights separate. Deal excludes only the skipped
+    // seats, never changing an in-progress hand, stacks or connection state.
+    try{
+      for(const p of skipped)table.online(p.id,false);
+      for(const id of playing)if(!s.players[id].stack)table.borrow(id);
+      table.start();
+    }finally{
+      for(const p of skipped)table.online(p.id,true);
+    }
+  }
   function setBots(config){
     if (!practice||closed||finished||!Array.isArray(config)||config.length!==seats) return false;
     nextBots=Array.from(config,roomBotConfig);
@@ -134,7 +216,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   }
 
   function save() {
-    if (!owner || !inRoom || closed) return;
+    if (!owner || !inRoom || closed || acquiring) return;
     if (finished) {
       try {store?.removeItem(roomHostKey);} catch {}
       return;
@@ -143,7 +225,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     try {
       if (!store) throw Error();
       const checkpoint={v:1,saved:lastSaved,code,locked,rev,deadline,
-        keys:[...seatKeys],game:table.checkpoint()};
+        hostId,fill,away:[...away],bots:[...fillerIds],keys:[...seatKeys].sort((a,b)=>a[1]-b[1]),game:table.checkpoint()};
       store.setItem(roomHostKey,JSON.stringify(checkpoint));
     } catch {
       // A stale snapshot would silently roll back later bets.
@@ -155,10 +237,11 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   }
   function stop(preserve) {
     if (closed) return;
-    if (owner&&inRoom) {
+    if (owner&&inRoom&&!acquiring) {
       if (preserve) save();
       else try {store?.removeItem(roomHostKey);} catch {}
     }
+    clearTimeout(transfer?.timeout);
     closed = true;
     clearTimeout(timeout); clearTimeout(timer); clearTimeout(retry);
     clearTimeout(signalRetry); clearInterval(pulse);
@@ -209,6 +292,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   }
   async function chat(msg) {
     if (closed || !inRoom) return;
+    if(acquiring)return fail('正在恢复房间连接…');
     try {
       if (msg.kind === 'voice') {
         if (!(msg.body instanceof Blob) || msg.body.size > 480*1024) throw Error('语音过长');
@@ -218,17 +302,30 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       if (closed) return;
       const safe = speakable(msg);
       if (!safe) throw Error('消息格式无效');
-      if (!guest) relay(0, safe);
+      if (!guest) relay(hostId, safe);
       else if (!accepted || !sendTo(upstream,{t:'chat',...safe})) fail('连接中断，消息未发送');
     } catch (e) { fail(e.message); }
   }
 
   // A new turn, not a join or reconnect, resets the move clock. Shortening
   // a disconnected player's existing clock cannot buy them additional time.
-  function view(id){return {...table.view(id),locked};}
+  function view(id){
+    const state=table.view(id);
+    state.locked=locked;
+    if(practice)return state;
+    const {count,wanted,playing}=fillPlan(state);
+    state.nextSeats=count+Math.min(wanted,10-state.players.length+fillerIds.size);
+    for(const p of state.players){
+      p.bot=fillerIds.has(p.id);
+      p.away=p.bot?!playing.has(p.id):away.has(p.id);
+      p.canHost=!p.bot&&p.online&&p.id!==hostId&&links.get(p.id)?.seatV===1;
+    }
+    state.hostId=hostId;state.fill=fill;state.transferTo=transfer?.id??null;
+    return state;
+  }
   function publish(reset=false) {
     if (closed) return;
-    const state = view(0), actor = state.players[state.turn];
+    const state = view(hostId), actor = state.players[state.turn];
     finished = state.phase === 'closed';
     const now = Date.now();
     if (reset) {rev++; heldTurn=-1;}
@@ -238,16 +335,19 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     else if (!actor.online && heldTurn!==state.turn) deadline = Math.min(deadline, now+20000);
     const remaining = Math.max(0, Math.min(45, Math.ceil((deadline-now)/1000)));
     clearTimeout(timer);
+    const auto=!!actor&&botTurn(state.turn);
+    if(!auto)botDue=null;
+    else if(reset||botDue===null)botDue=now+botWait(state);
     if (actor && !pauseClock) {
-      const auto = practice && state.turn !== 0;
-      timer = setTimeout(auto ? computer : expire, auto ? 670 + rand()*620 : Math.max(0,deadline-now));
+      // Updating a seat must not repeatedly restart a computer's think time.
+      timer = setTimeout(auto ? computer : expire,Math.max(0,(auto?botDue:deadline)-now));
     }
     // Save before a player can receive the acknowledgement for their action.
     save();
     for (const [id, conn] of links) {
       sendTo(conn, {t:'state', id, rev, state:view(id), remaining});
     }
-    onState({code,id:0,state,remaining});
+    onState({code,id:hostId,state,remaining});
   }
   function expire() {
     if (closed || !deadline) return;
@@ -258,11 +358,13 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   }
   function computer() {
     if (closed) return;
-    const id = table.view(0).turn, s = table.view(id), p = s.players[id];
+    const id=table.view(hostId).turn;
+    if(!botTurn(id))return;
+    const s=table.view(id), p=s.players[id];
     const others = s.players.filter(x=>x.playing && !x.folded && x.id!==id).length;
     // The bot sees the same cards as a human in this seat.
     const chance = Poker.odds(p.cards.concat(s.board),Math.max(1,others),450).equity/100;
-    const note=roomBotPlan(s,chance,handBots[id-1],rand);
+    const note=roomBotPlan(s,chance,practice?handBots[id-1]:roomBotConfig({style:'balanced'}),rand);
     table.act(id,note.action,note.to);
     // Practice review only. Never include these estimates in a log, saved
     // checkpoint or network view. A faulty review panel cannot stall play.
@@ -275,8 +377,35 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   function act(id, action, to, version) {
     if (deadline && Date.now() >= deadline) expire();
     if (version !== rev) throw Error('牌局已更新，请按当前牌面操作');
+    if(transfer){
+      if(action==='decline'&&(id===hostId||id===transfer.id)&&!transfer.committing){endTransfer('已取消房主交接');return;}
+      if(action==='accept'&&id===transfer.id&&!transfer.committing){commitTransfer(transfer);return;}
+      throw Error('正在交接房主，请稍候');
+    }
+    if(!practice&&!finished&&(action==='away'||action==='back')){
+      if(action==='away')away.add(id);else away.delete(id);
+      publish();
+      return;
+    }
+    if(action==='fill'){
+      if(!owner||id!==hostId||!idle(table.view(id)))throw Error('请由房主在两手之间设置电脑补位');
+      if(!int(to,8)||to===1)throw Error('目标人数应为 2 至 8 人');
+      // Allocate the actual score seats only at the next deal. Changing a
+      // target in the lobby cannot accidentally reserve permanent accounts.
+      fill=to;
+      publish();
+      return;
+    }
+    if(action==='handoff'){
+      if(!owner||id!==hostId||!idle(table.view(id)))throw Error('请由房主在两手之间交接');
+      if(!int(to,9)||!view(id).players[to]?.canHost)throw Error('请让在线朋友使用新版牌桌接任');
+      if(!crypto.subtle)throw Error('请在安全连接下转交房主');
+      transfer={id:to,conn:links.get(to),timeout:setTimeout(()=>endTransfer('朋友未确认，仍由你担任房主'),30000)};
+      publish();
+      return;
+    }
     if (action==='lock') {
-      if (!owner||id!==0||finished) throw Error('只有房主可锁定进行中的牌桌');
+      if (!owner||id!==hostId||finished) throw Error('只有房主可锁定进行中的牌桌');
       locked=!locked;
       publish(); // Lock changes never invalidate an in-flight bet or add move time.
       return;
@@ -284,28 +413,129 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     if (!actions.includes(action) || (action === 'raise' && !int(to)))
       throw Error('操作无效');
     if (action === 'start' || action === 'settle') {
-      if (id !== 0) throw Error('只有房主可以操作');
-      if (practice && action==='start' && table.view(0).phase==='end') {
-        for (const p of table.view(0).players) if (p.id && !p.stack) table.borrow(p.id);
-      }
-      table[action]();
-      if (practice && action==='start') selectBots();
-    } else if (action === 'borrow' || action === 'repay') table[action](id);
+      if (id !== hostId) throw Error('只有房主可以操作');
+      if(action==='start')deal();else table.settle();
+    } else if (action === 'borrow' || action === 'repay') {
+      if(tour)throw Error('锦标赛不支持借码或还码');
+      table[action](id);
+    }
     else table.act(id,action,to);
     publish(true);
   }
   function send(action,to) {
     if (closed || !inRoom) return;
+    if(acquiring)return fail('正在恢复房间连接…');
     if (guest) {
+      if(action==='accept'){
+        if(!accepted||lastGuestState?.transferTo!==guestSeat||!idle(lastGuestState))return fail('这次交接已经结束');
+        if(!crypto.subtle)return fail('请使用安全连接接任房主');
+        if(readRoomCheckpoint(store,rand))return fail('本页还有一局未完成的房主存档，请先处理该牌桌');
+        consent={rev};
+      }
       if (!accepted || !sendTo(upstream,{t:'act', action, to:to??null, rev}))
         fail('连接中断，操作未发送');
-    } else try { act(0,action,to,rev); } catch (e) { fail(e.message); }
+    } else try { act(hostId,action,to,rev); } catch (e) { fail(e.message); }
+  }
+
+  // The new room owner must not learn any other player's bearer token.
+  // SHA-256 commitments also let people who went offline resume their exact
+  // seat after a handover. The server name and seat IDs never change.
+  async function digest(k){
+    if(k.length===64)return k;
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));
+    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function restoreSession(saved){
+    table=saved.table;locked=saved.locked;rev=saved.rev;deadline=saved.deadline;
+    hostId=saved.hostId;fill=saved.fill;
+    fillerIds.clear();away.clear();seatKeys.clear();
+    for(const id of saved.away)away.add(id);
+    for(const id of saved.bots){fillerIds.add(id);table.online(id,true);}
+    const s=table.view(hostId);
+    // Keep an existing move clock but require proof of occupancy from all guests.
+    heldTurn=s.turn>=0&&s.turn!==hostId&&!fillerIds.has(s.turn)?s.turn:-1;
+    table.online(hostId,true);
+    for(const [k,id] of saved.keys){seatKeys.set(k,id);table.online(id,false);}
+  }
+  function endTransfer(message){
+    if(!transfer||closed)return;
+    clearTimeout(transfer.timeout);transfer=null;
+    publish();onInfo(message);
+  }
+  async function commitTransfer(request){
+    request.committing=true;
+    try{
+      const k=request.bearer=seatToken();
+      const others=[...seatKeys].filter(a=>a[1]!==request.id).concat([[k,hostId]]);
+      const proofs=await Promise.all(others.sort((a,b)=>a[1]-b[1]).map(async ([key,id])=>[await digest(key),id]));
+      if(transfer!==request||closed)return;
+      // Only public contributions are needed to reconstruct the side pots.
+      // No deck, private checkpoint, or hidden hand ever travels over the wire.
+      const lastPaid=table.checkpoint().lastPaid;
+      const msg={t:'handover',rev,proofs,lastPaid};
+      if(lastPaid===undefined)delete msg.lastPaid;
+      request.sent=true;
+      if(!sendTo(request.conn,msg))throw Error();
+    }catch{if(transfer===request)endTransfer('交接失败，仍由你担任房主');}
+  }
+  function receiveHandover(msg){
+    const s=lastGuestState;
+    if(!consent||consent.rev!==rev||msg.rev!==rev||!s||s.transferTo!==guestSeat||!idle(s))return;
+    try{
+      const show=s.phase==='end'&&s.players.filter(p=>p.playing&&!p.folded).length>1;
+      const players=s.players.map(p=>({...p,cards:show&&p.playing&&!p.folded?p.cards.slice():[]}));
+      const game={players,log:s.log,dealer:s.dealer,sb:s.sb,bb:s.bb,turn:-1,hand:s.hand,phase:s.phase,
+        board:s.board,deck:[],lastPot:s.lastPot,lastPaid:msg.lastPaid,current:0,step:2,acted:[],show,
+        small:1,bank:s.bank,trace:s.trace,retired:s.phase==='end'};
+      const ids=fn=>players.filter(fn).map(p=>p.id);
+      if(!Array.isArray(msg.proofs)||!msg.proofs.every(pair=>Array.isArray(pair)&&pair[0]?.length===64))throw Error();
+      const x={v:1,saved:Date.now(),code,locked:s.locked,rev:rev+1,deadline:0,hostId:guestSeat,
+        fill:s.fill,away:ids(p=>p.away&&!p.bot),bots:ids(p=>p.bot),keys:msg.proofs,game};
+      consent.prepared=parseRoomRecord(x,rand);
+      if(!sendTo(upstream,{t:'prepared',rev}))throw Error();
+    }catch{
+      consent=null;sendTo(upstream,{t:'abortHost'});
+      fail('交接数据不完整，仍由原房主持桌');
+    }
+  }
+  function releaseHost(conn){
+    if(!transfer?.sent||conn!==transfer.conn||closed)return;
+    clearTimeout(transfer.timeout);
+    const mine=hostId,target=transfer.id;
+    token=transfer.bearer;
+    transfer=null;
+    const state=view(mine);
+    state.hostId=target;
+    try{store?.removeItem(roomHostKey);store?.setItem(storageKey(),token);}catch{}
+    guest=true;owner=false;guestSeat=mine;accepted=false;resumed=true;
+    links.clear();seatKeys.clear();discardPeer();table=null;
+    onState({code,id:mine,state,remaining:0});
+    onInfo('已转交房主，正在回到原座位…');
+    status('reconnecting');
+    retry=setTimeout(()=>{retry=null;connect();},1200);
+  }
+  function claimHost(){
+    // The prospective host cannot deal, save, accept guests or publish until
+    // PeerServer has actually released the existing room number to this tab.
+    const saved=consent.prepared;
+    consent=null;guest=false;owner=true;acquiring=true;collisions=0;
+    restoreSession(saved);
+    name=saved.info.name;avatar=saved.info.avatar;
+    discardPeer();status('reconnecting');connect();
+  }
+  function cancelClaim(){
+    acquiring=false;guest=true;owner=false;table=null;
+    seatKeys.clear();fillerIds.clear();away.clear();
+    discardPeer();
+    rev=0;
+    onInfo('原房号仍在使用，正在恢复原座位…');
+    connect();
   }
 
   // Credentials are never included in a state, name, invite or signaling ID.
   function admit(conn) {
-    if (closed || guest) { conn.close(); return; }
-    let id, dead = false;
+    if (closed || guest || acquiring) { conn.close(); return; }
+    let id, dead = false, checking=false;
     const wait = setTimeout(drop, 16000);
     function drop() {
       if (dead) return;
@@ -313,20 +543,31 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       if (!closed && links.get(id) === conn) {
         links.delete(id);
         table.online(id,false);
-        publish();
+        if(transfer?.conn===conn)endTransfer('朋友已离线，交接取消');
+        else publish();
       }
       conn.close();
     }
     conn.on('error',drop);
     conn.on('close',drop);
-    conn.on('data',msg=>{
-      if (closed || dead || !msg || typeof msg!=='object') return;
+    conn.on('data',async msg=>{
+      if (closed || dead || checking || guest || !msg || typeof msg!=='object') return;
       conn.lastSeen = Date.now();
       if (id === undefined) {
         try {
           if (msg.t!=='hello' || typeof msg.token!=='string' || !/^[a-f0-9]{32}$/.test(msg.token))
             throw Error('房间握手失败');
-          const prior = seatKeys.get(msg.token);
+          conn.seatV=msg.seatV===1?1:0;
+          let prior=seatKeys.get(msg.token);
+          if(prior===undefined&&[...seatKeys].some(([k])=>k.length===64)){
+            checking=true;
+            const key=await digest(msg.token);
+            checking=false;
+            if(closed||dead||guest)return;
+            prior=seatKeys.get(key);
+          }
+          if(transfer&&prior===transfer.id)endTransfer('朋友正在重新入座，交接取消');
+          if(transfer&&prior===undefined)throw Error('正在交接房主，请稍后重新加入');
           if (prior === undefined) {
             if (finished) throw Error('本桌已经结算');
             if (msg.resume) throw Error('原房间已关闭，请使用新邀请');
@@ -357,6 +598,8 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       }
       if (links.get(id)!==conn) return;
       try {
+        if(msg.t==='prepared'&&msg.rev===rev&&transfer?.conn===conn){releaseHost(conn);return;}
+        if(msg.t==='abortHost'&&transfer?.conn===conn){endTransfer('交接未完成，仍由你担任房主');return;}
         if (msg.t==='ping') sendTo(conn,{t:'pong'});
         if (msg.t==='act') act(id,msg.action,msg.to,msg.rev);
         if (msg.t==='chat') relay(id,msg);
@@ -370,21 +613,36 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   // occupies a mistyped room ID. The UI also renders all names as text.
   function validState({state:s,id,rev:r,remaining}) {
     const card = x => int(x,51);
-    return int(r) && int(id,9) && id>0 && int(remaining,45) &&
+    return int(r) && int(id,9) && int(remaining,45) &&
       s && (s.locked===undefined||typeof s.locked==='boolean') && phases.includes(s.phase) && int(s.hand) && int(s.pot) && int(s.lastPot) &&
-      int(s.current) && typeof s.canRaise==='boolean' &&
+      int(s.current) && (s.small===undefined||s.small===1) && typeof s.canRaise==='boolean' &&
       [s.min,s.max].every(n=>Number.isSafeInteger(n)) &&
       Array.isArray(s.log) && s.log.length<=100 &&
       s.log.every(l=>typeof l==='string' && l.length<=500) &&
       Array.isArray(s.board) && [0,3,4,5].includes(s.board.length) && s.board.every(card) &&
       Array.isArray(s.players) && s.players.length<=10 && !!s.players[id] &&
+      int(s.hostId??0,s.players.length-1) && (s.hostId??0)!==id &&
+      (s.nextSeats===undefined||int(s.nextSeats,10)) && (s.fill===undefined||int(s.fill,8)) && (s.transferTo==null||int(s.transferTo,s.players.length-1)) &&
       [s.turn,s.dealer,s.sb,s.bb].every(i=>i===-1 || int(i,s.players.length-1)) &&
       s.players.every((p,i)=>p && p.id===i && validName(p.name) &&
         int(p.avatar,11) && typeof p.label==='string' && p.label.length<100 &&
         [p.debt,p.stack,p.bet,p.put,p.winner].every(n=>int(n)) &&
+        [p.bot,p.away,p.canHost].every(b=>b===undefined||typeof b==='boolean') &&
         [p.online,p.playing,p.folded].every(b=>typeof b==='boolean') &&
         Array.isArray(p.cards) && (p.cards.length===0 || p.cards.length===2) &&
-        p.cards.every(c=> c===-1 || card(c))) && validPots(s);
+        p.cards.every(c=> c===-1 || card(c))) && validPublicRecords(s) && validPots(s);
+  }
+  function validPublicRecords({bank,trace,hand,phase,players}){
+    const seat=id=>int(id,players.length-1);
+    if(bank!==undefined&&(!Array.isArray(bank)||bank.length>500||!bank.every(e=>
+      Array.isArray(e)&&e.length===4&&int(e[0],8640000000000000)&&int(e[1],hand)&&seat(e[2])&&
+      (e[3]===1||e[3]===-1))))return false;
+    if(trace==null)return true;
+    return (phase==='end'||phase==='closed')&&[trace.dealer,trace.sb,trace.bb].every(seat)&&
+      trace.sb!==trace.bb&&trace.small===1&&Array.isArray(trace.stacks)&&trace.stacks.length<=players.length&&
+      trace.stacks.every(x=>int(x))&&Array.isArray(trace.events)&&trace.events.length<=512&&
+      trace.events.every(e=>Array.isArray(e)&&e.length===5&&seat(e[0])&&[0,3,4,5].includes(e[1])&&
+        ['raise','call','fold','check'].includes(e[2])&&int(e[3])&&int(e[4]));
   }
   function validPots({pots,players,lastPot,phase}) {
     // Older hosts sent just the overall winnings. Newer hosts also show
@@ -421,7 +679,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     c.lastSeen=Date.now();
     c.on('open',()=>{
       if (closed || upstream!==c) return;
-      sendTo(c,{t:'hello', name, avatar, token, resume:inRoom || resumed});
+      sendTo(c,{t:'hello', name, avatar, token, seatV:1, resume:inRoom || resumed});
     });
     c.on('error',()=>{ if (upstream===c) lost('无法连接房主，请检查房间号和网络'); });
     c.on('close',()=>{ if (upstream===c) lost('与房主的连接已断开'); });
@@ -430,23 +688,26 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       c.lastSeen=Date.now();
       if (msg.t==='reject' || msg.t==='replaced') {
         stopRetry=true; accepted=false; status('offline');
-        if (msg.t==='reject') try { store?.removeItem(key); } catch {}
+        if (msg.t==='reject') try { store?.removeItem(storageKey()); } catch {}
         fail(msg.t==='replaced'?'本座位已在另一页面登录':clean(msg.reason).slice(0,100) || '无法入座');
       } else if (msg.t==='state') {
         if (!validState(msg)) { fail('牌桌数据异常，请确认双方使用相同版本'); return; }
         if (msg.rev<rev) return;
         const reconnected = inRoom && !accepted;
         accepted=true;
+        guestSeat=msg.id;lastGuestState=msg.state;
+        if(lastGuestState.transferTo!==guestSeat)consent=null;
         rev=msg.rev;
         finished = msg.state.phase==='closed';
         try {
-          if (finished) store?.removeItem(key);
-          else store?.setItem(key,token);
+          if (finished) store?.removeItem(storageKey());
+          else store?.setItem(storageKey(),token);
         } catch {}
         ready();
         onState({code,id:msg.id,state:{...msg.state,locked:msg.state.locked===true},remaining:msg.remaining});
         if (reconnected) onInfo('已经回到原座位');
-      } else if (accepted && msg.t==='chat') playChat(msg.id,msg);
+      } else if (accepted && msg.t==='handover') receiveHandover(msg);
+      else if (accepted && msg.t==='chat') playChat(msg.id,msg);
       else if (accepted && msg.t==='error') fail(clean(msg.reason).slice(0,100));
     });
   }
@@ -460,6 +721,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
   function lost(reason) {
     if (closed || stopRetry || retry || finished) return;
     if (!inRoom) { fail(reason); return; }
+    if(guest&&consent?.prepared){claimHost();return;}
     status(failures>=3?'offline':'reconnecting');
     discardPeer();
     if (!failures) onInfo(guest?'正在重连房主…':'正在恢复房间连接…');
@@ -487,11 +749,14 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       clearTimeout(signalRetry);
       if (guest) dial();
       else {
-        const recovered=inRoom;
+        const recovered=inRoom, moved=acquiring;
+        acquiring=false;
+        if(moved)try{store?.removeItem(storageKey());}catch{}
         ready();
         if (deadline && Date.now()>=deadline) expire();
         else publish();
-        if (recovered) onInfo('房间已恢复连接');
+        if (moved)onInfo('你已接任房主，朋友正在重新入座');
+        else if (recovered) onInfo('房间已恢复连接');
       }
     });
     p.on('disconnected',()=>{
@@ -508,12 +773,12 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     });
     p.on('error',e=>{
       if (!active()) return;
-      if (recovering && !inRoom && e.type==='unavailable-id') {
+      if ((acquiring||recovering&&!inRoom) && e.type==='unavailable-id') {
         // PeerServer can take a moment to release the old room after reload.
         // Never silently move a restored table to another room number.
         discardPeer();
         clearTimeout(timeout);
-        if (++collisions>6) {fail('原房号仍被占用，请确认原页面已关闭后重试');return;}
+        if (++collisions>6) {if(acquiring){cancelClaim();return;}fail('原房号仍被占用，请确认原页面已关闭后重试');return;}
         status('reconnecting');
         retry=setTimeout(()=>{retry=null;connect()},Math.min(3500,650*collisions));
       } else if (!guest && !inRoom && e.type==='unavailable-id' && collisions++<5) {
@@ -542,13 +807,7 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       if (recovering) {
         const saved=readRoomCheckpoint(store,rand);
         if (!saved || saved.info.code!==code) throw Error('未找到可恢复的原房间');
-        table=saved.table;locked=saved.locked;rev=saved.rev;deadline=saved.deadline;
-        const s=table.view(0);
-        // Keep the remaining, absolute move clock. Reconnecting clients must
-        // prove their seat before being treated as online or dealt another hand.
-        if (s.turn>0) heldTurn=s.turn;
-        table.online(0,true);
-        for (const [k,id] of saved.keys) {seatKeys.set(k,id);table.online(id,false);}
+        restoreSession(saved);
         pulse=setInterval(tick,5000);
         connect();
         return;
@@ -557,9 +816,9 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
       if (!validName(name) || !int(avatar,11)) throw Error('昵称限 1 至 8 个字，请选择头像');
       if (guest) {
         if (!/^\d{6}$/.test(code)) throw Error('请输入六位房间号');
-        try { token=store?.getItem(key); } catch {}
+        try { token=store?.getItem(storageKey()); } catch {}
         resumed=!!token && /^[a-f0-9]{32}$/.test(token);
-        if (!resumed) token=Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('');
+        if (!resumed) token=seatToken();
       } else {
         table=newTable(Poker.rate,rand);
         table.add(name,avatar);
@@ -579,6 +838,6 @@ function roomSession({mode, code='', name, avatar, onState, onChat, onInfo, onEr
     } catch(e) { fail(e.message); }
   }
   queueMicrotask(launch);
-  return {send,chat,close,suspend,setBots};
+  return {send,chat,close,suspend,setBots,setSpeed,fastForward};
 }
 if (typeof module!=='undefined') module.exports=Object.assign(roomSession,{roomRecovery,discardRoomRecovery,roomBotPlan,roomBotConfig});

@@ -236,14 +236,22 @@
     $('exampleCompare').textContent='示例中，26% '+(gain>0?'高于':'低于')+'门槛 '+pct(threshold)+'。与弃牌相比，每次跟注平均'+(gain>0?'多得 ':'少得 ')+Math.abs(gain)+' 个筹码。';
     $('metricBox').showModal();
   }
+  function showLab(){
+    if(!globalThis.PokerLab)return;
+    const {pot,call}=costExample(),isBet=$('modeBet').getAttribute('aria-pressed')==='true';
+    PokerLab.mount($('lab'),{cards:cards.slice(),opponents:count-1,pot:isBet?pot:pot+call,due:isBet?0:call,
+      extra:isBet?call:undefined,editable:true,odds:result,pending:!result&&handIndex()>=0&&filled().length>=5});
+  }
   function setMode(isBet){
     $('modeCall').setAttribute('aria-pressed',String(!isBet));
     $('modeBet').setAttribute('aria-pressed',String(isBet));
     $('callPanel').hidden=isBet;
     $('betPanel').hidden=!isBet;
     $('betPrompt').textContent=isBet?'选择你的下注比例，试算河牌纯诈唬门槛':'对手下注占下注前底池的比例';
+    showLab();
   }
   function updatePrice(){
+    showLab();
     const {threshold,foldRate,pot,call}=costExample();
     $('foldRate').textContent=pct(foldRate);
     $('bluffExample').textContent='底池 '+pot+'，你下 '+call+'。对手弃牌时你赢 '+pot+'，跟注时你输 '+call+'。弃牌率要超过 '+call+' ÷ '+(pot+call)+'（约 '+pct(foldRate)+'），纯诈唬才有正期望。';

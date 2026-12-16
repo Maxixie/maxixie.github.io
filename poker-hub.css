@@ -1,0 +1,78 @@
+/* Training and the game use one set of suit colors, textures and action states. */
+#training{max-width:988px;margin:0 auto;padding:env(safe-area-inset-top) 26px max(22px,env(safe-area-inset-bottom))}
+#training .bar{height:74px}
+#training .bar a{color:var(--sub);padding:0;font:500 14px/1.3 system-ui}
+#training .bar svg,.hub-heading svg,.hub-meta svg{width:18px;height:18px}
+.hub-heading{display:flex;align-items:center;justify-content:space-between;margin:9px 0 23px}
+.hub-heading h1{font-size:clamp(26px,4vw,36px);color:var(--text);margin:0;letter-spacing:.03em;text-indent:0}
+.hub-heading button{font-weight:550;font-size:14px;color:var(--accent);border:1px solid #3c6d5f;background:#14332b;padding:0 14px}
+.hub-layout{display:grid;grid-template-columns:1.04fr 1fr;border:1px solid #39524f;border-radius:26px;overflow:hidden;background:var(--panel);box-shadow:0 25px 60px #0310164a}
+.hub-feature{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 25%,#185343 0,#10342e 49%,#102524 85%);position:relative;overflow:hidden;isolation:isolate;padding:23px 28px 29px;text-align:center;min-width:0}
+.hub-meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#c0d8cf}
+.hub-meta span{display:inline-flex;align-items:center;gap:6px}
+.hub-meta span:first-child{color:#ffe09f;font-weight:650}
+.hub-table{position:relative;container-type:inline-size;padding:0 0 4px;margin:26px 0 21px;isolation:isolate}
+.hub-ring{position:absolute;inset:2% -2% 16%;border-radius:50%/46%;box-shadow:inset 0 0 17px #062623,0 0 0 3px #102f2a,0 0 0 6px #244139,0 0 0 7px #b3955c,0 0 0 12px #11231f,0 13px 20px 10px #03141080;border:1px solid #dcb771;background:radial-gradient(ellipse at 50% 23%,#227e60,#146148 80%);z-index:-1}
+.hub-ring:after,.hub-ring:before{content:'';position:absolute;inset:0;border-radius:inherit;background:url(grain.svg);opacity:.2;mix-blend-mode:soft-light}
+.hub-ring:before{inset:7%;border:1px solid #ffebaf60;background:none;opacity:1}
+.hub-board,.hub-pocket,.hub-pot,.hub-hand{display:flex;align-items:center;justify-content:center;gap:1.45cqi}
+.hub-pot{margin:5cqi auto 3cqi;border-radius:18px;font-size:13px;font-weight:600;background:#052921b3;color:#e3fcf4;line-height:1.5;width:max-content;padding:3px 12px}
+.hub-pot b{font:700 18px system-ui;color:var(--gold)}
+.hub-pot i.chip{display:inline-block;position:relative;width:15px;height:15px;font-size:15px}
+.hub-board .card{font-size:14.5cqi}
+.hub-pocket{margin-top:5cqi}
+.hub-pocket .card{font-size:18cqi;transform:rotate(-5deg)}
+.hub-pocket .card+ .card{transform:rotate(5deg)}
+.hub-hand{font-size:12px;letter-spacing:.1em;color:#a9c2b9;margin-top:12px}
+.hub-question h2{color:#fffaec;font-size:23px;font-weight:720}
+.hub-question p,.hub-foot{font-size:13px;color:var(--sub);margin:6px 0 17px;line-height:1.65}
+.hub-question button{width:100%;font-size:16px}
+.hub-work{display:flex;flex-direction:column;justify-content:center;padding:11px 26px}
+.hub-work button{border-radius:0;text-align:left;justify-content:start;padding:17px 0;gap:14px;min-height:77px;flex:1}
+.hub-work button+button{border-top:1px solid #a3d8c51e}
+.hub-work button:hover{background:#e2fff904}
+.hub-work button b,.hub-work button small{display:block}
+.hub-work button b{font-size:17px}.hub-work small{font-size:13px;font-weight:420;color:#adbfbf;margin-top:5px}
+.hub-work button svg:first-child{width:24px;height:24px;color:var(--accent);margin-left:3px}
+.hub-work button:last-child svg:first-child{color:var(--gold)}
+.hub-work button svg:last-child{margin-left:auto;width:17px;height:17px;color:#8da9a0}
+.hub-work button em{font-size:14px;color:var(--gold);font-style:normal;margin-left:auto;white-space:nowrap}
+.hub-work button em+svg:last-child{margin-left:0}
+.hub-work .hub-progress{flex:1.25}
+.hub-progress .hub-dial{position:relative;display:flex;align-items:baseline;justify-content:center;background:conic-gradient(var(--accent) var(--pct),#30524a 0);width:64px;height:64px;border-radius:50%;isolation:isolate;padding-top:18px;gap:2px;flex:none}
+.hub-progress .hub-dial:before{content:'';position:absolute;background:#152729;inset:4px;z-index:-1;border-radius:50%}
+.hub-progress .hub-dial small{font:500 11px system-ui}
+.hub-foot{margin:17px auto;text-align:center}
+.hub-medals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hub-medals>div,.hub-rank{display:flex;align-items:center;gap:9px;font-size:14px}
+.hub-medals>div{flex-direction:column;padding:14px;background:#0d2021;border:1px solid #2e4440;border-radius:14px;color:#9eb4af}
+.hub-medals .earned{color:var(--gold);background:#372f1e;border-color:#7c663c}
+.hub-rank{padding:10px 0;border-bottom:1px solid var(--line)}
+.hub-rank .face{width:30px;height:30px}
+.hub-rank bdi{flex:1;overflow-wrap:anywhere}
+.hub-rank small{color:var(--sub)}
+.hub-rank b{min-width:50px;text-align:right}
+#sheet .p26-mode,#sheet .p26-speed div{display:flex;gap:3px;background:#0b1c1e;border-radius:11px;padding:3px}
+#sheet .p26-speed{display:flex;margin:14px 0;align-items:center;justify-content:space-between;font-size:14px}
+#sheet .p26-mode button,#sheet .p26-speed button{flex:1;font-size:14px;padding:0 10px;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--sub)}
+#sheet .p26-mode button[aria-pressed=true],#sheet .p26-speed button[aria-pressed=true]{background:#21493e;color:#93ffd6}
+#sheet .p26-explain,#sheet .p26-bank p{font-size:13px;color:var(--sub);line-height:1.6;margin:11px 0}
+#sheet .p26-bank{padding:10px 0}#sheet .p26-bank summary{cursor:pointer;color:var(--accent)}
+#sheet .p26-bank span{display:inline-block;min-width:42%}
+#sheet .p26-rewind{margin:0 0 12px;color:var(--accent);background:#1b3d33;border:1px solid #3d705e}
+#roomQR{margin:0 auto 15px;max-width:176px}#roomQR svg{display:block;width:100%;height:auto;fill:#061c19;stroke:none;border-radius:12px}
+#signin .quick.second{margin-top:0;border-top:0;padding-top:4px}
+#arena .mine .nameplate{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#arena .mine .nameplate b{white-space:nowrap}
+@media(max-width:720px){
+ #training{padding-inline:16px;max-width:510px}
+ #training .bar{height:54px}.hub-heading{margin:8px 0 16px}
+ .hub-heading button{min-height:37px}.hub-layout{grid-template-columns:1fr;border-radius:20px}
+ .hub-feature{padding:16px 21px 20px}.hub-table{margin:17px auto 10px;width:min(100%,324px)}
+ .hub-question h2{font-size:20px}.hub-question p{margin:5px 0 12px;font-size:13px}.hub-question button{min-height:47px}
+ .hub-work{padding:0 17px}.hub-work button{padding:13px 0;min-height:68px;gap:11px}
+ .hub-work button b{font-size:16px}.hub-work .hub-progress{min-height:88px}.hub-work button small{font-size:12px}
+ .hub-progress .hub-dial{height:55px;width:55px;padding-top:14px}
+ .hub-foot{font-size:12px}.hub-meta{font-size:13px}
+}
+@media(max-width:360px){#sheet .p26-speed button{font-size:13px;padding:0 6px}.hub-feature{padding-inline:15px}}

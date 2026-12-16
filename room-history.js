@@ -16,7 +16,7 @@ function roomHistory({modal,hide,notify,face,onChange}){
     const d=new Date(when);
     return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+'  '+pad(d.getHours())+':'+pad(d.getMinutes());
   }
-  const gameType=g=>g.practice?'单人练习':'好友局';
+  const gameType=g=>g.tournament?'单桌锦标赛':g.practice?'单人练习':'好友局';
   const byScore=g=>g.players.slice().sort((a,b)=>score(b)-score(a)||a.id-b.id);
   const rank=(g,p)=>1+g.players.filter(x=>score(x)>score(p)).length;
   let active=null, latestHand=0, baseline=null, lastEnd=null;
@@ -63,12 +63,28 @@ function roomHistory({modal,hide,notify,face,onChange}){
       Array.isArray(h.wins)&&h.wins.length<=10&&h.wins.every(w=>w&&int(w.id)&&g.players[w.id]&&int(w.chips)&&typeof w.type==='string'&&w.type.length<=40)&&
       Array.isArray(h.notes)&&h.notes.length<=80&&h.notes.every(s=>typeof s==='string'&&s.length<=100));
   }
+  function cleanTrace(t,n){
+    if(!t||!Array.isArray(t.stacks)||t.stacks.length<2||t.stacks.length>n||
+      !t.stacks.every(x=>int(x)&&x<=1e10)||![t.dealer,t.sb,t.bb].every(i=>int(i)&&t.stacks[i]>0)||
+      t.sb===t.bb||!Array.isArray(t.events)||t.events.length>512)return;
+    const small=t.small??1;
+    if(!int(small)||small<1||small>256)return;
+    let last=0;
+    for(const e of t.events){
+      if(!Array.isArray(e)||e.length!==5||!int(e[0])||!t.stacks[e[0]]||![0,3,4,5].includes(e[1])||e[1]<last||
+        !['fold','check','call','raise'].includes(e[2])||!int(e[3])||!int(e[4])||Math.max(e[3],e[4])>1e10)return;
+      last=e[1];
+    }
+    return {dealer:t.dealer,sb:t.sb,bb:t.bb,small,stacks:t.stacks.slice(),events:t.events.map(e=>e.slice())}
+  }
+  const bankRows=(list,n)=>Array.isArray(list)?list.slice(-500).filter(r=>Array.isArray(r)&&r.length===4&&int(r[0])&&r[0]<8640000000000000&&int(r[1])&&int(r[2])&&r[2]<n&&[1,-1].includes(r[3])).map(r=>r.slice()):[];
   function load(){
     if(!transient){
       try{
         const list=JSON.parse(localStorage.getItem(key)||'[]');
         cache=Array.isArray(list)?list.slice(0,maxGames).filter(validGame):[];
         for(const game of cache)for(const hand of game.hands){
+          if(hand.trace)hand.trace=cleanTrace(hand.trace,game.players.length);
           if('study' in hand)hand.study=game.practice?studyNotes(hand.study):undefined;
         }
       }catch(e){if(e instanceof SyntaxError)cache=[];else transient=true}
@@ -76,7 +92,8 @@ function roomHistory({modal,hide,notify,face,onChange}){
     return cache;
   }
   function save(game){
-    const list=[game,...load()].slice(0,maxGames);
+    const older=load();
+    const list=[game,...older].slice(0,maxGames);
     cache=list;
     try{
       // Only trim optional practice notes on quota errors. Work on a copy
@@ -95,6 +112,7 @@ function roomHistory({modal,hide,notify,face,onChange}){
         }
       }
       transient=false;
+      globalThis.PokerHub?.add(game,older);
       if(trimmed)notify('空间不足，已精简较早的练习建议，保留战绩和胜因');
     }catch{transient=true;notify('本机无法保存战绩，建议下载战报图片')}
     onChange?.(count(list));
@@ -102,14 +120,14 @@ function roomHistory({modal,hide,notify,face,onChange}){
   function clear(){
     try{localStorage.removeItem(key);transient=false}
     catch{if(!transient)return notify('此浏览器未允许清除战绩')}
-    cache=[];onChange?.('');open();
+    cache=[];globalThis.PokerHub?.clear();onChange?.('');open();
   }
   const count=list=>list.length?list.length+' 场':'';
   function summary(){return count(load())}
   function finish(){active=null;latestHand=0;baseline=null;lastEnd=null}
-  function start(mode){
+  function start(mode,tournament=false){
     finish();
-    active={practice:mode==='practice',players:[],hands:[],total:0,me:0,when:0};
+    active={...(tournament?{tournament:true}:{}),practice:mode==='practice',players:[],hands:[],total:0,me:0,when:0};
   }
 
   function explain(s,id){
@@ -137,14 +155,15 @@ function roomHistory({modal,hide,notify,face,onChange}){
     const pots=validPots(s.pots,s.players,s.lastPot)?s.pots.map(pot=>({
       amount:pot.amount,shares:pot.shares.map(({id,amount})=>({id,amount}))
     })):undefined;
-    active.hands.push({pots,no:s.hand,pot:s.lastPot,cards:p.cards.slice(),board:s.board.slice(),seats:s.players.filter(q=>q.playing).length,wins,notes,delta,result,why:explain(s,p.id)});
+    active.hands.push({trace:cleanTrace(s.trace,s.players.length),pots,no:s.hand,pot:s.lastPot,cards:p.cards.slice(),board:s.board.slice(),seats:s.players.filter(q=>q.playing).length,wins,notes,delta,result,why:explain(s,p.id)});
     if(active.hands.length>maxHands)active.hands.shift();
   }
   function update(s,id,study){
     if(!active||active.when||!s?.players?.[id]||s.hand<latestHand)return;
     const p=s.players[id],done=s.phase==='end'||s.phase==='closed';
+    if(s.bank?.length)active.bank=bankRows(s.bank,s.players.length);
     active.total=s.hand;active.me=id;
-    active.players=s.players.map(q=>({id:q.id,name:text(q.name,12),avatar:q.avatar,stack:q.stack,debt:q.debt}));
+    active.players=s.players.map(q=>({id:q.id,name:text(q.name,12),avatar:q.avatar,stack:q.stack,debt:q.debt,...(q.bot?{bot:true}:{})}));
     if(s.hand!==latestHand){latestHand=s.hand;baseline=null}
     if(!done){
       // Before payout, put includes all committed chips (blinds and prior streets).
@@ -191,7 +210,7 @@ function roomHistory({modal,hide,notify,face,onChange}){
       '<p class="rh-note">'+tip+'</p>'+button('erase','清空本机战绩','rh-clear'),{
       all:()=>open(),friends:()=>open('friends'),solo:()=>open('solo'),
       view:i=>detail(games[i],()=>open(filter)),
-      erase:()=>show('archive','清空本机战绩？','<p>本浏览器保存的 '+all.length+' 场战绩和复盘将被删除，无法恢复。</p>'+
+      erase:()=>show('archive','清空本机战绩？','<p>本浏览器保存的 '+all.length+' 场战绩、复盘和本机好友榜将被删除，无法恢复。</p>'+
         '<div class="rh-buttons">'+button('back','取消')+button('erase','确认清空','rh-clear')+'</div>',{back:()=>open(filter),erase:clear})
     });
   }
@@ -199,10 +218,11 @@ function roomHistory({modal,hide,notify,face,onChange}){
     const me=g.players[g.me],net=score(me);
     const list=byScore(g).map(p=>'<li class="rh-rank"><small>'+pad(rank(g,p))+'</small>'+face(p.avatar)+
       '<bdi>'+esc(p.name)+(p.id===g.me?' · 我':'')+'</bdi><span class="'+tone(score(p))+'">'+sign(score(p))+'</span></li>').join('');
+    const ledger=bankRows(g.bank,g.players.length).map(([time,no,id,f])=>'<li class="rh-rank"><small>'+stamp(time).slice(-5)+'</small><bdi>'+esc(g.players[id].name)+'</bdi><span>第 '+no+' 手后 · '+(f>0?'借入':'归还')+' 200</span></li>').join('');
     const hands=g.hands, biggest=hands.reduce((b,h,i)=>h.pot>hands[b].pot?i:b,0);
     show('archive','牌局战绩',before('全部战绩')+'<div class="rh-final"><small>'+gameType(g)+' · '+stamp(g.when)+'</small>'+
       '<strong class="'+tone(net)+'">'+sign(net)+'</strong>我的净赢输 · 第 '+rank(g,me)+' 名 · 共 '+g.total+' 手</div>'+
-      '<ol>'+list+'</ol><div class="rh-buttons">'+button('hands','手牌复盘','',!hands.length)+button('report','生成战报','rh-primary')+'</div>'+
+      '<ol>'+list+'</ol>'+(ledger?'<details><summary>银行流水</summary><ol>'+ledger+'</ol></details>':'')+'<div class="rh-buttons">'+button('hands','手牌复盘','',!hands.length)+button('report','生成战报','rh-primary')+'</div>'+
       (hands.length?button('pot','最大记录底池 · 第 '+hands[biggest].no+' 手 · '+hands[biggest].pot+' 筹码 ›','rh-back'):'<p>没有本机参与过的手牌记录。</p>'),
       {back,hands:()=>replay(g,hands.length-1,()=>detail(g,back)),pot:()=>replay(g,biggest,()=>detail(g,back)),report:()=>drawReport(g,()=>detail(g,back))});
   }
@@ -256,10 +276,10 @@ function roomHistory({modal,hide,notify,face,onChange}){
     show('review','手牌复盘',(back?before('牌局战绩'):'')+'<div class="rh-page">'+controls+'</div>'+
       '<div class="rh-felt"><b>'+h.seats+' 人 · 底池 '+h.pot+'</b><div class="rh-cards">'+cards(h.board,5)+'</div>'+
       '<div class="rh-cards rh-own">'+cards(h.cards,2)+'<div>我的手牌 · '+esc(h.result)+'<br><strong class="'+tone(h.delta)+'">'+(h.delta==null?'净赢输未记录':'净赢输 '+sign(h.delta))+'</strong></div></div></div>'+
-      showdown(g,h,payouts)+studySection('我的决策与建议',h.study?.mine)+studySection('电脑打法分析',h.study?.bots)+
+      (h.trace&&globalThis.PokerReview?button('step','逐步回放 · 重新决策','rh-primary wide'):'')+showdown(g,h,payouts)+studySection('我的决策与建议',h.study?.mine)+studySection('电脑打法分析',h.study?.bots)+
       (logs?'<details><summary>本手行动记录</summary><ul>'+logs+'</ul></details>':'')+
       '<p class="rh-note">仅回顾本人参与并在本机记录的最近 '+n+' 手。收下的底池包含自己投入的筹码。</p>',
-      {back,prev:()=>replay(g,i-1,back),next:()=>replay(g,i+1,back)});
+      {back,step:()=>PokerReview.replay({modal,hide,notify,back:()=>replay(g,i,back)},g,h),prev:()=>replay(g,i-1,back),next:()=>replay(g,i+1,back)});
     document.getElementById('rh-jump').onchange=e=>replay(g,Number(e.target.value),back);
   }
   function review(){
@@ -327,7 +347,15 @@ function roomHistory({modal,hide,notify,face,onChange}){
     if(!active?.when)return notify('完成结算后可生成战报');
     drawReport(active);
   }
-  return {start,update,finish,open,review,summary,report};
+  function games(){
+    return active?.hands.length&&!active.when?[{...active,when:Date.now()},...load()]:load()
+  }
+  function rewind(back){
+    const hand=active?.hands.at(-1);
+    if(!hand?.trace||!globalThis.PokerReview)return review();
+    return PokerReview.replay({modal,hide,notify,back},active,hand)
+  }
+  return {start,update,finish,open,review,summary,report,games,rewind};
 }
 if(typeof module!=='undefined')module.exports=roomHistory;
 

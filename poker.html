@@ -10,12 +10,19 @@
 <link rel="stylesheet" href="style.css?v=581a4998">
 <script defer src="preflop.js"></script>
 <script defer src="engine.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="poker-lab.css?v=g26">
+<script defer src="poker-ev.js?v=g26"></script>
+<script defer src="poker-lab.js?v=g26"></script>
+<script defer src="app.js?v=g26"></script>
 <style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}
 .friendsLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #70efc160;background:#144236;color:#8ef8cf;font-size:14px;font-weight:600;text-decoration:none;border-radius:12px}
 .friendsLink svg{width:18px;height:18px}.friendsLink:hover{background:#215848}
 @media(max-width:520px){header .head-tools{gap:4px}header #info{width:32px}.friendsLink{padding:0 8px;gap:4px;font-size:13px}.friendsLink svg{display:none}header #deal{padding:0 9px}}
 @media(max-width:370px){header #deal svg{display:none}header .brand h1{font-size:16px}.friendsLink{padding:0 5px}}
+.calcNav{display:flex;align-items:center;margin:-2px 0 15px;border-bottom:1px solid #33504c;gap:clamp(16px,5vw,36px);font-size:14px;color:#acc4bf;line-height:1.55}
+.calcNav>*{padding:9px 0 11px;display:inline-flex;align-items:center;gap:6px;min-height:43px;white-space:nowrap;color:inherit;text-decoration:none}
+.calcNav b{color:#7ff2c7;box-shadow:0 2px #70efc1}.calcNav a:hover{color:white}.calcNav svg{width:17px;height:17px}
+@media(max-width:600px){.calcNav{font-size:13px;gap:0;justify-content:space-between;margin:-4px 0 10px}.calcNav>*{gap:4px;padding-block:6px;min-height:36px}}@media(max-width:370px){.calcNav svg{display:none}}
 </style></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -37,8 +44,9 @@
 <div class="shell">
 <header>
  <div class="brand"><a class="portal" aria-label="回到小站首页" title="回到小站首页" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></svg></a><img src="logo.svg" alt="" width="38" height="38"><h1>掌上德扑</h1><span>胜率计算器</span></div>
- <div class="head-tools"><a href="poker-room.html?v=g25" class="friendsLink"><svg aria-hidden="true"><use href="#people"/></svg>好友牌局</a><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
+ <div class="head-tools"><a href="poker-room.html?v=g26" class="friendsLink"><svg aria-hidden="true"><use href="#people"/></svg>好友牌局</a><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
 </header>
+<nav class="calcNav" aria-label="切换功能"><b aria-current="page">胜率计算器</b><a href="poker-room.html?v=g26&amp;view=practice"><svg><use href="#cards"/></svg>练习桌</a><a href="poker-room.html?v=g26&amp;view=training"><svg><use href="#grid"/></svg>训练中心</a><a href="poker-room.html?v=g26&amp;view=stats">我的数据</a></nav>
 <main>
 <section class="felt" aria-label="胜率和手牌">
  <div class="gauge">
@@ -95,6 +103,7 @@
    </div>
   </div>
  </details>
+ <div id="lab"></div>
  <details id="chart"><summary><svg><use href="#grid"/></svg>起手牌胜率图<span class="meta">169 种</span><svg class="down"><use href="#down"/></svg></summary>
   <div class="detail-body">
    <div class="matrixRead" aria-live="polite"><b id="cellName"></b><span id="cellText"></span><span id="cellRank"></span></div>
@@ -129,7 +138,7 @@
  <h3>有人弃牌就点减号</h3><p>人数包含你自己。没选牌时设置开局人数，选牌后只调整本手剩余人数。点人数可直接跳到指定人数。「下一手」恢复开局人数。</p>
  <h3>如何读懂数字</h3>
  <p>点带问号的数字查看例子。想知道独赢的机会，看胜率。想比较跟注成本，用底池权益和盈亏平衡权益比较。胜率不能直接当作下注比例。</p>
- <p id="tech"></p><p>只使用你选的牌和人数，假设其余玩家随机持牌且打到摊牌。没有根据下注推测对手范围，也没有求解 GTO。结果用于练习、复盘及允许辅助的牌局。</p>
+ <p id="tech"></p><p>只使用你选的牌和人数，假设其余玩家随机持牌且打到摊牌。上方仪表始终按随机手牌计算。在下方的期望值面板可以自行设定对手范围，比较不同策略。计算结果取决于假设，未求解 GTO。结果用于练习、复盘及允许辅助的牌局。</p>
  <h3>成牌概率</h3><p>翻牌与转牌阶段显示特定听牌或牌型升级的概率。重复的牌只计一次，公共牌也可能让所有人一起升级。成牌不保证赢。</p>
 </dialog>
 <dialog id="players" aria-labelledby="pTitle"><div class="modalhead"><h2 id="pTitle">在局人数</h2><button class="plain close" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="personGrid"></div><p id="pDesc"></p></dialog>
