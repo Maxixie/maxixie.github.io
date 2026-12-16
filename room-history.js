@@ -36,6 +36,22 @@ function roomHistory({modal,hide,notify,face,onChange}){
       why.rows.every(row=>row&&int(row.id)&&players[row.id]&&int(row.wins)&&
         validCards(row.five,[5])&&new Set(row.five).size===5&&typeof row.label==='string'&&row.label.length<=80));
   }
+  // Keep the text shown at decision time, never a coach model or a bot snapshot.
+  function studyNotes(source){
+    if(!source)return;
+    const limit=80;
+    function lines(rows){
+      if(!Array.isArray(rows))return [];
+      return rows.slice(0,limit).filter(pair=>Array.isArray(pair)&&typeof pair[0]==='string'&&typeof pair[1]==='string')
+        .map(([summary,detail])=>[text(summary,80).trim(),text(detail,220).trim()]).filter(([summary])=>summary);
+    }
+    const mine=lines(source.mine),bots=lines(source.bots);
+    if(!mine.length&&!bots.length)return;
+    // Share the cap between both lists, giving spare places to the longer one.
+    mine.length=Math.min(mine.length,Math.max(limit/2,limit-bots.length));
+    bots.length=Math.min(bots.length,limit-mine.length);
+    return {mine,bots};
+  }
   function validGame(g){
     if(!g||!int(g.when)||g.when>8640000000000000||!int(g.total)||!int(g.me)||typeof g.practice!=='boolean')return false;
     if(!Array.isArray(g.players)||g.players.length>10||!g.players[g.me]||!g.players.every((p,i)=>
@@ -52,6 +68,9 @@ function roomHistory({modal,hide,notify,face,onChange}){
       try{
         const list=JSON.parse(localStorage.getItem(key)||'[]');
         cache=Array.isArray(list)?list.slice(0,maxGames).filter(validGame):[];
+        for(const game of cache)for(const hand of game.hands){
+          if('study' in hand)hand.study=game.practice?studyNotes(hand.study):undefined;
+        }
       }catch(e){if(e instanceof SyntaxError)cache=[];else transient=true}
     }
     return cache;
@@ -60,8 +79,23 @@ function roomHistory({modal,hide,notify,face,onChange}){
     const list=[game,...load()].slice(0,maxGames);
     cache=list;
     try{
-      localStorage.setItem(key,JSON.stringify(list));
+      // Only trim optional practice notes on quota errors. Work on a copy
+      // so even a failed write leaves every hand available in this tab.
+      const saved=list.slice();
+      let oldest=saved.length-1,trimmed=false;
+      while(true){
+        try{localStorage.setItem(key,JSON.stringify(saved));break}
+        catch(error){
+          if(!/quota/i.test(error?.name+' '+error?.message)&&![22,1014].includes(error?.code))throw error;
+          while(oldest>=0&&!saved[oldest].hands.some(h=>h.study))oldest--;
+          if(oldest<0)throw error;
+          const previous=saved[oldest];
+          saved[oldest--]={...previous,hands:previous.hands.map(({study,...hand})=>hand)};
+          trimmed=true;
+        }
+      }
       transient=false;
+      if(trimmed)notify('空间不足，已精简较早的练习建议，保留战绩和胜因');
     }catch{transient=true;notify('本机无法保存战绩，建议下载战报图片')}
     onChange?.(count(list));
   }
@@ -106,7 +140,7 @@ function roomHistory({modal,hide,notify,face,onChange}){
     active.hands.push({pots,no:s.hand,pot:s.lastPot,cards:p.cards.slice(),board:s.board.slice(),seats:s.players.filter(q=>q.playing).length,wins,notes,delta,result,why:explain(s,p.id)});
     if(active.hands.length>maxHands)active.hands.shift();
   }
-  function update(s,id){
+  function update(s,id,study){
     if(!active||active.when||!s?.players?.[id]||s.hand<latestHand)return;
     const p=s.players[id],done=s.phase==='end'||s.phase==='closed';
     active.total=s.hand;active.me=id;
@@ -120,6 +154,8 @@ function roomHistory({modal,hide,notify,face,onChange}){
     if(s.hand>0&&lastEnd?.hand!==s.hand){
       recordHand(s,p);lastEnd={hand:s.hand,net:score(p)};
     }
+    const ended=active.hands[active.hands.length-1];
+    if(active.practice&&study&&ended?.no===s.hand&&!ended.study)ended.study=studyNotes(study);
     if(s.phase==='closed'){
       active.when=Date.now();
       if(s.hand&&validGame(active))save(active);
@@ -205,6 +241,11 @@ function roomHistory({modal,hide,notify,face,onChange}){
     }).join('');
     return header+breakdown+'<div class="rh-caption">摊牌玩家的最佳五张</div>'+rows;
   }
+  function studySection(title,rows){
+    if(!rows?.length)return '';
+    const entries=rows.map(([summary,detail])=>'<li><b>'+esc(summary)+'</b><span>'+esc(detail)+'</span></li>').join('');
+    return '<details class="rh-study"><summary>'+title+'<small>'+rows.length+' 条</small></summary><ol>'+entries+'</ol></details>';
+  }
   function replay(g,i,back){
     const h=g.hands[i],n=g.hands.length;
     const payouts=h.wins.map(w=>'<div class="rh-rank">'+face(g.players[w.id].avatar)+'<bdi>'+esc(g.players[w.id].name)+'</bdi>'+
@@ -215,7 +256,8 @@ function roomHistory({modal,hide,notify,face,onChange}){
     show('review','手牌复盘',(back?before('牌局战绩'):'')+'<div class="rh-page">'+controls+'</div>'+
       '<div class="rh-felt"><b>'+h.seats+' 人 · 底池 '+h.pot+'</b><div class="rh-cards">'+cards(h.board,5)+'</div>'+
       '<div class="rh-cards rh-own">'+cards(h.cards,2)+'<div>我的手牌 · '+esc(h.result)+'<br><strong class="'+tone(h.delta)+'">'+(h.delta==null?'净赢输未记录':'净赢输 '+sign(h.delta))+'</strong></div></div></div>'+
-      showdown(g,h,payouts)+(logs?'<details><summary>本手行动记录</summary><ul>'+logs+'</ul></details>':'')+
+      showdown(g,h,payouts)+studySection('我的决策与建议',h.study?.mine)+studySection('电脑打法分析',h.study?.bots)+
+      (logs?'<details><summary>本手行动记录</summary><ul>'+logs+'</ul></details>':'')+
       '<p class="rh-note">仅回顾本人参与并在本机记录的最近 '+n+' 手。收下的底池包含自己投入的筹码。</p>',
       {back,prev:()=>replay(g,i-1,back),next:()=>replay(g,i+1,back)});
     document.getElementById('rh-jump').onchange=e=>replay(g,Number(e.target.value),back);

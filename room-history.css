@@ -40,6 +40,8 @@
 .rh .rh-cards .rh-s1{color:#d82c43}
 .rh .rh-cards .rh-s2{color:#008564}
 .rh .rh-cards .rh-s3{color:#1773c7}
+.classic .rh .rh-cards .rh-s2{color:#142124}
+.classic .rh .rh-cards .rh-s3{color:#d82c43}
 .rh .rh-cards .rh-blank{background:#052e272e;box-shadow:inset 0 0 0 1px #ffffff38}
 .rh .rh-own{margin-top:19px;border-top:1px solid #c0cdb72e;padding:15px 0 3px}
 .rh .rh-own div{font-size:13px;text-align:left;margin-left:10px;overflow-wrap:anywhere}
@@ -48,6 +50,13 @@
 .rh summary{color:var(--accent);padding:11px 0}
 .rh details ul{max-height:28dvh;overflow:auto;background:var(--ink);border-radius:12px;padding:8px 14px}
 .rh details li{font-size:13px;color:#c9dcd4;overflow-wrap:anywhere;padding:4px 0}
+.rh .rh-study summary small{float:right;line-height:22px}
+.rh .rh-study ol{border-radius:12px;background:var(--ink);padding:0 14px}
+.rh .rh-study li{padding:12px 0}
+.rh .rh-study li+li{border-top:1px solid var(--line)}
+.rh .rh-study b,.rh .rh-study span{display:block}
+.rh .rh-study b{color:var(--text);font-size:14px}
+.rh .rh-study span{line-height:1.65;margin-top:4px}
 .rh .rh-report{display:block;width:100%;max-height:54dvh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 .rh .rh-download{width:100%;margin-top:15px}
 @media(max-width:350px){.rh .rh-cards{gap:4px}.rh .rh-entry,.rh .rh-rank{gap:7px}.rh .rh-page button{padding:0 5px;font-size:13px}.rh .rh-page select{font-size:13px}}

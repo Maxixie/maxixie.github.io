@@ -538,3 +538,12 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
   #sheet .opponent>.face{width:29px;height:29px}
   #sheet .lesson summary{gap:6px;font-size:13px}
 }
+#arena .editSeat{position:absolute;inset:0;pointer-events:auto;z-index:5;min-height:44px;width:100%;padding:0;cursor:pointer}
+#arena .editSeat:active{background:#ffdf8a1f}
+#arena .editSeat:hover~.nameplate{border-color:#f6dfa3}
+#sheet .sample{padding:10px 12px;margin-bottom:12px;width:100%;background:#10201f;border:1px solid var(--line);border-radius:11px;font-size:13px}
+#sheet .sample>b{color:var(--gold);font-size:13px}
+#sheet .sample div{display:flex;align-items:center;justify-content:space-between;margin:5px 0;gap:6px;flex-wrap:wrap}
+#sheet .sample small{font-size:12px;color:var(--sub)}
+#sheet .sample strong{color:var(--accent);font-size:16px}
+#sheet .botFooter button{padding-inline:6px}

@@ -58,7 +58,7 @@ function showdownDetails(s,id){
   const a=me?.score===top?me:all[0],b=me&&me!==a?me:all.find(h=>h!==a);
   const A=name(a.p),B=name(b.p),both=all.length===2?'双方':A+'和'+B;
   const ties=all.filter(h=>h.score===top);
-  const side=all.some(h=>h.score<top&&h.p.winner>0);
+  const side=s.pots?.length>1||all.some(h=>h.score<top&&h.p.winner>0);
   let headline,reason;
   if(a.score===b.score){
     const tablePlays=evaluate(s.board.slice()).score===top;
@@ -77,7 +77,8 @@ function showdownDetails(s,id){
       const n=index-kickerStart[a.type];
       const same=n?'前面相同的踢脚为 '+a.key.slice(kickerStart[a.type],index).map(r).join('、')+'，':'';
       headline=kind+' · '+high+' 踢脚胜 '+low;
-      reason=both+'都是 '+base+'。'+same+A+'的 '+high+' 踢脚大于'+B+'的 '+low+'。';
+      const onBoard=a.type===2&&a.key.slice(0,2).every(k=>s.board.filter(c=>rank(c)===k).length===2);
+      reason=(onBoard?'公共牌有一对 '+r(a.key[0])+' 和一对 '+r(a.key[1])+'。'+both+'用的是相同的两对，所以比第五张。':both+'都是 '+base+'。')+same+A+'的 '+high+' 踢脚大于'+B+'的 '+low+'。';
     }else{
       const which=['第'+(index+1)+'张','对子',index?'小对':'大对','三条','最高牌','第'+(index+1)+'张',index?'对子':'三条','四条','最高牌'][a.type];
       headline=kind+' · '+high+' 胜 '+low;

@@ -179,12 +179,12 @@ function readBots(){
 let bots=readBots(),draft=[],inHandBots=[];
 function botLabel(b){return b?botTypes[b.style][0]+(b.focus!=='any'&&b.style!=='random'?' · '+focusTypes[b.focus]:''):''}
 function botMenu(){
-  if(state&&mode!=='practice')return;
+  if(state&&(mode!=='practice'||state.phase==='closed'))return;
   draft=bots.map(b=>({...b}));drawBots()
 }
 function drawBots(){
   const n=draft.length;
-  const intro=state?'<p>已入座 '+n+' 位电脑。修改在下一手生效。</p>':
+  const intro=state?'<p>已入座 '+n+' 位电脑。修改从下一手开始生效。</p>':
     '<div class="botCount"><span><b>电脑人数</b><small>连你共 '+(n+1)+' 人 · 每人 200 筹码</small></span><button aria-label="减少电脑" id="removeBot" '+(n<=1?'disabled':'')+'>−</button><strong>'+n+'</strong><button aria-label="添加电脑" id="addBot" '+(n>=9?'disabled':'')+'>＋</button></div>';
   const list=draft.map((b,i)=>'<button class="botRow" data-seat="'+i+'">'+face((avatar+i+1)%12)+'<b>'+botNames[i]+'</b><span>'+esc(botLabel(b))+'</span>'+icon('next')+'</button>').join('');
   modal('bots',state?'电脑打法':'单人练习',intro+'<div class="botList">'+list+'</div><p class="botInfo">点头像或名字，调整打法和起手牌偏好。</p><div class="botFooter">'+makeBtn('botAll','统一设置')+makeBtn('saveBots',state?'保存设置':'开始练习','mainbtn')+'</div>');
@@ -199,9 +199,66 @@ function saveBots(){
   bots=draft.map(b=>({...b}));
   try{localStorage.setItem('mx-practice-bots',JSON.stringify(bots))}catch{}
   hide();
-  if(!state)enter('practice');else notify('已保存，下手生效')
+  if(!state)enter('practice');else notify('已保存，下一手生效')
 }
-function botEditor(i){
+// Count completed hands only. Forced blinds and checks are not voluntary puts.
+let botStats=[],statHand=0,netBefore=null;
+function collectBotStats(s){
+  if(statHand===s.hand||!s.hand)return;
+  statHand=s.hand;
+  for(const p of s.players.filter(q=>q.id!==me&&q.playing)){
+    const row=botStats[p.id]??={hands:0,vpip:0,pfr:0};
+    const moves=botNotes.filter(n=>n.id===p.id&&n.phase==='preflop');
+    row.hands++;
+    if(moves.some(n=>n.action==='call'||n.action==='raise'))row.vpip++;
+    if(moves.some(n=>n.action==='raise'))row.pfr++
+  }
+}
+function statPanel(id){
+  const row=botStats[id];
+  if(!state||!row?.hands)return '';
+  const count=n=>Math.round(n*100/row.hands)+'%';
+  return '<aside class="sample"><b>本桌实战 · '+row.hands+' 手</b><div><span>主动入池 VPIP <strong>'+count(row.vpip)+'</strong></span><span>翻前加注 PFR <strong>'+count(row.pfr)+'</strong></span></div><small>仅统计已结束的手牌。强制盲注不算主动入池。'+(row.hands<30?'样本较少，仅供观察。':'')+'</small></aside>'
+}
+function botMove(n){
+  if(n.move)return n.move;
+  const word=({fold:'弃牌',check:'过牌',call:'跟到',raise:'加注到'})[n.action]||'';
+  return word+(n.to!=null?' '+n.to:'')
+}
+function botCost(n){
+  return '模拟权益 '+valueUnit(n.odds)+(n.threshold>0?' · 跟注门槛 '+valueUnit(n.threshold):'')
+}
+function recordBot(n){
+  if(mode!=='practice'||!state)return;
+  const q=state.players[n.id];
+  const move=n.to!=null&&q&&n.to===q.bet+q.stack?'全下到 '+n.to:
+    n.action==='raise'&&!state.current?'下注 '+n.to:botMove(n);
+  botNotes.push({...n,move})
+}
+function studyForArchive(s){
+  if(mode!=='practice'||s.phase!=='end')return;
+  const mine=lessons.map(l=>[
+    l.street+' · 我'+l.move+' · 建议'+l.pick.headline,
+    '底池 '+l.pot+' · 对随机牌的权益 '+valueUnit(l.pick.equity)+'。'+l.pick.why+'。'+l.pick.detail
+  ]);
+  const opponents=botNotes.map(n=>[
+    streets[n.phase]+' · '+s.players[n.id].name+' · '+(n.profile||'')+' · '+botMove(n),
+    n.why+' '+botCost(n)
+  ]);
+  return {mine,bots:opponents}
+}
+function botEditorFromTable(i){
+  if(!state||mode!=='practice'||state.phase==='closed'||!bots[i])return;
+  draft=bots.map(b=>({...b}));botEditor(i,true)
+}
+function resultLine(s){
+  const p=s.players[me];
+  if(!p.playing||netBefore==null)return '本手结束';
+  const delta=net(p)-netBefore;
+  return delta>0?'净赢 '+delta:delta<0?'净输 '+(-delta):'本手持平'
+}
+
+function botEditor(i,direct=false){
   const all=i<0;
   let cfg=all?botDefault('balanced'):{...draft[i]};
   const fields=[['looseness','入池松紧','紧','松'],['aggression','进攻倾向','跟注','加注'],['bluff','诈唬倾向','少','多']];
@@ -209,8 +266,8 @@ function botEditor(i){
     const choices=Object.keys(botTypes).filter(k=>k!=='custom').map(k=>'<button data-type="'+k+'" aria-pressed="'+(cfg.style===k)+'">'+botTypes[k][0]+'</button>').join('');
     const ranges=fields.map(([id,label,lo,hi])=>'<label class="dial"><b>'+label+'<output id="out-'+id+'">'+cfg[id]+'</output></b><span>'+lo+'<input type="range" aria-label="'+label+'" data-dial="'+id+'" min="0" max="100" step="1" value="'+cfg[id]+'">'+hi+'</span></label>').join('');
     const focus='<label class="botFocus">起手牌偏好<select id="botFocus">'+Object.entries(focusTypes).map(([k,label])=>'<option value="'+k+'" '+(cfg.focus===k?'selected':'')+'>'+label+'</option>').join('')+'</select></label>';
-    modal('botEditor',all?'统一设置打法':botNames[i]+'的打法','<div class="playStyles">'+choices+'</div><p id="typeInfo">'+botTypes[cfg.style][1]+'</p>'+(cfg.style==='random'?'':ranges+focus+'<p class="botInfo">数值表示倾向强弱，实际频率随牌面和下注变化。偏好只影响出牌决定，发牌始终随机。</p>')+
-      '<div class="botFooter"><button id="cancelBot">返回</button><button class="mainbtn" id="applyBot">'+(all?'应用到全部':'应用到'+botNames[i])+'</button></div>');
+    modal('botEditor',all?'统一设置打法':botNames[i]+'的打法',(all?'':statPanel(i+1))+'<div class="playStyles">'+choices+'</div><p id="typeInfo">'+botTypes[cfg.style][1]+'</p>'+(cfg.style==='random'?'':ranges+focus+'<p class="botInfo">数值表示倾向强弱，实际频率随牌面和下注变化。偏好只影响出牌决定，发牌始终随机。</p>')+
+      '<div class="botFooter"><button id="cancelBot">返回</button><button class="mainbtn" id="applyBot">'+(all?'应用到全部':direct?'保存 · 下一手生效':'应用到'+botNames[i])+'</button></div>');
     $('body').querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{cfg=botDefault(b.dataset.type);draw()});
     const custom=()=>{
       cfg.style='custom';
@@ -221,8 +278,8 @@ function botEditor(i){
       cfg[r.dataset.dial]=+r.value;$('out-'+r.dataset.dial).textContent=r.value;custom()
     });
     if($('botFocus'))$('botFocus').onchange=e=>{cfg.focus=e.target.value;if(cfg.style==='random')custom()};
-    $('cancelBot').onclick=drawBots;
-    $('applyBot').onclick=()=>{if(all)draft=draft.map(()=>({...cfg}));else draft[i]={...cfg};drawBots()}
+    $('cancelBot').onclick=direct?hide:drawBots;
+    $('applyBot').onclick=()=>{if(all)draft=draft.map(()=>({...cfg}));else draft[i]={...cfg};if(direct)saveBots();else drawBots()}
   };
   draw()
 }
@@ -232,10 +289,11 @@ function resetLesson(){lessons=[];botNotes=[];recommend=null;studyStreet=''}
 function onDecision(old,s){
   if(mode!=='practice')return;
   if(s.hand!==old?.hand){resetLesson();inHandBots=bots.map(b=>({...b}))}
+  if(s.phase==='end')collectBotStats(s);
   if(old&&s.hand===old.hand&&old.turn===me&&recommend&&(old.turn!==s.turn||old.phase!==s.phase||old.log.at(-1)!==s.log.at(-1))){
     const prefix=s.players[me].name+' ';
     const last=s.log.slice().reverse().find(l=>l.startsWith(prefix)&&/^(?:弃牌|过牌|(?:跟到|全下|加到|下注) [0-9]+)$/.test(l.slice(prefix.length)));
-    lessons.push({street:streets[old.phase],move:last?last.slice(s.players[me].name.length+1):'已行动',pick:recommend});
+    lessons.push({street:streets[old.phase],pot:old.pot,move:last?last.slice(s.players[me].name.length+1):'已行动',pick:recommend});
     recommend=null
   }
   if(s.turn===me&&(!recommend||studyStreet!==s.phase)){
@@ -248,6 +306,7 @@ function tipControl(){
   const visible=mode==='practice';
   $('drill').hidden=!visible;$('comms').hidden=visible;
   const help=$('coachHint');help.hidden=true;
+  $('drill').querySelector('[data-do="bots"]').disabled=state.phase==='closed';
   if(!visible)return;
   $('tipToggle').setAttribute('aria-pressed',String(!!prefs.tips));
   $('tipToggle').querySelector('span').textContent=prefs.tips?'提示开':'提示关';
@@ -256,8 +315,8 @@ function tipControl(){
     help.innerHTML=`<strong>${esc(recommend.headline)}</strong><span>${esc(recommend.why)}</span>${icon('next')}`;
     help.hidden=false
   }else if(state.phase==='end'){
-    const why=showdownDetails(state,me);
-    help.innerHTML=`<strong>本手分析</strong><span>${esc(why.headline)}</span>${icon('next')}`;
+    const line=lessons.length?('回看 '+lessons.length+' 次决策和电脑打法'):'回看电脑的行动和理由';
+    help.innerHTML=`<strong>本手分析</strong><span>${esc(line)}</span>${icon('next')}`;
     help.hidden=false
   }
 }
@@ -281,6 +340,17 @@ function visibleAction(p){
     belief=state.board.length?'跟住而没有再加，可能是中等成牌'+(state.phase==='river'?'，也可能在慢打强牌。':'或听牌，也不能排除慢打强牌。'):'愿意付费看翻牌，可能是小对子或同花连牌。'
   }else if(/过牌/.test(action))belief='可能想免费继续，也可能在等别人下注。不能据此认定是弱牌。';
   else if(/盲/.test(action))belief='盲注是强制投入，不能据此判断牌力。';
+  const cfg=inHandBots[p.id-1];
+  if(cfg&&cfg.style!=='random'&&!/盲/.test(action)){
+    if(/加到|下注|加注/.test(action)){
+      if(cfg.aggression<30)belief+=' 这位对手平时较少主动下注，这次要多留意强牌。';
+      else if(cfg.aggression>65&&cfg.bluff>=25)belief+=' 这位对手进攻频繁，也会用较弱的牌施压。'
+    }else if(/跟注|跟到/.test(action)&&state.phase==='preflop'){
+      if(cfg.looseness>=70)belief='他入池较松，也可能用同花牌、小对子或连张便宜看翻牌。';
+      if(cfg.looseness<30)belief='他入池较紧，愿意补筹码时要更重视口袋对子和高牌组合。';
+      if(cfg.focus!=='any')belief+=' 他偏好'+focusTypes[cfg.focus]+'，仍有其他可能。'
+    }
+  }
   return [action,belief]
 }
 function valueUnit(n){return Number.isFinite(n)?Number(n).toFixed(1)+'%':'—'}
@@ -312,7 +382,7 @@ function analysis(){
     <div class="comparison"><div><b>${valueUnit(c.equity)}</b>对随机牌的权益</div><div><b>${cost?valueUnit(c.threshold):'可过牌'}</b>${cost?'跟注门槛':'无需投入'}</div></div>
     <p>${esc(c.detail)}</p></section>`
   }else if(!done)html+=`<p>${p.folded?'你已弃牌，可以继续观察对手。':!p.stack?'你已全下，等待摊牌。':'正在等待其他玩家。轮到你时会给出当前建议。'}</p>`;
-  if(training&&lessons.length)html+='<h3>我的决策</h3>'+lessons.map(l=>`<details class="lesson"><summary>${l.street} · 我${esc(l.move)}<span>建议${esc(l.pick.headline)}</span></summary><p>${esc(l.pick.why)} ${esc(l.pick.detail)}</p></details>`).join('');
+  if(training&&lessons.length)html+='<h3>我的决策</h3>'+lessons.map(l=>`<details class="lesson"><summary>${l.street} · 我${esc(l.move)}<span>建议${esc(l.pick.headline)}</span></summary><p>当时底池 ${l.pot}，对随机牌的权益 ${valueUnit(l.pick.equity)}。<br>${esc(l.pick.why)}。${esc(l.pick.detail)}</p></details>`).join('');
   if(training){
     html+=`<h3>${done?'电脑当时怎么想':'根据行动读牌'}</h3>`;
     for(const q of state.players.filter(q=>q.id!==me&&q.playing)){
@@ -320,7 +390,7 @@ function analysis(){
       if(done&&!notes.length)continue;
       const cfg=inHandBots[q.id-1],style=done&&notes[0]?.profile&&cfg?.style==='random'?'随机 → '+notes[0].profile:botLabel(cfg);
       html+=`<div class="opponent">${face(q.avatar)}<div><b>${esc(q.name)}${style?' · '+esc(style):''}</b><span>${esc(q.folded?'已弃牌':q.label||action)}</span>`;
-      if(done)html+=notes.map(n=>`<p><b>${streets[n.phase]} · ${esc(({fold:'弃牌',check:'过牌',call:'跟注',raise:'下注 / 加注'})[n.action])}${n.to!=null?" 到 "+n.to:""}</b>　${esc(n.why)}<small>模拟权益 ${valueUnit(n.odds)}${n.threshold>0?' · 跟注门槛 '+valueUnit(n.threshold):''}</small></p>`).join('');
+      if(done)html+=notes.map(n=>`<p><b>${streets[n.phase]} · ${esc(botMove(n))}</b>　${esc(n.why)}<small>${esc(botCost(n))}</small></p>`).join('');
       else html+=`<p>${esc(belief)}</p>`;
       html+='</div></div>'
     }
@@ -405,7 +475,7 @@ async function enter(which,resuming=false){
     if(which!=='practice')await loadPeer();
     if(saved!==gen)return;
     const valid=fn=>(...vs)=>{if(saved===gen)return fn(...vs)};
-    ss=roomSession({mode:which,botConfig:bots,untimed:which==='practice',onBotAction:valid(note=>{if(mode==='practice')botNotes.push(note)}),resume:resuming,onConnection:valid(onConnection),code:joinCode,name,avatar,onState:valid(update),onChat:valid(message),onError:valid(failed),onInfo:valid(notify)});
+    ss=roomSession({mode:which,botConfig:bots,untimed:which==='practice',onBotAction:valid(recordBot),resume:resuming,onConnection:valid(onConnection),code:joinCode,name,avatar,onState:valid(update),onChat:valid(message),onError:valid(failed),onInfo:valid(notify)});
     if(which!=='practice')try{localStorage.setItem('table-v1-profile',JSON.stringify({name,avatar}))}catch{}
   }catch(e){if(saved===gen)failed(e.message,true)}
 }
@@ -441,7 +511,7 @@ function update({code:c,id,state:s,remaining}){
   const old=state,first=!old;me=id;state=s;code=c;busy=false;clearTimeout(timeout);
   deadline=Date.now()+1000*remaining;
   if(first){
-    resetLesson();archive.start(mode);pending(false);$('lobby').hidden=true;$('game').hidden=false;window.scrollTo(0,0);
+    botStats=[];statHand=0;netBefore=null;resetLesson();archive.start(mode);pending(false);$('lobby').hidden=true;$('game').hidden=false;window.scrollTo(0,0);
     $('room').innerHTML=mode==='practice'?'练习桌':`<small>房间</small>${esc(c)} ${icon('copy')}`;
     $('sendInvite').hidden=mode==='practice';timerID=setInterval(tick,250);
     if(mode==='join')try{const u=new URL(location.href);u.searchParams.set('room',c);window.history.replaceState(null,'',u)}catch{}
@@ -450,8 +520,9 @@ function update({code:c,id,state:s,remaining}){
     restorePending=false;
     if(mode==='practice')queueMicrotask(()=>{if(state?.phase==='waiting'&&mode==='practice')send('start')})
   }
+  if(old?.hand!==s.hand)netBefore=s.players[id].playing&&!settled()?net(s.players[id])+s.players[id].put:null;
   onDecision(old,s);
-  archive.update(s,id);
+  archive.update(s,id,studyForArchive(s));
   refreshLock();
   $('game').classList.toggle('drilling',mode==='practice');
   const changed=old?.turn!==s.turn||old?.hand!==s.hand||old?.phase!==s.phase||old?.current!==s.current;
@@ -544,13 +615,20 @@ function paint(old){
     const coords=pos(x,y)+`--dx:${50-x}cqw;--dy:${45-y}cqh;--delay:${i*48}ms`;
     const cls=[own?'mine':'',active?'active':'',reveal?'reveal':'',p.cards.length?'has':'',p.winner?'won':'',p.folded||!p.online?'fold':''].join(' ');
     const pocket=p.cards.length&&(!p.folded||own)?`<div class="pocket ${startOfHand?'deal':''} ${isShowdown&&reveal?'flip':''}">${p.cards.map(c=>card(c,best&&best.id===p.id&&best.five.includes(c)?'best':'')).join('')}</div>`:'';
-    html+=`<div class="seat ${cls}" style="${coords}">${face(p.avatar)}${pocket}${p.winner?'<span class="winMark">'+icon('crown')+'</span>':''}
+    const editBot=practice&&!own&&s.phase!=='closed'?`<button class="editSeat" data-bot="${p.id-1}" aria-label="调整${esc(p.name)}的打法"></button>`:'';
+    html+=`<div class="seat ${cls}" style="${coords}">${editBot}${face(p.avatar)}${pocket}${p.winner?'<span class="winMark">'+icon('crown')+'</span>':''}
     ${badge?`<span class="pos ${badge==='D'?'':'blind'}">${badge}</span>`:''}
     <div class="nameplate"><span>${own?'我':esc(p.name)}</span><b>${p.stack}</b></div>
     ${(mark||handRank)?`<span class="tag">${esc(!p.online?'已离线':handRank||mark)}</span>`:''}</div>`;
     if(p.bet>0){
       const side=x<50?-1:1;
-      const offset=own?[tall?33:39,71]:
+      // Top-side seats in a full portrait table need separate lanes for bets.
+      const offset=tall&&n===10&&y===16?[50+side*17,25]:
+        tall&&n===10&&y===36?[50+side*25,33]:
+        tall&&n===10&&y===61?[50+side*25,62]:
+        tall&&n===10&&y===81?[50+side*19,68]:
+        tall&&n===10&&own?[39,73]:
+        own?[tall?33:39,71]:
         Math.abs(y-50)<14?[50+side*25,y>50?62:36]:
         [50+(x-50)*.64,y<50?Math.min(32,y+16):Math.max(65,y-14)];
       html+=`<div class="chips" style="${pos(...offset)}"><i class="chip"></i>${p.bet}</div>`;
@@ -580,7 +658,7 @@ function controls(){
   if(s.phase==='closed'){
     txt='共 '+s.hand+' 手 · 已结算';actions=makeBtn('scores','查看结算','mainbtn')+makeBtn('exit','回到大厅')
   }else if(settled()){
-    txt=ready+' 人可以开局'+(mode==='practice'?' · '+(s.players.length-1)+' 位电脑玩家':me===0?' · 房主请保持页面开启':' · 等待房主发牌');
+    txt=(ready<2?'等待至少 2 人入座':ready+' 人可以开局')+(mode==='practice'?' · '+(s.players.length-1)+' 位电脑玩家':me===0?' · 房主请保持页面开启':' · 等待房主发牌');
     if(!p.stack){txt='筹码已用完，借 200 记 1 点';actions=makeBtn('ledger',icon('bank')+' 借码','warm')}
     if(me===0){
       if(ready>=2&&(mode!=='practice'||p.stack))actions+=makeBtn('start',icon('cards')+(s.hand?'下一手':'开始发牌'),'mainbtn');
@@ -601,7 +679,7 @@ function controls(){
   if(outcome){actions='<div class="waiting">正在摊牌…</div>';txt='第 '+s.hand+' 手 · 发出剩余公共牌'}
   else if(s.phase==='end'){
     const winners=s.players.filter(q=>q.winner).map(q=>(q.id===me?'我':esc(q.name))+' 收下 '+q.winner).join(' · ');
-    txt=makeBtn('analysis',icon('rewind')+' 第 '+s.hand+' 手 · '+(mode==='practice'?'本手分析':'摊牌解读'),'reviewLink')+'　'+winners
+    txt=makeBtn('analysis',icon('rewind')+' 第 '+s.hand+' 手 · '+(mode==='practice'?resultLine(s):'摊牌解读'),'reviewLink')+'　'+winners
   }
   if(actor()&&s.board.length>=3&&!p.folded)txt='<b>'+esc(strength(p,s))+'</b> · '+(s.current>p.bet?'需跟 '+Math.min(p.stack,s.current-p.bet):'可过牌')+' · 余码 '+p.stack;
   tipControl();
@@ -651,10 +729,10 @@ function raisePicker(){
   ok.onclick=()=>{if(actor()&&turnStamp===stamp&&!ok.disabled){hide();send('raise',+num.value)}}
 }
 function invite(){
-  if(mode==='practice')return botMenu();
+  if(mode==='practice')return state.phase==='closed'?ledger('scores'):botMenu();
   if(state.locked&&state.phase!=='closed')return modal('locked','房间已锁定','<p>只允许已入座的朋友重连。'+(me===0?'可以在牌桌设置中解锁。':'请联系房主解锁。')+'</p>'+(me===0?makeBtn('settings','牌桌设置','wide mainbtn'):''));
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g21');url.searchParams.set('room',code);
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g22');url.searchParams.set('room',code);
   modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
   <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
   <div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
@@ -705,7 +783,7 @@ function logView(){
 function logList(){return state.log.slice().reverse().map(t=>`<p class="history">${esc(t)}</p>`).join('')||'<p>发牌后，行动和借还记录会出现在这里。</p>'}
 function rules(){
   modal('rules','好友局规则',`<h3>2 至 10 人 · 无限注德州</h3><p>每人 200 枚虚拟筹码，小盲 1、大盲 2。庄家每手轮换，单挑时庄家下小盲。新朋友中途入座，下一手加入。</p>
-  <h3>轮到你时</h3><p>点过牌、跟注、弃牌或加注。加注金额表示本轮放入的总数。1/3 池、半池和满池按跟注后的底池计算。好友局每次行动有 45 秒，超时自动过牌或弃牌。练习桌轮到你时不限时。</p><h3>练习桌的提示与分析</h3><p>开局前可添加 1 至 9 位电脑。点「电脑打法」调整每个座位的风格，调整从下一手开始生效。打开「提示」查看行动建议。点「对局分析」查看依据和对手动向。每手结束后还可以回看自己的决策，以及电脑当时的模拟结果。</p>
+  <h3>轮到你时</h3><p>点过牌、跟注、弃牌或加注。加注金额表示本轮放入的总数。1/3 池、半池和满池按跟注后的底池计算。好友局每次行动有 45 秒，超时自动过牌或弃牌。练习桌轮到你时不限时。</p><h3>练习桌的提示与分析</h3><p>开局前可添加 1 至 9 位电脑。点桌上电脑的头像或「电脑打法」调整每个座位的风格，调整从下一手开始生效。打开「提示」查看行动建议。点「对局分析」查看依据和对手动向。每手结束后还可以回看自己的决策，以及电脑当时的模拟结果。</p>
   <h3>摊牌与结算</h3><p>从两张手牌和五张公共牌中取最好的五张比大小。两对先比大对，再比小对，两对都相同时比第五张（踢脚）。花色没有大小之分。全下按投入分池，平手均分，零头从庄家左侧开始分配。最后一人未被跟注时无需亮牌。</p>
   <h3>虚拟银行</h3><p>打完一手筹码归零，点银行借 200 记 1 点。房主在两手之间点「结算」。最终净赢输按余码减初始 200 和未还借码计算。</p>
   <h3>在朋友之间玩</h3><p>房主设备负责发牌和转发消息，适合互相信任的朋友。人到齐可在设置中锁桌。联机使用浏览器直连，部分网络可能无法连接，请换网络重试。筹码和积分没有现金价值。</p><h3>记录与隐私</h3><p>仅在点击语音时请求麦克风权限。语音和文字不会写入战绩。战绩保存在本机，可在大厅清空。房主同一标签页内暂存牌局，意外刷新后可在 30 分钟内恢复。主动关闭整桌或结算将删除恢复记录。</p>`)
@@ -737,6 +815,7 @@ const commands={
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b||b.disabled)return;
+  if(b.hasAttribute('data-bot'))return botEditorFromTable(+b.dataset.bot);
   if(b.hasAttribute('data-avatar')){avatar=Number(b.dataset.avatar);profile();hide();return}
   const action=b.dataset.do;
   if(['text','sticker','voice'].includes(action)){$('talk').classList.remove('new');chat.open(action);return}
