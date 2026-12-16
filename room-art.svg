@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 320" width="500" height="320" fill="none">
+  <title>黑桃 A、红桃 A 与桌上的彩色筹码</title>
+  <defs>
+    <linearGradient id="ivory" x1="0" y1=".1" x2=".36" y2="1">
+      <stop stop-color="#fffef6" />
+      <stop offset=".48" stop-color="#fffae9" />
+      <stop offset=".85" stop-color="#eae1ca" />
+      <stop offset="1" stop-color="#d0bea0" />
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#bda989" />
+      <stop offset=".26" stop-color="#fff2cd" />
+      <stop offset=".6" stop-color="#c5b392" />
+      <stop offset="1" stop-color="#7e6a51" />
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#ffe4a0" />
+      <stop offset=".4" stop-color="#c78e41" />
+      <stop offset=".75" stop-color="#ffdf8a" />
+      <stop offset="1" stop-color="#b47e2e" />
+    </linearGradient>
+    <linearGradient id="heart" x1=".2" y1="0" x2=".76" y2="1">
+      <stop stop-color="#ff6854" />
+      <stop offset=".54" stop-color="#ed3735" />
+      <stop offset="1" stop-color="#b91128" />
+    </linearGradient>
+    <linearGradient id="spade" x2=".64" y2="1">
+      <stop stop-color="#203d41" />
+      <stop offset=".62" stop-color="#11232b" />
+      <stop offset="1" stop-color="#070f18" />
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#00110f" stop-opacity=".85" />
+      <stop offset=".64" stop-color="#011611" stop-opacity=".58" />
+      <stop offset="1" stop-color="#021511" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="overlap">
+      <stop stop-color="#20190e" stop-opacity="0" />
+      <stop offset="1" stop-color="#201608" stop-opacity=".46" />
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#100715" stop-opacity=".55" />
+      <stop offset=".06" stop-color="#200b0d" stop-opacity=".24" />
+      <stop offset=".25" stop-color="#fff7df" stop-opacity=".21" />
+      <stop offset=".42" stop-color="#261110" stop-opacity=".12" />
+      <stop offset=".76" stop-color="#16060e" stop-opacity=".44" />
+      <stop offset=".95" stop-color="#120517" stop-opacity=".65" />
+      <stop offset="1" stop-color="#fff7ce" stop-opacity=".08" />
+    </linearGradient>
+    <linearGradient id="shine" x1=".4" y1="0" x2=".75" y2="1">
+      <stop stop-color="#ffffe9" stop-opacity=".6" />
+      <stop offset=".35" stop-color="#fff7ce" stop-opacity=".12" />
+      <stop offset=".52" stop-color="#fff8d8" stop-opacity="0" />
+      <stop offset=".85" stop-color="#26101c" stop-opacity=".16" />
+      <stop offset="1" stop-color="#fffed7" stop-opacity=".35" />
+    </linearGradient>
+    <path id="S" d="M0-44C-9-28-42-13-42 9A21 21 0 0 0-5 23Q-6 34-16 42H16Q6 34 5 23A21 21 0 0 0 42 9C42-13 9-28 0-44Z" />
+    <path id="H" d="M0 40C-9 26-44 5-44-16A23 23 0 0 1 0-25A23 23 0 0 1 44-16C44 5 9 26 0 40Z" />
+    <path id="A" fill-rule="evenodd" d="M-12 14-3-14H3L12 14H6L4 7H-4L-6 14ZM-2.9 2.5H2.9L0-8Z" />
+    <path id="spark" d="M0-16C2-3 3-2 12 0C3 2 2 3 0 16C-2 3-3 2-12 0C-3-2-2-3 0-16Z" />
+    <g id="card">
+      <rect x="-79" y="-107" width="158" height="222" rx="14" fill="url(#edge)" stroke="#473c2b" stroke-width=".7" />
+      <rect x="-79" y="-111" width="158" height="222" rx="14" fill="url(#ivory)" stroke="#fffae8" stroke-width="1.5" />
+      <path d="M-40-104H64Q72-104 72-96V48M40 104H-64Q-72 104-72 96V-48" stroke="#bea474" opacity=".66" />
+      <path d="M-44-104H63Q72-104 72-96V-76" stroke="white" opacity=".75" />
+      <g fill="#b9a16a">
+        <path d="m-44-104 4-2v4zm88 208-4 2v-4z" />
+      </g>
+    </g>
+    <g id="side">
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="currentColor" />
+      <path d="M11 25.36a50 26 0 0 0 16-3.48v6.65a50 26 0 0 1-16 3.48ZM42.2 13.94a50 26 0 0 0 6.6-8.28v6.65a50 26 0 0 1-6.6 8.28Z" fill="#fff3d4" />
+      <path d="M11 25.36a50 26 0 0 0 16-3.48v6.65a50 26 0 0 1-16 3.48ZM42.2 13.94a50 26 0 0 0 6.6-8.28v6.65a50 26 0 0 1-6.6 8.28Z" fill="#fff3d4" transform="scale(-1 1)" />
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="url(#shade)" />
+      <path d="M-50 6a50 26 0 0 0 100 0" stroke="#240f18" stroke-opacity=".67" stroke-width="1.5" />
+    </g>
+    <g id="sideB">
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="currentColor" />
+      <path d="M-8.7 25.6a50 26 0 0 0 17.4 0v6.65a50 26 0 0 1-17.4 0ZM28.68 21.3a50 26 0 0 0 12.28-6.39v6.65a50 26 0 0 1-12.28 6.39ZM-28.68 21.3a50 26 0 0 1-12.28-6.39v6.65a50 26 0 0 0 12.28 6.39Z" fill="#fff3d4" />
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="url(#shade)" />
+      <path d="M-50 6a50 26 0 0 0 100 0" stroke="#240f18" stroke-opacity=".67" stroke-width="1.5" />
+    </g>
+    <g id="face">
+      <circle r="50" fill="currentColor" stroke="#290f17" stroke-opacity=".44" />
+      <circle r="44" stroke="#fff4e0" stroke-width="12" stroke-dasharray="15.36 19.2" stroke-dashoffset="-9.6" />
+      <circle r="37" stroke="#210c13" stroke-opacity=".56" stroke-width="1.4" />
+      <circle r="34" stroke="#fff7d9" stroke-width="2.4" />
+      <circle r="28" stroke="#fff6dc" stroke-width="2" stroke-dasharray="4.3 4.5" />
+      <circle r="23" fill="#fff4d8" />
+      <path d="M0-44C-9-28-42-13-42 9A21 21 0 0 0-5 23Q-6 34-16 42H16Q6 34 5 23A21 21 0 0 0 42 9C42-13 9-28 0-44Z" fill="currentColor" transform="rotate(-16) scale(.37)" />
+      <circle r="49.8" fill="url(#shine)" />
+      <path d="M-48 6A48 48 0 0 1 16-45" stroke="#fff8da" stroke-width="1.6" opacity=".74" />
+    </g>
+  </defs>
+  <ellipse cx="249" cy="248" rx="244" ry="70" fill="url(#shadow)" />
+  <ellipse cx="268" cy="254" rx="203" ry="46" fill="url(#shadow)" />
+  <g transform="translate(163 144) rotate(-17)">
+    <use xlink:href="#card" />
+    <g fill="#12242b" transform="translate(-58 -74)">
+      <use xlink:href="#A" y="-12" />
+      <use xlink:href="#S" transform="translate(0 16) scale(.247)" />
+    </g>
+    <g fill="#12242b" transform="rotate(180) translate(-58 -74)">
+      <use xlink:href="#A" y="-12" />
+      <use xlink:href="#S" transform="translate(0 16) scale(.247)" />
+    </g>
+    <use xlink:href="#S" x="-4" fill="url(#spade)" />
+    <path d="M-40 7Q-40-3-28-14" stroke="#fff" opacity=".28" stroke-linecap="round" stroke-width="2" />
+    <use xlink:href="#spark" transform="translate(-4 2) scale(.68)" fill="url(#gold)" />
+    <path d="M59-62 76-56-6 110H-29Z" fill="url(#overlap)" opacity=".42" />
+  </g>
+  <g transform="translate(285 148) rotate(12)">
+    <rect x="-103" y="-100" width="27" height="204" fill="url(#overlap)" />
+    <use xlink:href="#card" />
+    <g fill="#e83934" transform="translate(-58 -74)">
+      <use xlink:href="#A" y="-12" />
+      <use xlink:href="#H" transform="translate(0 16) scale(.25)" />
+    </g>
+    <g fill="#e83934" transform="rotate(180) translate(-58 -74)">
+      <use xlink:href="#A" y="-12" />
+      <use xlink:href="#H" transform="translate(0 16) scale(.25)" />
+    </g>
+    <use xlink:href="#H" fill="url(#heart)" />
+    <path d="M-38-16Q-36-30-23-32" stroke="#fff2da" stroke-width="3" stroke-linecap="round" opacity=".52" />
+    <use xlink:href="#spark" transform="translate(0 -5) scale(.68)" fill="#fff1bc" />
+  </g>
+  <g transform="translate(402 114) scale(.99)" color="#00a698">
+    <ellipse cx="4" cy="96" rx="70" ry="37" fill="url(#shadow)" />
+    <g transform="translate(1 78)">
+      <use xlink:href="#sideB" y="18" />
+      <use xlink:href="#side" y="12" x="-.7" />
+      <use xlink:href="#sideB" y="6" x=".7" />
+      <use xlink:href="#side" />
+    </g>
+    <g transform="translate(-.6 54)">
+      <use xlink:href="#sideB" y="18" />
+      <use xlink:href="#side" y="12" x="-.7" />
+      <use xlink:href="#sideB" y="6" x=".7" />
+      <use xlink:href="#side" />
+    </g>
+    <g>
+      <g transform="translate(-1 30)">
+        <use xlink:href="#sideB" y="18" />
+        <use xlink:href="#side" y="12" x="-.7" />
+        <use xlink:href="#sideB" y="6" x=".7" />
+        <use xlink:href="#side" />
+      </g>
+      <use xlink:href="#side" y="24" />
+      <use xlink:href="#sideB" y="18" x="1" />
+      <use xlink:href="#sideB" y="12" />
+      <use xlink:href="#side" y="6" x="-.6" />
+      <g>
+        <use xlink:href="#side" />
+        <use xlink:href="#face" transform="scale(1 .52)" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(77 177) scale(.94)" color="#f4a32b">
+    <ellipse cx="6" cy="60" rx="76" ry="39" fill="url(#shadow)" />
+    <g>
+      <g transform="translate(-1 30)">
+        <use xlink:href="#sideB" y="18" />
+        <use xlink:href="#side" y="12" x="-.7" />
+        <use xlink:href="#sideB" y="6" x=".7" />
+        <use xlink:href="#side" />
+      </g>
+      <use xlink:href="#side" y="24" />
+      <use xlink:href="#sideB" y="18" x="1" />
+      <use xlink:href="#sideB" y="12" />
+      <use xlink:href="#side" y="6" x="-.6" />
+      <g>
+        <use xlink:href="#side" />
+        <use xlink:href="#face" transform="scale(1 .52)" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(135 243) scale(1.09)" color="#ea4540">
+    <ellipse cy="28" rx="74" ry="39" fill="url(#shadow)" />
+    <use xlink:href="#sideB" y="18" />
+    <use xlink:href="#side" y="12" x="2" />
+    <use xlink:href="#sideB" y="6" />
+    <g transform="translate(-2 0)">
+      <use xlink:href="#side" />
+      <use xlink:href="#face" transform="scale(1 .52)" />
+    </g>
+  </g>
+  <g transform="translate(415 232) rotate(24)">
+    <ellipse cx="20" cy="40" rx="62" ry="25" fill="url(#shadow)" transform="rotate(-24 20 40)" />
+    <g transform="scale(.81 1)" color="#f6ad36">
+      <circle cx="7" cy="4" r="51" fill="#87401e" />
+      <circle cx="5" cy="3" r="51" fill="#da7823" />
+      <circle cx="5" cy="3" r="48" stroke="#fddc97" stroke-width="6" stroke-dasharray="16.75 20.95" stroke-dashoffset="-10.5" />
+      <use xlink:href="#face" />
+    </g>
+  </g>
+  <g transform="translate(337 217) scale(1.08)" color="#e7423b">
+    <ellipse cx="3" cy="44" rx="72" ry="36" fill="url(#shadow)" />
+    <g transform="translate(0 12)">
+      <use xlink:href="#sideB" y="18" />
+      <use xlink:href="#side" y="12" x="-.7" />
+      <use xlink:href="#sideB" y="6" x=".7" />
+      <use xlink:href="#side" />
+    </g>
+    <use xlink:href="#sideB" y="6" />
+    <g transform="translate(1 0)">
+      <use xlink:href="#side" />
+      <use xlink:href="#face" transform="scale(1 .52)" />
+    </g>
+  </g>
+  <g transform="translate(226 271) rotate(-6)">
+    <ellipse cx="1" cy="11" rx="67" ry="31" fill="url(#shadow)" />
+    <g transform="scale(1 .55)">
+      <circle cy="10" r="46" fill="url(#edge)" stroke="#48392f" />
+      <circle r="46" fill="url(#ivory)" stroke="#fff9eb" stroke-width="2" />
+      <circle r="39" stroke="#c39048" stroke-width="2" />
+      <path fill="#123933" fill-rule="evenodd" d="M-18-24H-1C16-24 24-14 24 0S16 24-1 24H-18ZM-7-15V15H-1C8 15 13 10 13 0S8-15-1-15Z" />
+    </g>
+  </g>
+  <g fill="#ffdda0">
+    <use xlink:href="#spark" x="37" y="122" />
+    <use xlink:href="#spark" transform="translate(56 108) scale(.44)" />
+    <use xlink:href="#spark" transform="translate(417 56) scale(1.13)" />
+    <use xlink:href="#spark" transform="translate(443 69) scale(.57)" />
+  </g>
+</svg>

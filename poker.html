@@ -11,7 +11,12 @@
 <script defer src="preflop.js"></script>
 <script defer src="engine.js"></script>
 <script defer src="app.js"></script>
-<style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}</style></head>
+<style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}
+.friendsLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #70efc160;background:#144236;color:#8ef8cf;font-size:14px;font-weight:600;text-decoration:none;border-radius:12px}
+.friendsLink svg{width:18px;height:18px}.friendsLink:hover{background:#215848}
+@media(max-width:520px){header .head-tools{gap:4px}header #info{width:32px}.friendsLink{padding:0 8px;gap:4px;font-size:13px}.friendsLink svg{display:none}header #deal{padding:0 9px}}
+@media(max-width:370px){header #deal svg{display:none}header .brand h1{font-size:16px}.friendsLink{padding:0 5px}}
+</style></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10.4A9 9 0 1 1 5 18"/></symbol>
@@ -32,7 +37,7 @@
 <div class="shell">
 <header>
  <div class="brand"><a class="portal" aria-label="回到小站首页" title="回到小站首页" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></svg></a><img src="logo.svg" alt="" width="38" height="38"><h1>掌上德扑</h1><span>胜率计算器</span></div>
- <div class="head-tools"><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
+ <div class="head-tools"><a href="poker-room.html?v=f16" class="friendsLink"><svg aria-hidden="true"><use href="#people"/></svg>好友牌局</a><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
 </header>
 <main>
 <section class="felt" aria-label="胜率和手牌">
