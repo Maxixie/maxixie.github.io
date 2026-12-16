@@ -239,7 +239,7 @@ function studyForArchive(s){
   if(mode!=='practice'||s.phase!=='end')return;
   const mine=lessons.map(l=>[
     l.street+' · 我'+l.move+' · 建议'+l.pick.headline,
-    '底池 '+l.pot+' · 对随机牌的权益 '+valueUnit(l.pick.equity)+'。'+l.pick.why+'。'+l.pick.detail
+    '底池 '+l.pot+' · '+reviewText(l.pick)
   ]);
   const opponents=botNotes.map(n=>[
     streets[n.phase]+' · '+s.players[n.id].name+' · '+(n.profile||'')+' · '+botMove(n),
@@ -284,8 +284,8 @@ function botEditor(i,direct=false){
   draw()
 }
 
-let lessons=[],botNotes=[],recommend=null,studyStreet='';
-function resetLesson(){lessons=[];botNotes=[];recommend=null;studyStreet=''}
+let lessons=[],botNotes=[],recommend=null,studyStreet='',snapshot=null,forecasts=[];
+function resetLesson(){lessons=[];botNotes=[];recommend=null;studyStreet='';snapshot=null;forecasts=[]}
 function onDecision(old,s){
   if(mode!=='practice')return;
   if(s.hand!==old?.hand){resetLesson();inHandBots=bots.map(b=>({...b}))}
@@ -296,11 +296,59 @@ function onDecision(old,s){
     lessons.push({street:streets[old.phase],pot:old.pot,move:last?last.slice(s.players[me].name.length+1):'已行动',pick:recommend});
     recommend=null
   }
+  if(typeof coachMove!=='function'||!coachMove.read)return;
+  snapshot=coachMove.read(s,me);
+  if(snapshot){
+    // Retain the last estimate per street while still in play, including
+    // hands played without hints. Keep the dealt-in baseline separately.
+    const info={...snapshot,phase:s.phase};
+    if(forecasts.at(-1)?.phase===s.phase)forecasts[forecasts.length-1]=info;
+    else forecasts.push(info)
+  }
   if(s.turn===me&&(!recommend||studyStreet!==s.phase)){
-    try{recommend=coachMove(s,me);studyStreet=s.phase}catch{recommend=null}
+    recommend=coachMove(s,me,[null,...inHandBots]);studyStreet=s.phase
   }
   if(s.turn!==me)recommend=null;
   if(dlg==='analysis')analysis()
+}
+function badge(a){
+  return '<b class="grade grade'+a.level+'">'+a.band+'</b>'
+}
+function startingCards(mark){
+  return selfSeat().cards.map(c=>'23456789TJQKA'[c%13].replace('T','10')+'♠♥♣♦'[Math.floor(c/13)]).join(' ')+(mark.code.length===2?' 对子':'')
+}
+function enterVerdict(c){
+  if(!c)return '等待行动';
+  if(c.board.length)return strength(selfSeat(),state);
+  const retry=c.already>2;
+  if(c.action==='fold')return retry?'不建议再跟':c.current>2?'不宜跟入':'不宜入池';
+  if(c.action==='check')return '免费看牌';
+  if(c.action==='raise')return retry?'适合再加注':'值得主动入池';
+  return retry?'可以继续':c.current>2?'可以跟入':'可以入池'
+}
+function adviceSize(c){
+  if(c.action==='raise'){
+    if(c.already>0)return '已放 '+c.already+' · 再放 '+c.extra;
+    if(!c.board.length&&c.current===2)return (c.to/2)+' 个大盲';
+    const fraction=(c.to-c.current)/(c.pot+c.due);
+    const pct=Math.round(fraction*100);
+    return c.current?'先跟 '+c.due+'，再加 '+(c.to-c.current):'约占底池 '+pct+'%'
+  }
+  if(c.action==='call')return (c.already?'补到 '+(c.already+c.due)+' · ':'')+'跟后可争夺 '+(c.pot+c.due);
+  return c.why
+}
+function metrics(c){
+  const item=(label,val)=>'<i><small>'+label+'</small><b>'+val+'</b></i>';
+  const last=c.due?item('跟注门槛',valueUnit(c.threshold)):item('平局率',valueUnit(c.tie));
+  return '<span class="liveMetrics">'+item('开局胜率',valueUnit(c.start.win))+item('预计胜率',valueUnit(c.win))+item('底池权益',valueUnit(c.equity))+last+'</span>'
+}
+function hintCard(r,c){
+  const a=r.start;
+  const verdict=c?enterVerdict(c):!selfSeat().stack?'已全下':streets[state.phase];
+  const headline=c?'建议'+c.headline:'剩 '+(r.opponents+1)+' 人';
+  const note=c?adviceSize(c):!selfSeat().stack?'等待摊牌':'轮到你时给出建议';
+  return '<span class="hintTop"><b>起手 '+a.code+'</b>'+badge(a)+'<b>'+esc(verdict)+'</b><small>详情'+icon('next')+'</small></span>'+
+    metrics(c||r)+'<span class="hintPick"><strong>'+esc(headline)+'</strong><em>'+esc(note)+'</em></span>'
 }
 function tipControl(){
   const visible=mode==='practice';
@@ -311,12 +359,12 @@ function tipControl(){
   $('tipToggle').setAttribute('aria-pressed',String(!!prefs.tips));
   $('tipToggle').querySelector('span').textContent=prefs.tips?'提示开':'提示关';
   if(outcome||!prefs.tips)return;
-  if(actor()&&recommend){
-    help.innerHTML=`<strong>${esc(recommend.headline)}</strong><span>${esc(recommend.why)}</span>${icon('next')}`;
+  if(snapshot){
+    help.innerHTML=hintCard(snapshot,recommend);
     help.hidden=false
   }else if(state.phase==='end'){
     const line=lessons.length?('回看 '+lessons.length+' 次决策和电脑打法'):'回看电脑的行动和理由';
-    help.innerHTML=`<strong>本手分析</strong><span>${esc(line)}</span>${icon('next')}`;
+    help.innerHTML='<strong>本手分析</strong><span>'+esc(line)+'</span>'+icon('next');
     help.hidden=false
   }
 }
@@ -325,7 +373,7 @@ function toggleTips(){
   try{localStorage.setItem('mx-table-prefs',JSON.stringify(prefs))}catch{}
   tipControl();
   if(!prefs.tips)notify('已关闭提示，仍然可以查看对局分析');
-  else if(!actor()&&!settled())notify('已开启，轮到你时显示建议和理由')
+  else if(!snapshot&&!settled())notify('已开启，下一手发牌时显示胜率和建议')
 }
 function visibleAction(p){
   let belief='还没有主动行动，暂时无法判断手牌。', action=p.label||'待行动';
@@ -353,7 +401,7 @@ function visibleAction(p){
   }
   return [action,belief]
 }
-function valueUnit(n){return Number.isFinite(n)?Number(n).toFixed(1)+'%':'—'}
+function valueUnit(n){return !Number.isFinite(n)?'—':n>0&&n<.05?'＜0.1%':n<100&&n>99.95?'＞99.9%':n===100?'100%':n.toFixed(1)+'%'}
 function explainShowdown(){
   const result=showdownDetails(state,me);
   const who=id=>esc(id===me?'我':state.players[id]?.name||'玩家');
@@ -369,20 +417,87 @@ function explainShowdown(){
   }).join('')+
   (result.rows.length?'<small class="studyLegend">按牌力从大到小排列。金边是入选最佳五张的手牌。</small>':'')+pots+'</section>'
 }
+// The matrix always refers to the original table size. Only a public
+// showdown can add a rival's actual starting hand.
+function rankLine(a){
+  return a.rank?'第 '+a.rank+' / 169':'';
+}
+function startChart(a){
+  const data=coachMove.matrix(a.count);
+  if(!data)return '';
+  const legend=coachMove.bands.map((b,i)=>'<i class="grade'+i+(i===a.level?' chosen':'')+'">'+b+'</i>').join('');
+  return '<div class="bandScale">'+legend+'</div>'+
+    '<details id="coachMatrix"><summary>'+a.count+' 人起手牌胜率图 <small>169 种</small></summary>'+
+    '<div id="coachCell" aria-live="polite"></div><div class="coachCells">'+
+    data.map(d=>'<button class="grade'+d.level+(d.index===a.index?' dealt':'')+'" data-combo="'+d.index+'" aria-pressed="'+(d.index===a.index)+'" aria-label="'+
+      d.code+'，独赢 '+d.win.toFixed(2)+'%，'+rankLine(d)+'，'+d.band+'">'+d.code+'</button>').join('')+
+    '</div><p>按开局人数的独赢率排序，同分并列。白框是你的起手牌，点格子可查其他牌。s 表示同花色，o 表示不同花色，T 代表 10。</p></details>'
+}
+function bindChart(a,keep){
+  const data=coachMove.matrix(a.count),panel=$('coachMatrix');
+  if(!data||!panel)return;
+  const cells=$('body').querySelectorAll('[data-combo]');
+  function pick(k){
+    const d=data[k]||a;
+    $('coachCell').innerHTML='<b>'+d.code+'</b>'+badge(d)+'<span>独赢 '+d.win.toFixed(2)+'% · '+rankLine(d)+'</span>';
+    cells.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.combo===d.index)))
+  }
+  cells.forEach(b=>b.onclick=()=>pick(+b.dataset.combo));
+  pick(keep?.index??a.index);
+  if(keep?.open)panel.open=true
+}
+function priceNote(c){
+  if(!c.due)return c.action==='raise'?'也可以免费过牌。胜率不等于下注比例。':'';
+  const price='若跟注，补 '+c.due+' 可争夺 '+(c.pot+c.due)+'，门槛 '+valueUnit(c.threshold)+'。';
+  const edge=c.equity-c.threshold;
+  return price+(!c.board.length&&c.current<=2?'还有人可以行动，不能单凭这个门槛决定是否入池。':
+    '按随机牌估算，权益'+(Math.abs(edge)<.05?'接近门槛。':(edge>0?'高出':'低于')+Math.abs(edge).toFixed(1)+' 个百分点。'))
+}
+function reviewText(c){
+  return '起手 '+c.start.code+'（'+c.start.band+'） · '+(c.opponents+1)+' 人在局 · 预计胜率 '+valueUnit(c.win)+' · 底池权益 '+valueUnit(c.equity)+
+    (c.due?' · 跟注门槛 '+valueUnit(c.threshold):'')+'。'+(c.action==='raise'?adviceSize(c)+'。':'')+c.why+'。'+c.detail+c.tendency
+}
+function trendTable(a){
+  const row=(name,n,d)=>'<tr><th>'+name+'</th><td>'+n+' 人</td><td>'+valueUnit(d.win)+'</td><td>'+valueUnit(d.equity)+'</td></tr>';
+  const history=forecasts.filter(r=>r.phase!=='preflop'||r.opponents+1!==a.count);
+  if(!history.length)return '';
+  return '<table class="oddsTrail"><caption>胜率变化</caption><thead><tr><th>阶段</th><th>在局</th><th>预计胜率</th><th>底池权益</th></tr></thead><tbody>'+
+    row('开局',a.count,a)+history.map(r=>row(streets[r.phase],r.opponents+1,r)).join('')+'</tbody></table>'+
+    '<p class="trailNote">各轮取你仍在局时的最后一次估算。公共牌和剩余人数都会影响结果。</p>'
+}
+function liveAnalysis(r,c){
+  const a=r.start,player=selfSeat();
+  const method=!state.board.length?(r.samples?'模拟估算':'翻前牌表'):r.exact?'精确枚举':'模拟 10 万次';
+  const status=c?enterVerdict(c):!player.stack?'已全下':'等待行动';
+  const draw=r.draws;
+  const drawNote=draw&&draw.cards.length?'<p class="drawOdds">'+esc(draw.kind)+' · '+draw.cards.length+' 张可改善，下张 '+valueUnit(draw.next)+
+    (state.board.length===3?'，到河牌 '+valueUnit(draw.byRiver):'')+'。成牌也可能输。</p>':'';
+  const move=c?'<section class="nextMove"><strong>建议'+esc(c.headline)+'</strong>'+
+    (['call','raise'].includes(c.action)?'<b>'+esc(adviceSize(c))+'</b>':'')+
+    '<p>'+esc(c.why)+'。'+esc(c.detail)+esc(c.tendency)+'</p>'+(priceNote(c)?'<p class="priceNote">'+esc(priceNote(c))+'</p>':'')+'</section>':
+    '<p>'+(!player.stack?'你已全下，等待摊牌。':'轮到你时，会按最新的下注情况给出建议。')+'</p>';
+  const top='<div class="coachHeader"><b>'+esc(startingCards(a))+'</b>'+badge(a)+'<small>'+rankLine(a)+'</small></div>';
+  return '<section class="studyBest liveStudy">'+top+
+    '<p class="entryLine">'+esc(status)+' · 开局 '+a.count+' 人'+(c?' · '+esc(c.position):'')+'</p>'+
+    startChart(a)+'<div class="streetInfo">'+streets[state.phase]+' · 剩 '+(r.opponents+1)+' 人 · 底池 '+state.pot+'<small>'+method+'</small></div>'+
+    metrics(c||r)+drawNote+move+'</section>'+
+    trendTable(a)+'<p class="studyNote">预计胜率只算独赢。底池权益也算上平分时分到的份额。'+(c?.due?'本轮平局率 '+valueUnit(r.tie)+'。跟注门槛是假设之后无人再下注时，回本所需的权益。':'')+'</p>'
+}
 function analysis(){
   if(!state)return;
   const done=settled(),p=selfSeat(),training=mode==='practice';
   if(!training&&(!done||!state.hand))return;
   let html='';
   if(done&&state.hand)html+=explainShowdown();
-  if(!done&&actor()&&recommend){
-    const c=recommend;
-    const cost=Math.min(p.stack,Math.max(0,state.current-p.bet));
-    html+=`<section class="studyBest"><small>${streets[state.phase]} · 对手 ${c.opponents} 人 · 底池 ${state.pot}</small><strong>建议${esc(c.headline)}</strong><p>${esc(c.why)}</p>
-    <div class="comparison"><div><b>${valueUnit(c.equity)}</b>对随机牌的权益</div><div><b>${cost?valueUnit(c.threshold):'可过牌'}</b>${cost?'跟注门槛':'无需投入'}</div></div>
-    <p>${esc(c.detail)}</p></section>`
-  }else if(!done)html+=`<p>${p.folded?'你已弃牌，可以继续观察对手。':!p.stack?'你已全下，等待摊牌。':'正在等待其他玩家。轮到你时会给出当前建议。'}</p>`;
-  if(training&&lessons.length)html+='<h3>我的决策</h3>'+lessons.map(l=>`<details class="lesson"><summary>${l.street} · 我${esc(l.move)}<span>建议${esc(l.pick.headline)}</span></summary><p>当时底池 ${l.pot}，对随机牌的权益 ${valueUnit(l.pick.equity)}。<br>${esc(l.pick.why)}。${esc(l.pick.detail)}</p></details>`).join('');
+  const current=training&&!done?snapshot:null;
+  const previous=dlg==='analysis'&&$('coachMatrix')?.open?{open:true,index:+$('body').querySelector('[data-combo][aria-pressed=true]')?.dataset?.combo}:null;
+  if(current)html+=liveAnalysis(current,recommend);
+  else if(!done)html+='<p>'+(p.folded?'你已弃牌，可以继续观察对手。':!p.stack?'你已全下，等待摊牌。':'正在等待发牌。')+'</p>';
+  if(training&&!current&&forecasts.length){
+    const a=forecasts[0].start;
+    html+='<h3>我的起手牌</h3><section class="studyBest"><div class="coachHeader"><b>'+esc(startingCards(a))+'</b>'+badge(a)+'<small>'+rankLine(a)+'</small></div><p>'+a.count+' 人开局 · 预计胜率 '+valueUnit(a.win)+' · 底池权益 '+valueUnit(a.equity)+'</p>'+startChart(a)+'</section>'+trendTable(a)
+  }
+  if(training&&lessons.length)html+='<h3>我的决策</h3>'+lessons.map(l=>'<details class="lesson"><summary>'+l.street+' · 我'+esc(l.move)+'<span>建议'+esc(l.pick.headline)+'</span></summary><p>当时底池 '+l.pot+' · '+esc(reviewText(l.pick))+'</p></details>').join('');
   if(training){
     html+=`<h3>${done?'电脑当时怎么想':'根据行动读牌'}</h3>`;
     for(const q of state.players.filter(q=>q.id!==me&&q.playing)){
@@ -390,16 +505,20 @@ function analysis(){
       if(done&&!notes.length)continue;
       const cfg=inHandBots[q.id-1],style=done&&notes[0]?.profile&&cfg?.style==='random'?'随机 → '+notes[0].profile:botLabel(cfg);
       html+=`<div class="opponent">${face(q.avatar)}<div><b>${esc(q.name)}${style?' · '+esc(style):''}</b><span>${esc(q.folded?'已弃牌':q.label||action)}</span>`;
+      const seen=done&&typeof coachMove==='function'&&coachMove.start?coachMove.start(q.cards,state.players.filter(seat=>seat.playing).length):null;
+      if(seen)html+='<p class="seenGrade">起手 '+seen.code+' '+badge(seen)+' · '+rankLine(seen)+' · 开局胜率 '+valueUnit(seen.win)+'</p>';
       if(done)html+=notes.map(n=>`<p><b>${streets[n.phase]} · ${esc(botMove(n))}</b>　${esc(n.why)}<small>${esc(botCost(n))}</small></p>`).join('');
       else html+=`<p>${esc(belief)}</p>`;
       html+='</div></div>'
     }
-    html+='<p class="studyNote">练习建议结合牌面、位置和下注动作。权益来自对随机手牌的模拟，分池按比例计入。对手范围是推测，跟注门槛未计后续下注。这些参考值不代表最优解。</p>';
+    html+='<p class="studyNote">按随机牌估算胜率和权益，未读取对手底牌。起手档位按开局人数排名，行动建议还考虑位置、价格、牌面和已知打法。仅供练习，不保证是最优打法。</p>';
   }
   if(done&&state.hand)html+=makeBtn('review','查看逐手记录','wide');
   html+=makeBtn('close',done?'返回牌桌':'继续练习','wide mainbtn');
   const prev=dlg==='analysis'?sheet.scrollTop:0;
-  modal('analysis',training?'对局分析':'摊牌解读',html);sheet.scrollTop=prev
+  modal('analysis',training?'对局分析':'摊牌解读',html);
+  if(training&&forecasts.length)bindChart(forecasts[0].start,previous);
+  sheet.scrollTop=prev
 }
 
 
@@ -698,10 +817,12 @@ function raisePicker(){
   if(!actor()||!state.canRaise)return;
   const {min,max,pot,current}=state,already=selfSeat().bet,stamp=turnStamp;
   const call=Math.max(0,current-already),options=betOptions(state,already);
+  const suggested=mode==='practice'&&prefs.tips&&recommend?.action==='raise'?recommend:null;
   modal('raise',current?'加注到':'下注筹码',`<div class="bet-meta"><span>底池 <b>${pot}</b></span><span>已投入 <b>${already}</b></span><span>最小 <b>${min}</b></span></div>
    <div class="row amount"><button id="less" aria-label="减一">−</button><input id="bet" type="number" step="1" inputmode="numeric" min="${min}" max="${max}" value="${min}" aria-label="本轮下注总数"><button id="more" aria-label="加一">＋</button></div>
    <input type="range" min="${min}" max="${max}" value="${min}" id="slider" aria-label="调整到的筹码数">
    <div class="row presets">${options.map(({label,value},i)=>`<button data-index="${i}" aria-label="${label}" aria-pressed="false">${label}<small>${value}</small></button>`).join('')}</div>
+   ${suggested?'<button id="useCoach">'+icon('bulb')+' 建议'+esc(suggested.headline)+' · 再放 '+suggested.extra+'</button>':''}
    <p id="presetMath"></p>
    <button id="betConfirm" class="mainbtn wide"></button>`);
   const num=$('bet'),slider=$('slider'),ok=$('betConfirm'),buttons=[...$('body').querySelectorAll('[data-index]')];
@@ -725,14 +846,17 @@ function raisePicker(){
   $('less').onclick=()=>amount(+num.value-1);$('more').onclick=()=>amount(+num.value+1);
   slider.oninput=()=>amount(slider.value);num.oninput=()=>amount(num.value,true);
   buttons.forEach((b,i)=>b.onclick=()=>amount(options[i].value,false,i));
-  amount(min,false,0);
+  if(suggested){
+    $('useCoach').onclick=()=>amount(suggested.to,false,options.findIndex(o=>o.value===suggested.to));
+    $('useCoach').onclick()
+  }else amount(min,false,0);
   ok.onclick=()=>{if(actor()&&turnStamp===stamp&&!ok.disabled){hide();send('raise',+num.value)}}
 }
 function invite(){
   if(mode==='practice')return state.phase==='closed'?ledger('scores'):botMenu();
   if(state.locked&&state.phase!=='closed')return modal('locked','房间已锁定','<p>只允许已入座的朋友重连。'+(me===0?'可以在牌桌设置中解锁。':'请联系房主解锁。')+'</p>'+(me===0?makeBtn('settings','牌桌设置','wide mainbtn'):''));
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g23');url.searchParams.set('room',code);
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g24');url.searchParams.set('room',code);
   modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
   <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
   <div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
@@ -783,7 +907,7 @@ function logView(){
 function logList(){return state.log.slice().reverse().map(t=>`<p class="history">${esc(t)}</p>`).join('')||'<p>发牌后，行动和借还记录会出现在这里。</p>'}
 function rules(){
   modal('rules','好友局规则',`<h3>2 至 10 人 · 无限注德州</h3><p>每人 200 枚虚拟筹码，小盲 1、大盲 2。庄家每手轮换，单挑时庄家下小盲。新朋友中途入座，下一手加入。</p>
-  <h3>轮到你时</h3><p>点过牌、跟注、弃牌或加注。加注金额表示本轮放入的总数。1/3 池、半池和满池按跟注后的底池计算。好友局每次行动有 45 秒，超时自动过牌或弃牌。练习桌轮到你时不限时。</p><h3>练习桌的提示与分析</h3><p>开局前可添加 1 至 9 位电脑。点桌上电脑的头像或「电脑打法」调整每个座位的风格，调整从下一手开始生效。打开「提示」查看行动建议。点「对局分析」查看依据和对手动向。每手结束后还可以回看自己的决策，以及电脑当时的模拟结果。</p>
+  <h3>轮到你时</h3><p>点过牌、跟注、弃牌或加注。加注金额表示本轮放入的总数。1/3 池、半池和满池按跟注后的底池计算。好友局每次行动有 45 秒，超时自动过牌或弃牌。练习桌轮到你时不限时。</p><h3>练习桌的提示与分析</h3><p>开局前可添加 1 至 9 位电脑。点桌上电脑的头像或「电脑打法」调整每个座位的风格，调整从下一手开始生效。打开「提示」先看起手档位与入池建议。预计胜率按还在局的随机对手更新。点提示查看 169 种起手牌、跟注门槛和决策依据。建议加注时会预填金额，确认后才会出手。每手结束后还可以回看自己的决策，以及电脑当时的模拟结果。</p>
   <h3>摊牌与结算</h3><p>从两张手牌和五张公共牌中取最好的五张比大小。两对先比大对，再比小对，两对都相同时比第五张（踢脚）。花色没有大小之分。全下按投入分池，平手均分，零头从庄家左侧开始分配。最后一人未被跟注时无需亮牌。</p>
   <h3>虚拟银行</h3><p>打完一手筹码归零，点银行借 200 记 1 点。房主在两手之间点「结算」。最终净赢输按余码减初始 200 和未还借码计算。</p>
   <h3>在朋友之间玩</h3><p>房主设备负责发牌和转发消息，适合互相信任的朋友。人到齐可在设置中锁桌。联机使用浏览器直连，部分网络可能无法连接，请换网络重试。筹码和积分没有现金价值。</p><h3>记录与隐私</h3><p>仅在点击语音时请求麦克风权限。语音和文字不会写入战绩。战绩保存在本机，可在大厅清空。房主同一标签页内暂存牌局，意外刷新后可在 30 分钟内恢复。主动关闭整桌或结算将删除恢复记录。</p>`)

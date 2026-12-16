@@ -549,3 +549,119 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
 #sheet .sample small{font-size:12px;color:var(--sub)}
 #sheet .sample strong{color:var(--accent);font-size:16px}
 #sheet .botFooter button{padding-inline:6px}
+
+/* Live training readout. It takes its own space below the felt. */
+.grade0{--grade:#692e98;--ink:#fff}
+.grade1{--grade:#2059c5;--ink:#fff}
+.grade2{--grade:#59d0fa;--ink:#062534}
+.grade3{--grade:#46e29a;--ink:#082c23}
+.grade4{--grade:#ffa050;--ink:#342009}
+.grade5{--grade:#fff366;--ink:#292606}
+.grade,.bandScale i,#sheet .coachCells button{background:var(--grade,#304742);color:var(--ink,#fff)}
+.grade{display:inline-block;font-size:12px;padding:2px 6px;border-radius:5px;font-weight:700;line-height:1.26;white-space:nowrap}
+#coachHint:has(.liveMetrics){
+ display:grid;grid-template-columns:100%;gap:5px;padding:8px 12px;
+ background:linear-gradient(110deg,#193c35,#142e2c 64%,#192e29);border-color:#33665a;
+ font-variant-numeric:tabular-nums;line-height:1.25;overflow:hidden
+}
+#coachHint .hintTop,#coachHint .hintPick,.coachHeader,.streetInfo,#coachCell{
+ display:flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.35
+}
+#coachHint .hintTop{font-size:13px;font-weight:500;color:#e3f7ef}
+#coachHint .hintTop b:first-child{letter-spacing:.015em}
+#coachHint .hintTop small{display:flex;align-items:center;margin-left:auto;color:#b1d6c9;font-size:12px}
+#coachHint .hintTop svg{width:13px;height:13px;color:inherit}
+#coachHint .hintPick{border-top:1px solid #cfeeda22;padding-top:5px}
+#coachHint .hintPick em{font-style:normal;font-size:12px;font-weight:500;text-overflow:ellipsis;overflow:hidden;color:#e2ecdc}
+#coachHint .liveMetrics,.liveMetrics{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;line-height:1.28;
+ text-align:left;color:#f8fffc
+}
+.liveMetrics i{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-style:normal;white-space:nowrap}
+.liveMetrics i+i{border-left:1px solid #bedfd42b}
+.liveMetrics small{font-size:12px;font-weight:450;color:#b8d2cc}
+.liveMetrics b{font-size:clamp(15px,4.35vw,19px);font-weight:680;letter-spacing:-.01em}
+.liveMetrics i:first-child b{color:#d5e4de}
+.liveMetrics i:nth-child(2) b{color:var(--accent)}
+.liveMetrics i:last-child b{color:#ffe0a6}
+#sheet .coachHeader{font-size:18px;font-weight:650}
+#sheet .coachHeader small,.streetInfo small{margin-left:auto;font-size:12px;font-weight:500;color:#b1cec5}
+#sheet .entryLine{color:#dbf8e9;font-size:13px;margin:4px 0 0}
+.bandScale{display:grid;grid-template-columns:repeat(5,1fr) 1.38fr;gap:3px;margin:12px 0 3px}
+.bandScale i{text-align:center;padding:3px 0;border-radius:5px;font:650 11px/1.35 system-ui;opacity:.65}
+.bandScale .chosen{opacity:1;outline:2px solid #fff;outline-offset:1px}
+#coachMatrix{margin-top:5px;border-bottom:1px solid #d5fff223;padding-bottom:2px}
+#coachMatrix summary{padding:9px 0;cursor:pointer;font-size:13px;color:#daeee6;font-weight:550;min-height:36px}
+#coachMatrix summary small{float:right;color:#adcac3;font-size:12px}
+#coachCell{justify-content:space-between;font-size:13px;padding:0 0 9px}
+.coachCells{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;container-type:inline-size}
+#sheet .coachCells button{
+ min-width:0;padding:0;min-height:24px;border-radius:3px;font:650 clamp(8px,3.04cqi,11px)/1 Arial,sans-serif;
+ height:7.25cqi;letter-spacing:-.035em
+}
+#sheet .coachCells button.dealt{box-shadow:0 0 0 2px #fff;z-index:1}
+#sheet .coachCells button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #0f2929,0 0 0 2px #fff;z-index:2}
+#sheet #coachMatrix p,#sheet .trailNote{margin:8px 0;color:#b1cbc3;font-size:12px;line-height:1.6}
+.streetInfo{font-size:13px;color:#e8faf1;margin:13px 0 7px;gap:2px}
+#sheet .liveMetrics{padding:11px 1px;border-radius:11px;background:#051d1f87}
+#sheet .liveMetrics b{font-size:clamp(15px,4.35vw,18px)}
+#sheet .drawOdds{font-size:13px;color:#a6e5d3;margin:8px 0}
+.nextMove{margin-top:12px;border-top:1px solid #d5fff223;padding-top:10px}
+.nextMove strong{font-size:20px;line-height:1.35;color:#ffdf97}
+.nextMove>b{font-size:13px;color:#f5e9cf;display:inline-block;margin-left:9px;font-weight:500}
+#sheet .nextMove p{margin-top:6px;color:#effaf4;font-size:14px;line-height:1.6}
+#sheet .nextMove .priceNote{font-size:13px;color:#bbdacf}
+#sheet .seenGrade{color:#f4f3df;margin:4px 0}
+.oddsTrail{font-size:13px;text-align:right;width:100%;border-collapse:collapse}
+.oddsTrail caption{text-align:left;font-size:16px;font-weight:650;margin:17px 0 5px}
+.oddsTrail :is(th,td){padding:6px 3px;font-weight:500;border-bottom:1px solid #b1cfcd22}
+.oddsTrail tr>:first-child{text-align:left}
+.oddsTrail thead th{color:#aac9c0;font-size:12px}
+.oddsTrail tbody tr:last-child{color:var(--accent)}
+#sheet .studyBest+.studyNote,.trailNote+.studyNote{margin-top:12px}
+#sheet #useCoach{display:flex;width:100%;min-height:40px;margin-top:12px;font-size:14px;color:#ffe0a3;background:#453921;border:1px solid #aa8d50}
+#sheet #useCoach svg{width:17px}
+@media(max-width:365px),(max-height:695px){
+ #coachHint:has(.liveMetrics){gap:3px;padding:5px 7px}
+ #coachHint .hintPick{padding-top:3px}
+ #coachHint .hintTop,#coachHint .hintPick{gap:5px;font-size:12px}
+ .liveMetrics small{font-size:11px}
+ #coachHint .liveMetrics b{font-size:15px}
+ #sheet .coachHeader{font-size:16px;gap:5px}
+ #sheet .coachCells button{min-height:23px}
+}
+@media(max-height:540px) and (orientation:landscape) and (min-width:580px){
+ #coachHint:has(.liveMetrics){gap:4px;padding:6px 4px;justify-content:stretch}
+ #coachHint .liveMetrics{grid-template-columns:1fr 1fr;row-gap:2px}
+ #coachHint .liveMetrics i{display:flex;gap:0;white-space:nowrap}
+ #coachHint .liveMetrics i:nth-child(odd){border:none}
+ #coachHint .hintTop,#coachHint .hintPick{justify-content:center;gap:4px}
+ #coachHint .hintTop small,#coachHint .hintPick em,#timer:empty{display:none}
+ #coachHint .hintTop .grade{font-size:11px;padding:2px 3px}
+ #coachHint .hintTop b:first-child{font-size:11px}
+ #coachHint .hintTop b:nth-child(3){font-size:11px}
+ #game.drilling #strip{line-height:1.15}
+ #game.drilling #timer{display:none}
+ #game.drilling .controls{max-height:100%;overflow:auto;scrollbar-width:none}
+}
+@media(max-height:380px) and (orientation:landscape) and (min-width:580px){
+ #coachHint:has(.liveMetrics){padding:3px;gap:2px}
+ #coachHint .liveMetrics i{flex-direction:row;gap:3px}
+ #coachHint .liveMetrics small{font-size:10px}
+ #coachHint .liveMetrics b{font-size:12px}
+ #coachHint .hintPick{padding:0;border-top:none}
+ #game.drilling #actions{gap:4px}
+ #game.drilling #drill{margin-top:5px}
+}
+@media(max-height:430px) and (orientation:landscape) and (min-width:580px){
+ #game.drilling #actions button{height:clamp(37px,10dvh,43px)}
+ #game.drilling #actions{gap:4px}
+ #game.drilling #drill{margin-top:5px}
+ #coachHint:has(.liveMetrics){gap:2px;padding:3px 4px;margin-bottom:0}
+ #game.drilling #strip{min-height:20px;padding:1px 0}
+}
+@media(max-height:380px) and (orientation:landscape) and (min-width:580px){
+ #coachHint:has(.liveMetrics){padding-inline:1px}
+ #coachHint .liveMetrics i{gap:2px}
+ #coachHint .liveMetrics small{letter-spacing:-.03em}
+}
