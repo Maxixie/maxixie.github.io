@@ -665,3 +665,15 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
  #coachHint .liveMetrics i{gap:2px}
  #coachHint .liveMetrics small{letter-spacing:-.03em}
 }
+
+/* One outline per row, on the very first card where the two ranks differ. */
+#sheet .compareCards .decisive,#sheet .rh-five .rh-cards .decisive{
+  transform:translateY(-2px);background:linear-gradient(145deg,#fff,#fff1ce);
+  box-shadow:0 0 0 1px #70561d,0 0 0 3px #ffd36d,0 5px 9px #0005
+}
+#center .winnerText b{font-weight:inherit}
+@container(max-width:540px){#center .winnerText b{display:none}}
+@container(max-width:345px){
+ #center .winnerText{padding-inline:6px;gap:4px;font-size:11px}
+}
+#sheet .studyBest:has(.decisive) .compareCards+small::before{display:none}

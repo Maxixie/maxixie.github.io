@@ -207,15 +207,15 @@ function roomHistory({modal,hide,notify,face,onChange}){
       {back,hands:()=>replay(g,hands.length-1,()=>detail(g,back)),pot:()=>replay(g,biggest,()=>detail(g,back)),report:()=>drawReport(g,()=>detail(g,back))});
   }
   const ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-  function cards(xs,count){
+  function cards(xs,count,decisive){
     return Array.from({length:count},(_,i)=>{
       if(xs[i]===undefined)return '<span class="rh-blank" aria-hidden="true"></span>';
       const c=xs[i],s=Math.floor(c/13);
-      return '<span class="rh-s'+s+'" aria-label="'+['黑桃','红桃','梅花','方片'][s]+ranks[c%13]+'"><b>'+ranks[c%13]+'</b><i>'+'♠♥♣♦'[s]+'</i></span>';
+      return '<span class="rh-s'+s+(c===decisive?' decisive':'')+'" aria-label="'+['黑桃','红桃','梅花','方片'][s]+ranks[c%13]+'"><b>'+ranks[c%13]+'</b><i>'+'♠♥♣♦'[s]+'</i></span>';
     }).join('');
   }
   function showdown(g,h,payouts){
-    const why=h.why;
+    const why=typeof showdownDetails==='function'&&showdownDetails.replay?showdownDetails.replay(g,h):h.why;
     if(!why){
       const folded=h.wins.length===1&&h.wins[0].type==='未摊牌';
       return payouts+'<p class="rh-note">'+(folded?'其他玩家都弃牌，获胜者无需摊牌。':'这手旧记录未保存摊牌时的最佳五张，无法还原比牌详情。')+'</p>';
@@ -229,7 +229,7 @@ function roomHistory({modal,hide,notify,face,onChange}){
     const breakdown=h.pots?'<div class="rh-pots">'+h.pots.map((p,i)=>
       '<div><b>'+(i?'边池 '+i:'主池')+' · '+p.amount+'</b><span>'+
       p.shares.map(x=>esc(g.players[x.id].name)+' '+x.amount).join('、')+'</span></div>').join('')+'</div>':'';
-    const header='<div class="rh-why"><strong>'+esc(why.headline)+'</strong>'+
+    const header='<div class="rh-why"><strong>'+esc(why.outcome||why.headline)+'</strong>'+
       tags.map(t=>'<small>'+t+'</small>').join('')+'<p>'+esc(why.reason)+'</p></div>';
     if(!why.rows.length)return header+breakdown+payouts;
     const rows=why.rows.map(row=>{
@@ -237,9 +237,9 @@ function roomHistory({modal,hide,notify,face,onChange}){
       return '<div class="rh-five'+(winner?' rh-win':'')+'">'+
         '<div class="rh-rank">'+face(p.avatar)+'<bdi>'+esc(p.name)+(p.id===g.me?' · 我':'')+'</bdi>'+
         (winner?'<b>收下 '+row.wins+'</b>':'<small>收下 0</small>')+'</div>'+
-        '<div class="rh-cards">'+cards(row.five,5)+'</div><div class="rh-type">'+esc(row.label)+'</div></div>';
+        '<div class="rh-cards">'+cards(row.five,5,row.decisive)+'</div><div class="rh-type">'+esc(row.label)+'</div></div>';
     }).join('');
-    return header+breakdown+'<div class="rh-caption">摊牌玩家的最佳五张</div>'+rows;
+    return header+breakdown+'<div class="rh-caption">最佳五张'+(why.rows.some(row=>row.decisive!=null)?' · 金框标出分出胜负的两张牌':'')+'</div>'+rows;
   }
   function studySection(title,rows){
     if(!rows?.length)return '';

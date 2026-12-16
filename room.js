@@ -408,14 +408,17 @@ function explainShowdown(){
   const pots=Array.isArray(state.pots)&&state.pots.length>1?state.pots.map((pot,i)=>
     '<p class="potRow"><b>'+(i?'边池 '+i:'主池')+' · '+esc(pot.amount)+'</b>　'+pot.shares.map(h=>who(h.id)+' 收下 '+esc(h.amount)).join('，')+'<small>参与比牌 · '+pot.eligible.map(who).join('、')+'</small></p>').join(''):'';
   const handText=id=>state.players[id].cards.map(c=>'23456789TJQKA'[c%13].replace('T','10')+'♠♥♣♦'[Math.floor(c/13)]).join(' ');
+  const marked=result.rows.some(q=>q.decisive!=null);
+  const title=result.outcome||result.headline;
+  const guide=marked?'金框标出了分出胜负的两张牌。':'金框标出了入选最佳五张的手牌。';
   let rank=0;
-  return `<section class="studyBest"><strong>${esc(result.headline)}</strong><p>${esc(result.reason)}</p>`+
+  return `<section class="studyBest"><strong>${esc(title)}</strong><p>${esc(result.reason)}</p>`+
   result.rows.map((q,i,rows)=>{
     if(!i||q.label!==rows[i-1].label)rank=i+1;
     const tied=rank<i+1||q.label===rows[i+1]?.label;
-    return `<div class="compareTitle"><b>${tied?'并列 ':''}${rank} · ${who(q.id)}${q.wins?' · 收下 '+esc(q.wins):''}</b><span>${esc(q.label)}</span></div><div class="compareCards">${q.five.map(c=>card(c,state.players[q.id].cards.includes(c)?'usedHole':'')).join('')}</div><small>手牌　${handText(q.id)}</small>`
+    return `<div class="compareTitle"><b>${tied?'并列 ':''}${rank} · ${who(q.id)}${q.wins?' · 收下 '+esc(q.wins):''}</b><span>${esc(q.label)}</span></div><div class="compareCards">${q.five.map(c=>card(c,marked?(q.decisive===c?'decisive':''):state.players[q.id].cards.includes(c)?'usedHole':'')).join('')}</div><small>手牌　${handText(q.id)}</small>`
   }).join('')+
-  (result.rows.length?'<small class="studyLegend">按牌力从大到小排列。金边是入选最佳五张的手牌。</small>':'')+pots+'</section>'
+  (result.rows.length?'<small class="studyLegend">按牌力从大到小排列。'+guide+'</small>':'')+pots+'</section>'
 }
 // The matrix always refers to the original table size. Only a public
 // showdown can add a rival's actual starting hand.
@@ -764,7 +767,9 @@ function paint(old){
   }else{
     const win=players.filter(p=>p.winner);
     const caption=win.map(p=>esc(p.id===me?'我':p.name)+' 收下 '+p.winner).join(' · ');
-    const title=done&&win.length?esc(showdownDetails(s,me).headline):'';
+    const result=done&&win.length?showdownDetails(s,me):null;
+    const winner=result?.outcome&&result.outcome.length<=8&&!result.outcome.includes('平分')?'<b>'+esc(result.outcome)+' · </b>':'';
+    const title=result?winner+esc(result.headline):'';
     const currentPot=done?s.lastPot:s.pot;
     const board=Array.from({length:5},(_,i)=>card(s.board[i],(old&&old.board[i]!==s.board[i]?'flip ':'')+(best?.five.includes(s.board[i])?'best':''),Math.max(0,i-(old?.board.length||0))*175)).join('');
     center=`<div class="bankroll">${chipStacks(currentPot)}<div class="pot">${done?'本手底池':'底池'} <b>${esc(currentPot)}</b></div></div><div class="board">${board}</div>`+(done?`<button data-do="analysis" class="winnerText">${icon('cup')}<span>${title||caption||'牌局结束'}</span>${icon('next')}</button>`:`<div class="street">第 ${s.hand} 手 · ${streets[s.phase]} · 盲注 1 / 2</div>`)
@@ -856,7 +861,7 @@ function invite(){
   if(mode==='practice')return state.phase==='closed'?ledger('scores'):botMenu();
   if(state.locked&&state.phase!=='closed')return modal('locked','房间已锁定','<p>只允许已入座的朋友重连。'+(me===0?'可以在牌桌设置中解锁。':'请联系房主解锁。')+'</p>'+(me===0?makeBtn('settings','牌桌设置','wide mainbtn'):''));
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g24');url.searchParams.set('room',code);
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g25');url.searchParams.set('room',code);
   modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
   <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
   <div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
