@@ -256,7 +256,7 @@ dialog h3{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
  .extras .meta{display:block}
  #analysis{font-size:.86rem;padding-top:9px}
  #analysis summary{gap:4px 10px}
- #analysis summary span:last-of-type{margin-right:auto}
+ #analysis summary>span:last-of-type{margin-right:auto}
  #analysis .down{margin-left:0}
 }
 @media(max-width:643px){
@@ -304,3 +304,47 @@ dialog h3{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
  #matrix button{font-size:.69rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keep the deck stationary as the draw summary replaces the input hint. */
+#analysis{min-height:40px;container:draw / inline-size}
+#analysis .drawShort{display:none}
+#deck .face:disabled{opacity:.55}
+.pickGuide{display:flex;align-items:center;gap:7px;min-height:26px;font-size:14px;color:#c5e1d6}
+.pickGuide svg{width:18px;height:18px;color:var(--accent)}
+#deck .face.used{position:relative;background:linear-gradient(160deg,#214942,#132e2d);color:#aff7dc;box-shadow:inset 0 0 0 1.5px #57cfa9,inset 0 3px 8px #001c1780}
+#deck .face.used .pip{color:var(--spot);opacity:1}
+#deck .face.used:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:4px;transform:rotate(-45deg);border:solid var(--accent);border-width:0 0 2px 2px}
+#deck .face.used.replacing{box-shadow:inset 0 0 0 2px #ffda8b}
+.slotrow .face.editing{position:relative;color:var(--ink)}
+.slotrow .face.editing:after{content:"×";position:absolute;right:-5px;top:-6px;background:#0b352c;color:#fff;box-shadow:0 0 0 1.5px var(--accent);font:500 17px/19px system-ui;width:20px;height:20px;border-radius:50%}
+@media(hover:hover){
+ #deck .face.used:hover{background:#28524a;box-shadow:inset 0 0 0 2px var(--accent)}
+}
+@media(max-width:780px){
+ #analysis{min-height:36px}
+ .pickGuide{gap:4px;font-size:clamp(11px,3.35vw,13px)}
+ #deck .face.used:after{width:6px;height:3px;top:4px;right:3px}
+ .slotrow .face.editing:after{font-size:15px;line-height:15px;width:16px;height:16px}
+}
+@media(max-width:390px){.pickGuide svg{display:none}}
+
+@container draw (max-width:355px){
+ #analysis summary{gap:5px;font-size:clamp(12px,4cqw,13px);justify-content:space-between}
+ #analysis summary>span:last-of-type{margin-right:0}
+ #analysis .drawLabel{display:none}
+ #analysis .drawShort{display:inline}
+ #analysis summary .down{display:block;width:15px;height:15px}
+}
+@container draw (max-width:290px){
+ #analysis summary{gap:3px}
+ #analysis summary .down{width:13px}
+}
+@media(max-width:365px),(min-width:644px) and (max-width:760px){
+ #deck .face.used:after{top:3px;right:3px;width:5px;height:3px;border-width:0 0 1.5px 1.5px}
+}
+@container (max-width:126px){
+ .gauge-read{gap:0;line-height:1.15}
+ .gauge-read.metric>span:first-child{font-size:clamp(11px,11cqw,13px);gap:2px}
+ .gauge-read.metric>span:first-child svg{width:12px;height:12px}
+ .gauge-read #method{font-size:clamp(10px,10.2cqw,12px)}
+}

@@ -55,9 +55,19 @@
     if(n===count||!validCount(n))return;
     change(()=>{count=n;if(!filled().length)base=n;},true);
   }
+  function removeCard(i) {
+    if(i<0||i>=cards.length||cards[i]===null)return;
+    change(()=>{
+      // Never pull a community card into a pocket slot.
+      if(i<2)cards[i]=null;
+      else {cards.splice(i,1);cards.push(null);}
+    });
+  }
   function choose(c) {
+    const current=cards.indexOf(c);
+    if(current>=0)return removeCard(current);
     const target=edit>=0?edit:cards.indexOf(null);
-    if(target<0 || cards.includes(c))return;
+    if(target<0)return;
     change(()=>{cards[target]=c;});
   }
   function handIndex() {
@@ -90,7 +100,7 @@
       const empty=c===null;
       const cls=empty?'place'+(active===i?' active':''):'face suit'+suit(c)+(edit===i?' editing':'');
       const text=empty?(i>=5 && active!==i ? cardName(i):icon('plus')):face(c);
-      const desc=cardName(i)+(empty?' 未选':' '+label(c)+'，点击更换');
+      const desc=cardName(i)+(empty?' 未选':' '+label(c)+(edit===i?'，再点移除':'，点选后可更换或移除'));
       return '<button class="'+cls+'" data-slot="'+i+'" aria-label="'+desc+'" '+(empty?'disabled':'aria-pressed="'+(edit===i)+'"')+'>'+text+'</button>';
     });
     $('hand').innerHTML=view.slice(0,2).join('');
@@ -99,7 +109,7 @@
     $('combo').textContent=idx>=0?handLabel(idx):'';
     const board=cards.slice(2).filter(c=>c!==null).length;
     $('street').textContent=['翻牌前','翻牌 1/3','翻牌 2/3','翻牌','转牌','河牌'][board];
-    $('prompt').textContent=edit>=0?'更换'+label(cards[edit]):next<0?'点上方的牌可更换':next<2?'选择手牌':next<5?'选择翻牌':next===5?'选择转牌':'选择河牌';
+    $('prompt').textContent=edit>=0?'更换'+label(cards[edit]):next<0?'已选满，点牌可移除':next<2?'选择手牌':next<5?'选择翻牌':next===5?'选择转牌':'选择河牌';
     $('progress').textContent=edit>=0||next<0?'':next<2?cards.slice(0,2).filter(c=>c!==null).length+' / 2':next<5?board+' / 3':'0 / 1';
     $('cancel').hidden=$('erase').hidden=edit<0;
     $('undoBtn').hidden=edit>=0;
@@ -107,7 +117,10 @@
     $('deal').disabled=filled().length===0&&count===base;
     for(let i=0;i<52;i++){
       const used=cards.includes(i),btn=$('c'+i);
-      btn.disabled=used || active<0;btn.classList.toggle('used',used);
+      btn.disabled=!used && active<0;
+      btn.classList.toggle('used',used);
+      btn.classList.toggle('replacing',used && edit>=0 && cards[edit]===i);
+      btn.setAttribute('aria-label',label(i)+(used?'，再点移除':''));
       btn.setAttribute('aria-pressed',String(used));
     }
   }
@@ -124,9 +137,12 @@
   }
   function displayAnalysis(dealt) {
     const region=$('analysis');
-    region.hidden=dealt.length<5;
+    region.hidden=false;
     region.replaceChildren();
-    if(region.hidden)return;
+    if(dealt.length<5){
+      region.innerHTML='<div class="pickGuide">'+icon('cards')+'下方点牌选中，再点移除。换牌时先点上方的牌。</div>';
+      return;
+    }
     const score=Poker.rate(dealt),type=score===80000013?'皇家同花顺':handTypes[Math.floor(score/1e7)];
     if(dealt.length===7){
       region.innerHTML='<span>最终牌型　<b>'+type+'</b></span>';return;
@@ -134,8 +150,8 @@
     const d=Poker.draws(dealt);
     const outside=d.cards.map(c=>'<span class="face suit'+suit(c)+'" aria-label="'+label(c)+'">'+face(c)+'</span>').join('');
     const river=dealt.length===5?'<span>至河牌 <b>'+pct(d.byRiver)+'</b></span>':'';
-    region.innerHTML='<details><summary><strong>'+type+'</strong><span>'+d.kind+' · '+d.cards.length+' 张</span><span>下张 <b>'+pct(d.next)+'</b></span>'+river+'<svg class="down"><use href="#down"/></svg></summary>'+
-    '<div class="outs">'+outside+'</div><p>最高可成 '+d.best+'。以上是成牌机会，部分牌也会帮助对手。</p></details>';
+    region.innerHTML='<details><summary><strong>'+type+'</strong><span><span class="drawLabel">'+d.kind+' · </span><span class="drawShort">补牌 </span>'+d.cards.length+' 张</span><span>下张 <b>'+pct(d.next)+'</b></span>'+river+'<svg class="down"><use href="#down"/></svg></summary>'+
+    '<div class="outs">'+outside+'</div><p><span class="drawShort">目标为'+d.kind+'。 </span>最高可成 '+d.best+'。以上是成牌机会，部分牌也会帮助对手。</p></details>';
   }
   function calculate() {
     const id=++revision,idx=handIndex(),dealt=filled();
@@ -265,15 +281,13 @@
     for(const id of ['hand','community']){
       $(id).onclick=e=>{
         const el=e.target.closest('[data-slot]');if(!el||el.disabled)return;
-        const i=+el.dataset.slot;edit=edit===i?-1:i;showCards();
+        const i=+el.dataset.slot;
+        if(edit===i)return removeCard(i);
+        edit=i;showCards();
+        $(id).querySelector('[data-slot="'+i+'"]')?.focus({preventScroll:true});
       };
     }
-    $('erase').onclick=()=>{
-      if(edit<0)return;
-      change(()=>{
-        if(edit<2){cards[edit]=null;}else{cards.splice(edit,1);cards.push(null);}
-      });
-    };
+    $('erase').onclick=()=>removeCard(edit);
     $('cancel').onclick=()=>{edit=-1;showCards();};
     $('undoBtn').onclick=()=>{
       if(!undo.length)return;

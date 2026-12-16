@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="掌上德扑">
-<link rel="manifest" href="poker-room.webmanifest?v=g26">
+<link rel="manifest" href="poker-room.webmanifest?v=g27">
 <title>好友牌局 · 掌上德扑</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="room.css?v=g26">
@@ -37,8 +37,9 @@
 <script defer src="poker-review.js?v=g26"></script>
 <script defer src="poker-motion.js?v=g26"></script>
 <script defer src="poker-social.js?v=g26"></script>
-<script defer src="poker-hub.js?v=g26"></script>
-<script defer src="room.js?v=g26"></script>
+<script defer src="poker-hub.js?v=g27"></script>
+<script defer src="room.js?v=g27"></script>
+<link rel="stylesheet" href="poker-nav.css?v=g27">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -68,24 +69,50 @@
 <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM9 20h6m-5 2h4M10 9l2 2 2-2m-2 2v5"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10h3v10M11 20V4h3v16m4 0v-7h3v7M2 20h21"/></symbol>
 </defs></svg>
-<main id="training" hidden></main>
+<main id="training" hidden>
+<div class="pkTop">
+ <a class="pkHome" href="poker-home.html?v=g27" title="德扑首页" aria-label="德扑首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.1 12 3l9 7.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-5v-7h-5v7h-5A1.5 1.5 0 0 1 3 19.5Z"/></svg></a>
+ <a class="pkName" href="poker-home.html?v=g27"><img width="38" height="38" src="logo.svg" alt="">掌上德扑</a>
+ <button type="button" class="quiet" data-do="rules"><svg aria-hidden="true"><use href="#question"/></svg>规则</button>
+</div>
+<nav class="pkNav" aria-label="德扑功能">
+ <a href="poker.html?v=g27"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 15.5l7-7"/><circle cx="8.6" cy="8.6" r="1.1"/><circle cx="15.4" cy="15.4" r="1.1"/></svg>胜率计算器</a>
+ <a href="poker-room.html?v=g27"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5.5 0 0 1 14 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 5 0 0 1 4 5v1"/></svg>好友牌局</a>
+ <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM5 10v6q7 6 14 0v-6m3-2v7"/></svg>训练中心</span>
+ <button type="button" data-do="stats" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="8" width="4" height="12" rx="1"/></svg>我的数据</button>
+</nav>
+<h1 class="pkSr">训练中心</h1>
+<div id="trainingContent"></div>
+</main>
 <div id="lobby">
-<header class="bar"><a href="poker.html?v=g26" class="logo"><img width="39" height="39" src="logo.svg" alt="">掌上德扑</a><div class="row"><a class="quiet" href="poker.html?v=g26"><svg><use href="#back"/></svg>胜率计算器</a><button class="quiet" data-do="rules"><svg><use href="#question"/></svg>规则</button></div></header>
+<div class="pkTop">
+ <a class="pkHome" href="poker-home.html?v=g27" title="德扑首页" aria-label="德扑首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.1 12 3l9 7.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-5v-7h-5v7h-5A1.5 1.5 0 0 1 3 19.5Z"/></svg></a>
+ <a class="pkName" href="poker-home.html?v=g27"><img width="38" height="38" src="logo.svg" alt="">掌上德扑</a>
+ <button type="button" class="quiet" data-do="rules"><svg aria-hidden="true"><use href="#question"/></svg>规则</button>
+</div>
+<nav class="pkNav" aria-label="德扑功能">
+ <a href="poker.html?v=g27"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 15.5l7-7"/><circle cx="8.6" cy="8.6" r="1.1"/><circle cx="15.4" cy="15.4" r="1.1"/></svg>胜率计算器</a>
+ <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5.5 0 0 1 14 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 5 0 0 1 4 5v1"/></svg>好友牌局</span>
+ <a href="poker-room.html?v=g27&amp;view=training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM5 10v6q7 6 14 0v-6m3-2v7"/></svg>训练中心</a>
+ <button type="button" data-do="stats" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="8" width="4" height="12" rx="1"/></svg>我的数据</button>
+</nav>
 <div id="rescue" hidden></div>
 <main class="hall">
 <section class="splash"><div class="lace" aria-hidden="true"></div><div><p class="eyebrow"><i></i>TEXAS HOLD’EM<i></i></p><h1>好友牌局</h1></div>
 <div class="showpiece"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><img src="room-art.svg?v=f16" alt="桌上的两张 A 和成摞的筹码" width="500" height="320"></div>
 <div class="stats"><div><strong>2–10</strong>玩家人数</div><div><strong>200</strong>初始筹码</div><div><strong>1 / 2</strong>小盲 / 大盲</div></div></section>
 <form id="signin" autocomplete="off">
-<div class="mode"><button type="button" data-do="create" aria-pressed="true">开新桌</button><button type="button" data-do="join" aria-pressed="false">输入房号</button></div>
+<div class="mode" role="group" aria-label="选择入桌方式">
+ <button type="button" data-do="create" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5" width="13.5" height="16" rx="2.5"/><path d="m4.5 18-2-12a2 2 0 0 1 1.7-2.4L13 2m1.25 8v6m-3-3h6"/></svg>开新桌</button>
+ <button type="button" data-do="join" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m11 7-2 10m6-10-2 10M7.5 10h10m-11 4h10"/></svg>输入房号</button>
+ <button type="button" data-do="practice" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.5" width="16" height="13" rx="4"/><path d="M12 6V3H9m-7 9v3m20-3v3M9 11.5v2m6-2v2M10.5 16h3"/></svg>单人练习</button>
+</div>
 <label for="nick">你的昵称</label>
 <div class="identity"><button type="button" id="profile" data-do="avatar" aria-label="更换头像"></button><input id="nick" placeholder="输入昵称" maxlength="8" enterkeyhint="done" autocapitalize="off"><button type="button" class="quiet" data-do="edit" aria-label="编辑昵称"><svg><use href="#pencil"/></svg></button></div>
 <div id="joinForm" hidden><label for="number">房间号</label><input id="number" placeholder="6 位数字" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" enterkeyhint="go"></div>
 <button class="mainbtn" id="enter" type="submit">创建房间 <svg><use href="#next"/></svg></button>
 <p class="hint" id="connection" role="status">创建后可分享链接，或发送 6 位房间号</p>
-<div class="quick"><button type="button" id="demo" data-do="practice"><svg><use href="#cards"/></svg>单人练习</button>
-<button type="button" data-do="archive"><svg><use href="#cup"/></svg>我的战绩<small id="archiveCount"></small></button></div>
-<div class="quick second"><button type="button" data-do="learn"><svg><use href="#bulb"/></svg>训练中心</button><button type="button" data-do="stats"><svg><use href="#bars"/></svg>我的数据</button></div>
+<button type="button" class="pkRecord" data-do="archive"><svg aria-hidden="true"><use href="#cup"/></svg>我的战绩<small id="archiveCount"></small><svg aria-hidden="true"><use href="#next"/></svg></button>
 </form>
 </main>
 <footer>仅供好友娱乐，使用虚拟筹码，无充值或兑换。</footer>

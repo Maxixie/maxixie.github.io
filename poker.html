@@ -7,23 +7,15 @@
 <meta name="description" content="手机上的德州扑克胜率计算器，2 至 10 人，点击手牌和公共牌即可估算胜率。">
 <title>掌上德扑 · 胜率计算器</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=581a4998">
+<link rel="stylesheet" href="style.css?v=g27">
 <script defer src="preflop.js"></script>
 <script defer src="engine.js"></script>
 <link rel="stylesheet" href="poker-lab.css?v=g26">
 <script defer src="poker-ev.js?v=g26"></script>
 <script defer src="poker-lab.js?v=g26"></script>
-<script defer src="app.js?v=g26"></script>
-<style>.portal{flex:none!important;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #fff3;color:#e5fff5;text-decoration:none}.portal:hover,.portal:focus-visible{background:#ffffff24}.portal svg{width:19px;height:19px}@media(max-width:474px){.brand>.portal~span:last-child{display:none}.brand:has(.portal){gap:7px}.portal{width:30px;height:32px}.brand:has(.portal) img{display:none}}
-.friendsLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #70efc160;background:#144236;color:#8ef8cf;font-size:14px;font-weight:600;text-decoration:none;border-radius:12px}
-.friendsLink svg{width:18px;height:18px}.friendsLink:hover{background:#215848}
-@media(max-width:520px){header .head-tools{gap:4px}header #info{width:32px}.friendsLink{padding:0 8px;gap:4px;font-size:13px}.friendsLink svg{display:none}header #deal{padding:0 9px}}
-@media(max-width:370px){header #deal svg{display:none}header .brand h1{font-size:16px}.friendsLink{padding:0 5px}}
-.calcNav{display:flex;align-items:center;margin:-2px 0 15px;border-bottom:1px solid #33504c;gap:clamp(16px,5vw,36px);font-size:14px;color:#acc4bf;line-height:1.55}
-.calcNav>*{padding:9px 0 11px;display:inline-flex;align-items:center;gap:6px;min-height:43px;white-space:nowrap;color:inherit;text-decoration:none}
-.calcNav b{color:#7ff2c7;box-shadow:0 2px #70efc1}.calcNav a:hover{color:white}.calcNav svg{width:17px;height:17px}
-@media(max-width:600px){.calcNav{font-size:13px;gap:0;justify-content:space-between;margin:-4px 0 10px}.calcNav>*{gap:4px;padding-block:6px;min-height:36px}}@media(max-width:370px){.calcNav svg{display:none}}
-</style></head>
+<script defer src="app.js?v=g27"></script>
+<link rel="stylesheet" href="poker-nav.css?v=g27">
+</head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10.4A9 9 0 1 1 5 18"/></symbol>
@@ -42,11 +34,18 @@
 <symbol id="s3" viewBox="0 0 32 32"><path d="M16 0 29 16 16 32 3 16Z"/></symbol>
 </defs></svg>
 <div class="shell">
-<header>
- <div class="brand"><a class="portal" aria-label="回到小站首页" title="回到小站首页" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V13H9V20H3Z"/></svg></a><img src="logo.svg" alt="" width="38" height="38"><h1>掌上德扑</h1><span>胜率计算器</span></div>
- <div class="head-tools"><a href="poker-room.html?v=g26" class="friendsLink"><svg aria-hidden="true"><use href="#people"/></svg>好友牌局</a><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
-</header>
-<nav class="calcNav" aria-label="切换功能"><b aria-current="page">胜率计算器</b><a href="poker-room.html?v=g26&amp;view=practice"><svg><use href="#cards"/></svg>练习桌</a><a href="poker-room.html?v=g26&amp;view=training"><svg><use href="#grid"/></svg>训练中心</a><a href="poker-room.html?v=g26&amp;view=stats">我的数据</a></nav>
+<div class="pkTop">
+ <a class="pkHome" href="poker-home.html?v=g27" title="德扑首页" aria-label="德扑首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.1 12 3l9 7.1v9.4a1.5 1.5 0 0 1-1.5 1.5h-5v-7h-5v7h-5A1.5 1.5 0 0 1 3 19.5Z"/></svg></a>
+ <a class="pkName" href="poker-home.html?v=g27"><img width="38" height="38" src="logo.svg" alt="">掌上德扑</a>
+ <div class="head-tools"><button id="info" class="plain" aria-label="使用说明"><svg><use href="#help"/></svg></button><button id="deal" class="primary"><svg><use href="#cards"/></svg>下一手</button></div>
+</div>
+<nav class="pkNav" aria-label="德扑功能">
+ <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 15.5l7-7"/><circle cx="8.6" cy="8.6" r="1.1"/><circle cx="15.4" cy="15.4" r="1.1"/></svg>胜率计算器</span>
+ <a href="poker-room.html?v=g27"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5.5 0 0 1 14 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 5 0 0 1 4 5v1"/></svg>好友牌局</a>
+ <a href="poker-room.html?v=g27&amp;view=training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM5 10v6q7 6 14 0v-6m3-2v7"/></svg>训练中心</a>
+ <a href="poker-room.html?v=g27&amp;view=stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="8" width="4" height="12" rx="1"/></svg>我的数据</a>
+</nav>
+<h1 class="pkSr">胜率计算器</h1>
 <main>
 <section class="felt" aria-label="胜率和手牌">
  <div class="gauge">
@@ -74,7 +73,7 @@
 </section>
 <section class="picker" aria-label="选牌区">
  <div class="pickbar">
-  <div class="picktitle"><h2 id="prompt">选择手牌</h2><span id="progress">0 / 2</span></div>
+  <div class="picktitle"><h2 id="prompt" aria-live="polite">选择手牌</h2><span id="progress">0 / 2</span></div>
   <div class="tools"><button id="cancel" class="plain" hidden>取消</button><button id="erase" class="plain" hidden>移除</button><button id="undoBtn" class="plain" disabled><svg><use href="#undo"/></svg>撤销</button></div>
  </div>
  <div id="deck"></div>
@@ -134,7 +133,7 @@
 </dialog>
 <dialog id="helpBox" aria-labelledby="helpTitle">
  <div class="modalhead"><h2 id="helpTitle">使用说明</h2><button class="plain close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
- <h3>点牌即可计算</h3><p>先选两张手牌，再依次选翻牌三张、转牌一张、河牌一张。点上面已填的牌可以换牌或移除。点「撤销」能找回误清的一手。</p>
+ <h3>点牌即可计算</h3><p>先选两张手牌，再依次选翻牌三张、转牌一张、河牌一张。下方牌阵里，点一次选中，再点同一张就移除。点上方的牌，再选新牌就能替换，再点原牌也能移除。误删时点「撤销」即可恢复。</p>
  <h3>有人弃牌就点减号</h3><p>人数包含你自己。没选牌时设置开局人数，选牌后只调整本手剩余人数。点人数可直接跳到指定人数。「下一手」恢复开局人数。</p>
  <h3>如何读懂数字</h3>
  <p>点带问号的数字查看例子。想知道独赢的机会，看胜率。想比较跟注成本，用底池权益和盈亏平衡权益比较。胜率不能直接当作下注比例。</p>

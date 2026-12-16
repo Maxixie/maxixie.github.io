@@ -557,7 +557,8 @@ function analysis(){
 function showMode(value){
   form=value;
   const join=value==='join';$('joinForm').hidden=!join;$('number').disabled=!join;
-  document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.do==='join')===join)));
+  document.querySelectorAll('#signin .mode [aria-pressed]').forEach(b=>
+    b.setAttribute('aria-pressed',String(b.dataset.do===(join?'join':'create'))));
   $('enter').innerHTML=(join?'加入房间':'创建房间')+' '+icon('next');
   $('connection').textContent=join?'填写朋友发来的 6 位房间号':'创建后可分享链接，或发送 6 位房间号'
 }
@@ -619,7 +620,7 @@ async function enter(which,resuming=false){
   if(resuming&&!backup){resumeInfo();return notify('恢复记录已过期')}
   if(!resuming&&backup)return modal('existing','已有一张牌桌','<p>恢复房间 '+esc(backup.code)+' 可以保留原来的筹码和手牌。另开新桌会放弃这份记录。</p><div class="row">'+makeBtn('fresh','另开新桌')+makeBtn('resume','恢复牌桌','mainbtn')+'</div>');
   if(resuming){$('nick').value=backup.name;avatar=backup.avatar;profile()}
-  const joinCode=resuming?backup.code:$('number').value.trim(),name=$('nick').value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim();
+  const joinCode=resuming?backup.code:$('number').value.trim(),name=$('nick').value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim()||(which==='practice'?'我':'');
   if(!name){$('nick').focus();return notify('请输入昵称')}
   if(which==='join'&&!/^\d{6}$/.test(joinCode)){$('number').focus();return notify('请输入 6 位房间号')}
   onlineState='online';$('connectionBanner').hidden=true;const saved=++gen;mode=which;music();pending(true);restorePending=resuming;resumeInfo();
@@ -914,7 +915,7 @@ function invite(){
   if(mode==='practice')return state.phase==='closed'?ledger('scores'):botMenu();
   if(state.locked&&state.phase!=='closed')return modal('locked','房间已锁定','<p>只允许已入座的朋友重连。'+(mode!=='join'?'可以在牌桌设置中解锁。':'请联系房主解锁。')+'</p>'+(mode!=='join'?makeBtn('settings','牌桌设置','wide mainbtn'):''));
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g26');url.searchParams.set('room',code);
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g27');url.searchParams.set('room',code);
   modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
   <div id="roomQR"></div>
   <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
@@ -1001,8 +1002,9 @@ function social(){if(state&&mode!=='practice')PokerSocial.open({state,me,send,mo
 function trainingUI(){return {modal,hide,notify,games:archive.games(),face,icon,esc,makeBtn,card}}
 function learningHome(){
   if(state)return;
+  document.title='训练中心 · 掌上德扑';
   $('lobby').hidden=true;$('training').hidden=false;
-  PokerHub.draw($('training'),trainingUI());window.scrollTo(0,0)
+  PokerHub.draw($('trainingContent'),trainingUI());window.scrollTo(0,0)
 }
 function drills(filter){PokerDrills.open({...trainingUI(),back:hide},filter)}
 function setUnits(){prefs.bb=!prefs.bb;storePrefs();paint(state)}
@@ -1054,11 +1056,19 @@ window.addEventListener('pagehide',e=>{if(!e.persisted)ss?.suspend()});
 new ResizeObserver(()=>{if(state)paint(state)}).observe(arena);
 applyPrefs();recover();resumeInfo();
 if(globalThis.PokerHub){
-  sheet.addEventListener('close',()=>{if(!sheet.open&&!state&&!$('training').hidden)PokerHub.draw($('training'),trainingUI())});
+  sheet.addEventListener('close',()=>{if(!sheet.open&&!state&&!$('training').hidden)PokerHub.draw($('trainingContent'),trainingUI())});
   const route=new URL(location.href).searchParams;
   if(!route.get('room')){
     const view=route.get('view');
+    if(['practice','archive','stats'].includes(view)){
+      // These links open a sheet just once. On refresh return to the page underneath.
+      const target=new URL(location.href);
+      if(view==='stats')target.searchParams.set('view','training');
+      else target.searchParams.delete('view');
+      try{window.history.replaceState(null,'',target)}catch{}
+    }
     if(view==='practice')botMenu();
+    if(view==='archive')commands.archive();
     if(view==='training'||view==='stats'){learningHome();if(view==='stats')commands.stats()}
   }
 }

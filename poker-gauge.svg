@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 320" width="500" height="320" fill="none">
+  <title>带薄荷绿刻度的胜率表与筹码</title>
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#00090c" stop-opacity=".94"/>
+      <stop offset=".62" stop-color="#000e14" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#000e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#352517"/><stop offset=".035" stop-color="#967644"/>
+      <stop offset=".13" stop-color="#f8df99"/><stop offset=".2" stop-color="#b38642"/>
+      <stop offset=".41" stop-color="#573b1d"/><stop offset=".63" stop-color="#bf904c"/>
+      <stop offset=".74" stop-color="#ffe3a3"/><stop offset=".86" stop-color="#a97838"/>
+      <stop offset=".96" stop-color="#654021"/><stop offset="1" stop-color="#d5aa64"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".2" x2=".8" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".18" stop-color="#c59d5a"/>
+      <stop offset=".31" stop-color="#fff7d6"/><stop offset=".51" stop-color="#ebc481"/>
+      <stop offset=".63" stop-color="#926536"/><stop offset=".81" stop-color="#ffdc8d"/>
+      <stop offset=".9" stop-color="#fff0b4"/><stop offset="1" stop-color="#c08b46"/>
+    </linearGradient>
+    <linearGradient id="frame" x1=".29" y1="0" x2=".64" y2="1">
+      <stop stop-color="#577f78"/><stop offset=".08" stop-color="#305652"/>
+      <stop offset=".42" stop-color="#132f30"/><stop offset=".7" stop-color="#061718"/>
+      <stop offset="1" stop-color="#3d655b"/>
+    </linearGradient>
+    <radialGradient id="dial" cx=".46" cy=".45" r=".55">
+      <stop stop-color="#245a51"/><stop offset=".55" stop-color="#103f3b"/>
+      <stop offset=".85" stop-color="#092929"/><stop offset="1" stop-color="#05171a"/>
+    </radialGradient>
+    <linearGradient id="mint" x1="0" y1=".72" x2=".95" y2=".3">
+      <stop stop-color="#0aba92"/><stop offset=".4" stop-color="#37f4b9"/>
+      <stop offset=".81" stop-color="#83fed1"/><stop offset="1" stop-color="#d4ffe2"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".3" y1="0" x2=".52" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset=".6" stop-color="#fff4d2"/><stop offset="1" stop-color="#e7c68b"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".43" y1="0" x2=".64" y2="1">
+      <stop stop-color="#eafff8" stop-opacity=".23"/><stop offset="1" stop-color="#8ef4d4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#180b10" stop-opacity=".61"/><stop offset=".26" stop-color="#fff8d2" stop-opacity=".16"/>
+      <stop offset=".69" stop-color="#190d10" stop-opacity=".26"/><stop offset=".94" stop-color="#0e1013" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#190d10" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#e1fff5"/><stop offset=".2" stop-color="#a9ffdb" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#32ffcb" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spade" d="M0-15C-4-9-14-4-14 3a7 7 0 0 0 13 4q-1 5-5 8H6Q2 12 1 7a7 7 0 0 0 13-4C14-4 4-9 0-15Z"/>
+    <path id="spark" d="M0-17C2-3 3-2 12 0C3 2 2 3 0 17C-2 3-3 2-12 0C-3-2-2-3 0-17Z"/>
+    <g id="pct" stroke-width="16" stroke-linecap="round">
+      <circle cx="-34" cy="-33" r="20"/>
+      <circle cx="34" cy="33" r="20"/>
+      <path d="M-39 49 39-49" stroke-width="17"/>
+    </g>
+    <path id="arc" d="M-74.95 74.95A106 106 0 1 1 105.6-9.24"/>
+    <g id="chip">
+      <ellipse cx="0" cy="8" rx="50" ry="26" fill="#121919"/>
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="currentColor"/>
+      <path d="M-49 5a50 26 0 0 0 7 9v7a50 26 0 0 1-7-9zm21 16.5a50 26 0 0 0 16 3.7v7a50 26 0 0 1-16-3.7zM49 5a50 26 0 0 1-7 9v7a50 26 0 0 0 7-9zM28 21.5a50 26 0 0 1-16 3.7v7a50 26 0 0 0 16-3.7z" fill="#fff3d4"/>
+      <path d="M-50 0a50 26 0 0 0 100 0v7a50 26 0 0 1-100 0Z" fill="url(#shade)"/>
+      <g transform="scale(1 .52)">
+        <circle r="50" fill="currentColor" stroke="#281822" stroke-width="1.5"/>
+        <circle r="44" stroke="#fff2d6" stroke-width="12" stroke-dasharray="14 20.56" stroke-dashoffset="-10"/>
+        <circle r="34" stroke="url(#ivory)" stroke-width="2.5"/>
+        <circle r="28" stroke="url(#ivory)" stroke-width="2" stroke-dasharray="3.9 4.1"/>
+        <circle r="22.5" fill="url(#ivory)"/>
+        <use xlink:href="#spade" transform="rotate(-16)" fill="currentColor"/>
+        <circle r="50" fill="url(#shine)"/>
+        <path d="M-49 0A49 49 0 0 1 26-41.5" stroke="#fff4d9" stroke-width="2.1" opacity=".8"/>
+      </g>
+    </g>
+    <g id="stack">
+      <use xlink:href="#chip" y="24"/><use xlink:href="#chip" x="-1" y="16"/>
+      <use xlink:href="#chip" y="8"/><use xlink:href="#chip" x="1"/>
+    </g>
+  </defs>
+  <ellipse cx="253" cy="263" rx="240" ry="54" fill="url(#shadow)"/>
+  <ellipse cx="254" cy="275" rx="159" ry="30" fill="url(#shadow)"/>
+  <g transform="translate(85 149) scale(.93)" color="#10a995">
+    <ellipse cx="6" cy="115" rx="72" ry="44" fill="url(#shadow)"/>
+    <use xlink:href="#stack" y="64"/><use xlink:href="#stack" x="1" y="32"/><use xlink:href="#stack"/>
+  </g>
+  <g transform="translate(246 145) rotate(-8) scale(1 .866)">
+    <circle cy="22" r="157" fill="#0b1816" stroke="#041517" stroke-width="3"/>
+    <circle cy="20" r="157" fill="url(#edge)"/>
+    <circle cy="15" r="157" fill="#0c2829"/>
+    <circle cy="12" r="157" fill="url(#frame)"/>
+    <circle cy="9" r="157" fill="url(#edge)"/>
+    <circle r="157" fill="url(#gold)" stroke="url(#ivory)" stroke-width="1.1"/>
+    <circle r="150" fill="url(#frame)" stroke="#5d4227" stroke-width="2"/>
+    <circle r="143" fill="url(#dial)" stroke="url(#gold)" stroke-width="2"/>
+    <circle r="133" stroke="#cee5cf" stroke-width="7" stroke-dasharray="1.55 5.414" stroke-opacity=".67" transform="rotate(-.33)"/>
+    <circle r="131" stroke="url(#gold)" stroke-width="14" stroke-dasharray="3.15 31.146" transform="rotate(-.69)"/>
+    <circle r="106" stroke="#000f12" stroke-width="27"/>
+    <circle r="106" stroke="#25534e" stroke-width="20"/>
+    <circle r="86" stroke="#bce6c9" stroke-opacity=".2" stroke-width="1.1"/>
+    <use xlink:href="#arc" stroke="#00fdad" stroke-opacity=".13" stroke-width="35" stroke-linecap="round"/>
+    <use xlink:href="#arc" stroke="url(#mint)" stroke-width="19" stroke-linecap="round"/>
+    <use xlink:href="#arc" stroke="#e9fff0" stroke-opacity=".47" stroke-width="2" y="-6" stroke-linecap="round"/>
+    <circle cx="105.6" cy="-9.24" r="35" fill="url(#halo)"/>
+    <circle cx="105.6" cy="-9.24" r="12" fill="url(#ivory)" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="105.6" cy="-9.24" r="6" fill="#09765b"/>
+    <g transform="translate(0 -3) rotate(4)">
+      <use xlink:href="#pct" x="2" y="9" stroke="#051e1b"/>
+      <use xlink:href="#pct" x="1" y="5" stroke="#b98745"/>
+      <use xlink:href="#pct" y="2.5" stroke="#ebc87f"/>
+      <use xlink:href="#pct" stroke="url(#ivory)"/>
+    </g>
+    <path d="M-28 103h-20l8-3zm56 0h20l-8-3z" fill="#cee5cf" opacity=".76"/>
+    <use xlink:href="#spade" y="103" fill="url(#gold)"/>
+    <path d="M-138 5A138 138 0 0 1 115-76Q14-6-138 5Z" fill="url(#shine)"/>
+    <use xlink:href="#spark" transform="translate(-85 -132) scale(1.38)" fill="#fffce1"/>
+  </g>
+  <g transform="translate(398 194) scale(1.05)" color="#ecad3a">
+    <ellipse cx="5" cy="75" rx="71" ry="40" fill="url(#shadow)"/>
+    <use xlink:href="#stack" y="32"/><use xlink:href="#stack"/>
+  </g>
+  <g transform="translate(349 251) scale(1.08)" color="#eb4843">
+    <ellipse cx="5" cy="39" rx="68" ry="25" fill="url(#shadow)"/>
+    <use xlink:href="#chip" y="16"/><use xlink:href="#chip" x="-2" y="8"/><use xlink:href="#chip"/>
+  </g>
+  <g transform="translate(103 260) rotate(7)" color="#eaae3e">
+    <ellipse cx="1" cy="23" rx="67" ry="32" fill="url(#shadow)"/>
+    <use xlink:href="#chip"/>
+  </g>
+  <g fill="#ffe5ab">
+    <use xlink:href="#spark" x="64" y="77"/>
+    <use xlink:href="#spark" transform="translate(85 65) scale(.48)"/>
+    <use xlink:href="#spark" transform="translate(421 98) scale(1.1)"/>
+    <use xlink:href="#spark" transform="translate(445 114) scale(.48)"/>
+  </g>
+</svg>

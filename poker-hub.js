@@ -6,9 +6,7 @@
     const decisions=history.filter(h=>h.trace).length;
     const jump=(doIt,symbol,title,sub,extra='')=>'<button class="hub-item" data-do="'+doIt+'">'+icon(symbol)+'<span><b>'+title+'</b><small>'+sub+'</small></span>'+extra+icon('next')+'</button>';
     const pct=summary.done/summary.total;
-    node.innerHTML='<header class="bar"><a href="poker-room.html?v=g26" aria-label="牌局大厅">'+icon('back')+' 牌局大厅</a><a href="poker.html?v=g26">'+icon('cards')+' 胜率计算器</a></header>'+
-      '<div class="hub-heading"><h1>训练中心</h1><button data-do="stats">'+icon('bars')+' 我的数据</button></div>'+
-      '<div class="hub-layout"><section class="hub-feature">'+
+    node.innerHTML='<div class="hub-layout"><section class="hub-feature">'+
       '<div class="hub-meta"><span>'+icon('bulb')+' 本次挑战</span><span>'+esc(h.topic)+' · 单挑</span></div>'+
       '<div class="hub-table"><div class="hub-ring"></div>'+
       '<div class="hub-pot"><i class="chip"></i>底池 <b>'+h.pot+'</b></div>'+
