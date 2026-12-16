@@ -260,7 +260,9 @@ footer{margin-top:25px;color:#859e9a}
 #sheet #inviteUrl,#sheet #copyFallback{color:#bcf9e3;font:14px/1.5 system-ui,sans-serif;user-select:text;display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px solid #33564b;background:#0d1b1d;border-radius:10px}
 #sheet #copyFallback{min-height:84px;resize:vertical}
 .seat.ghost:active:not(:disabled){transform:translate(-50%,-48%)}
-.seat.reveal .pocket{top:auto;bottom:calc(100% - var(--size) + 2px)}
+.seat.reveal .pocket,.showdown .seat.mine .pocket{top:auto;bottom:calc(100% - var(--size) + 4px)}
+.showdown .seat:is(.reveal,.mine) .pocket .card{transform:rotate(-4deg)}
+.showdown .seat:is(.reveal,.mine) .pocket .card+.card{transform:rotate(4deg);margin-left:.17em}
 .seat.reveal .nameplate{z-index:3}
 .seat:not(.mine) .tag{max-width:min(23cqw,136px);text-overflow:ellipsis;overflow:hidden}
 @container (aspect-ratio < 1/1){
@@ -361,9 +363,10 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
 #center .winnerText{display:flex;align-items:center;gap:6px;border-radius:20px;min-height:29px;padding:3px 10px 4px;color:#ffe4a0;background:#183628ed;box-shadow:0 1px 5px #14211552,inset 0 0 0 1px #e6c4706b;font-size:clamp(12px,3.35cqmin,16px)}
 #center .winnerText span{overflow:hidden;text-overflow:ellipsis}
 #center .winnerText svg{width:1.12em;height:1.12em}
-.winMark{border-radius:50%;background:#ffe5a0;color:#764015;position:absolute;top:-3%;right:calc(50% + var(--size)*.52);z-index:4;padding:3px;box-shadow:0 1px 1px #985922,0 1px 5px #28150466;transform:rotate(-13deg);animation:pop .25s ease-out both}
-.mine .winMark{right:calc(50% + var(--size)*1.15);top:1%}
-.winMark svg{width:1.3em;height:1.3em}
+/* Keep the winner symbol in the chip line, including on narrow seats. */
+.won .nameplate b{white-space:nowrap}
+.nameplate .winMark{display:inline-flex;vertical-align:-.13em;margin-right:.23em;color:#ffe29a;animation:pop .25s ease-out both}
+.nameplate .winMark svg{width:1.04em;height:1.04em}
 #arena.dealing .winnerText,#arena.dealing .winMark,#arena.dealing .tag,#arena.dealing .nameplate b{visibility:hidden}
 #arena.dealing .won .nameplate{background:#1b3534;border-color:#55756e;box-shadow:none}
 #arena .mine.active .nameplate{box-shadow:0 0 1px 1px #6ef3c9,0 0 21px #5effc266}
@@ -453,8 +456,6 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
 @container(height < 405px){
  .pot{padding:2px 7px;font-size:11px}
  #center .winnerText{min-height:23px}
- .winMark{right:calc(50% + var(--size)*.77)}
- .mine .winMark{right:calc(50% + var(--size)*1.2)}
 }
 @media(max-height:540px) and (orientation:landscape) and (min-width:580px){
  #game{min-height:320px}
@@ -539,8 +540,9 @@ h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;co
   #sheet .lesson summary{gap:6px;font-size:13px}
 }
 #arena .editSeat{position:absolute;inset:0;pointer-events:auto;z-index:5;min-height:44px;width:100%;padding:0;cursor:pointer}
-#arena .editSeat:active{background:#ffdf8a1f}
-#arena .editSeat:hover~.nameplate{border-color:#f6dfa3}
+#arena .editSeat:focus-visible{outline:none}
+#arena .editSeat:focus-visible~.nameplate{outline:2px solid var(--gold);outline-offset:-2px}
+#arena .editSeat:is(:active,:hover)~.nameplate{border-color:#f6dfa3}
 #sheet .sample{padding:10px 12px;margin-bottom:12px;width:100%;background:#10201f;border:1px solid var(--line);border-radius:11px;font-size:13px}
 #sheet .sample>b{color:var(--gold);font-size:13px}
 #sheet .sample div{display:flex;align-items:center;justify-content:space-between;margin:5px 0;gap:6px;flex-wrap:wrap}

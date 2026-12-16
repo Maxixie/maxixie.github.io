@@ -616,9 +616,9 @@ function paint(old){
     const cls=[own?'mine':'',active?'active':'',reveal?'reveal':'',p.cards.length?'has':'',p.winner?'won':'',p.folded||!p.online?'fold':''].join(' ');
     const pocket=p.cards.length&&(!p.folded||own)?`<div class="pocket ${startOfHand?'deal':''} ${isShowdown&&reveal?'flip':''}">${p.cards.map(c=>card(c,best&&best.id===p.id&&best.five.includes(c)?'best':'')).join('')}</div>`:'';
     const editBot=practice&&!own&&s.phase!=='closed'?`<button class="editSeat" data-bot="${p.id-1}" aria-label="调整${esc(p.name)}的打法"></button>`:'';
-    html+=`<div class="seat ${cls}" style="${coords}">${editBot}${face(p.avatar)}${pocket}${p.winner?'<span class="winMark">'+icon('crown')+'</span>':''}
+    html+=`<div class="seat ${cls}" style="${coords}">${editBot}${face(p.avatar)}${pocket}
     ${badge?`<span class="pos ${badge==='D'?'':'blind'}">${badge}</span>`:''}
-    <div class="nameplate"><span>${own?'我':esc(p.name)}</span><b>${p.stack}</b></div>
+    <div class="nameplate"><span>${own?'我':esc(p.name)}</span><b>${p.winner?'<i class="winMark" aria-hidden="true">'+icon('crown')+'</i>':''}${p.stack}</b></div>
     ${(mark||handRank)?`<span class="tag">${esc(!p.online?'已离线':handRank||mark)}</span>`:''}</div>`;
     if(p.bet>0){
       const side=x<50?-1:1;
@@ -732,7 +732,7 @@ function invite(){
   if(mode==='practice')return state.phase==='closed'?ledger('scores'):botMenu();
   if(state.locked&&state.phase!=='closed')return modal('locked','房间已锁定','<p>只允许已入座的朋友重连。'+(me===0?'可以在牌桌设置中解锁。':'请联系房主解锁。')+'</p>'+(me===0?makeBtn('settings','牌桌设置','wide mainbtn'):''));
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g22');url.searchParams.set('room',code);
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','g23');url.searchParams.set('room',code);
   modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
   <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
   <div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
