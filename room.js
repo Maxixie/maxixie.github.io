@@ -205,6 +205,9 @@ function paint(old){
   const ghosts=wait&&!practice&&players.length<5;
   const n=ghosts?Math.max(4,players.length):players.length;
   const points=layouts(n,tall);
+  // Keep the seat across the table occupied first when playing heads up.
+  if(ghosts&&players.length===2)[points[1],points[2]]=[points[2],points[1]];
+  if(ghosts&&players.length===3)[points[2],points[3]]=[points[3],points[2]];
   const startOfHand=!!old&&s.hand!==old.hand;
   const isShowdown=done&&old&&old.phase!==s.phase&&s.phase==='end';
   seats=[];
@@ -218,8 +221,8 @@ function paint(old){
     seats[id]=points[i];
     const visible=p.cards?.length===2&&p.cards[0]>=0;
     const reveal=!own&&visible,active=s.turn===p.id;
-    const label=!p.online?'已离线':!p.playing&&!wait?'等下一手':p.winner?(p.label==='未摊牌'?'':p.label+' ')+'收下 '+p.winner:active?'行动中':!p.stack&&p.playing&&!p.folded&&!done?'全下':p.label;
-    const badge=s.dealer===id?'D':s.sb===id?'SB':s.bb===id?'BB':'';
+    const label=!p.online?'已离线':!p.playing&&!wait?(s.phase==='closed'?'未参与':'等下一手'):p.winner?(p.label==='未摊牌'?'':p.label+' ')+'收下 '+p.winner:active?'行动中':!p.stack&&p.playing&&!p.folded&&!done?'全下':p.label;
+    const badge=done?'':s.dealer===id?'D':s.sb===id?'SB':s.bb===id?'BB':'';
     const mark=wait?(p.id===0?'房主':'已入座'):label;
     const coords=pos(x,y)+`--dx:${50-x}cqw;--dy:${45-y}cqh;--delay:${i*48}ms`;
     const cls=[own?'mine':'',active?'active':'',reveal?'reveal':'',p.cards.length?'has':'',p.winner?'won':'',p.folded||!p.online?'fold':''].join(' ');
@@ -307,18 +310,26 @@ function raisePicker(){
 function invite(){
   if(mode==='practice')return rules();
   if(state.phase==='closed')return ledger('scores');
-  const url=new URL(location.href);url.searchParams.set('room',code);url.hash='';
-  modal('invite','邀请朋友',`<div class="code">${esc(code)}</div><div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
+  const url=new URL(location.pathname, location.origin);url.searchParams.set('v','f17');url.searchParams.set('room',code);
+  modal('invite','邀请朋友',`<div class="code">${esc(code)}</div>
+  <input aria-label="邀请链接" id="inviteUrl" readonly value="${esc(url.href)}">
+  <div class="row">${makeBtn('copyCode','复制房间号')}${makeBtn('copyLink',icon('copy')+' 复制链接','mainbtn')}</div>
   ${navigator.share?makeBtn('share',icon('share')+' 分享给朋友','wide'):''}
   <h3>两种入座方式</h3><p>朋友打开链接确认昵称即可入座，也可以在「加入房间」输入这 6 位数字。请只分享给信任的朋友。</p>
-  <h3>房主请保持在线</h3><p>牌局由房主的设备主持。房主关闭、刷新页面或长时间锁屏，牌局可能中断。结束前请先结算。</p>
-  <input aria-label="邀请链接" id="inviteUrl" readonly hidden value="${esc(url.href)}">`)
+  <h3>房主请保持在线</h3><p>牌局由房主的设备主持。房主关闭、刷新页面或长时间锁屏，牌局可能中断。结束前请先结算。</p>`)
+  $('inviteUrl').onclick=()=> $('inviteUrl').select()
 }
 async function clipboard(str){
   try{await navigator.clipboard.writeText(str);notify('已复制')}
   catch{
-    const input=$('inviteUrl');
-    if(input){input.hidden=false;input.focus();input.select()}
+    let input=$('inviteUrl');
+    if(!input||input.value!==str){
+      input=$('copyFallback')||document.createElement('textarea');
+      input.id='copyFallback';input.readOnly=true;input.value=str;
+      input.setAttribute('aria-label','待复制的内容');
+      $('body').append(input)
+    }
+    input.focus();input.select()
     notify('请长按选择并复制')
   }
 }

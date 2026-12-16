@@ -224,7 +224,7 @@ footer{margin-top:25px;color:#859e9a}
  .cloth:before{inset:8% 12%}
  .seat .pos{left:calc(50% - var(--size)*.5 - .7em)}
  .mine.has .pos{left:calc(50% - var(--size)*1.5 - 1em)}
- .seat:not(.mine):not(.reveal) .pocket{left:calc(50% + 1px)}
+ .seat:not(.mine):not(.reveal) .pocket{left:calc(50% + .17 * var(--size))}
 }
 @media(max-height:540px) and (orientation:landscape) and (min-width:580px){
  #game{grid-template-rows:42px minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(170px,26vw,245px);min-height:340px;gap:0 9px}
@@ -256,3 +256,13 @@ footer{margin-top:25px;color:#859e9a}
  .ghost{min-height:34px;width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+#sheet #inviteUrl,#sheet #copyFallback{color:#bcf9e3;font:14px/1.5 system-ui,sans-serif;user-select:text;display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px solid #33564b;background:#0d1b1d;border-radius:10px}
+#sheet #copyFallback{min-height:84px;resize:vertical}
+.seat.ghost:active:not(:disabled){transform:translate(-50%,-48%)}
+.seat.reveal .pocket{top:auto;bottom:calc(100% - var(--size) + 2px)}
+.seat.reveal .nameplate{z-index:3}
+.seat:not(.mine) .tag{max-width:min(23cqw,136px);text-overflow:ellipsis;overflow:hidden}
+@container (aspect-ratio < 1/1){
+ .seat:not(.mine):not(.reveal) .pocket .card{font-size:clamp(15px,4.7cqw,32px)}
+}

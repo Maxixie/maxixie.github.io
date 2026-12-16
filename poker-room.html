@@ -7,13 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <title>好友牌局 · 掌上德扑</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="room.css?v=f16">
+<link rel="stylesheet" href="room.css?v=f17">
 <link rel="stylesheet" href="room-chat.css?v=f16">
 <script defer src="engine.js"></script>
 <script defer src="room-engine.js?v=f16"></script>
 <script defer src="room-net.js?v=f16"></script>
 <script defer src="room-chat.js?v=f16"></script>
-<script defer src="room.js?v=f16"></script>
+<script defer src="room.js?v=f17"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -36,7 +36,7 @@
 <symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="m6 18-3-12a2 2 0 0 1 1.5-2.5L12 2M15 10v6m-3-3h6"/></symbol>
 </defs></svg>
 <div id="lobby">
-<header class="bar"><a href="poker.html?v=f16" class="logo"><img width="39" height="39" src="logo.svg" alt="">掌上德扑</a><div class="row"><a class="quiet" href="poker.html?v=f16"><svg><use href="#back"/></svg>胜率计算器</a><button class="quiet" data-do="rules"><svg><use href="#question"/></svg>规则</button></div></header>
+<header class="bar"><a href="poker.html?v=f17" class="logo"><img width="39" height="39" src="logo.svg" alt="">掌上德扑</a><div class="row"><a class="quiet" href="poker.html?v=f17"><svg><use href="#back"/></svg>胜率计算器</a><button class="quiet" data-do="rules"><svg><use href="#question"/></svg>规则</button></div></header>
 <main class="hall">
 <section class="splash"><div><p class="eyebrow"><i></i>TEXAS HOLD’EM<i></i></p><h1>好友牌局</h1></div>
 <img src="room-art.svg?v=f16" alt="桌上的两张 A 和成摞的筹码" width="500" height="320">
@@ -57,7 +57,7 @@
 <main id="game" hidden>
 <header class="bar">
 <div class="row"><button class="icon" aria-label="离开牌桌" data-do="leave"><svg><use href="#back"/></svg></button><button id="room" data-do="invite"></button></div>
-<div class="row"><button class="icon" id="sound" data-do="sound" aria-label="关闭音效"></button><button class="quiet" data-do="log"><svg><use href="#list"/></svg><span>记录</span></button><button class="quiet" data-do="ledger"><svg><use href="#bank"/></svg>银行</button><button id="sendInvite" data-do="invite"><svg><use href="#share"/></svg>邀请</button></div>
+<div class="row"><button class="icon" id="sound" data-do="sound" aria-label="关闭音效"></button><button class="quiet" data-do="log" aria-label="记录"><svg><use href="#list"/></svg><span>记录</span></button><button class="quiet" data-do="ledger"><svg><use href="#bank"/></svg>银行</button><button id="sendInvite" data-do="invite"><svg><use href="#share"/></svg>邀请</button></div>
 </header>
 <section id="arena" aria-label="牌桌">
 <div class="rail"><div class="cloth"></div></div>
