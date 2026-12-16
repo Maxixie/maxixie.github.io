@@ -1,0 +1,12 @@
+{
+  "name": "掌上德扑 · 好友牌局",
+  "short_name": "掌上德扑",
+  "id":"./poker-room.html",
+  "start_url":"./poker-room.html?v=g21",
+  "scope":"./",
+  "display":"standalone",
+  "theme_color":"#0d181b",
+  "background_color":"#0d181b",
+  "lang":"zh-CN",
+  "icons":[{"src":"logo.svg","type":"image/svg+xml","sizes":"any","purpose":"any"}]
+}

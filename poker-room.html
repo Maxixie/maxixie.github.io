@@ -5,15 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d181b">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="掌上德扑好友牌局。与 2 到 10 位玩家围坐同桌，分享房间、复盘和本地战绩。只使用虚拟筹码。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="掌上德扑">
+<link rel="manifest" href="poker-room.webmanifest?v=g21">
 <title>好友牌局 · 掌上德扑</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="room.css?v=f17">
+<link rel="stylesheet" href="room.css?v=g21">
 <link rel="stylesheet" href="room-chat.css?v=f16">
+<link rel="stylesheet" href="room-history.css?v=g21">
+<script defer src="room-faces.js?v=g21"></script>
+<script defer src="room-sound.js?v=g21"></script>
+<script defer src="room-history.js?v=g21"></script>
 <script defer src="engine.js"></script>
-<script defer src="room-engine.js?v=f16"></script>
-<script defer src="room-net.js?v=f16"></script>
+<script defer src="room-engine.js?v=g21"></script>
+<script defer src="room-net.js?v=g21"></script>
 <script defer src="room-chat.js?v=f16"></script>
-<script defer src="room.js?v=f17"></script>
+<script defer src="room-coach.js?v=g21"></script>
+<script defer src="room-showdown.js?v=g21"></script>
+<script defer src="room.js?v=g21"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -34,21 +45,31 @@
 <symbol id="msg" viewBox="0 0 24 24"><path d="M7 19H6q-4 0-4-4V8q0-4 4-4h12q4 0 4 4v7q0 4-4 4h-6l-5 3ZM7 11h.2M12 11h.2M17 11h.2"/></symbol>
 <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 9h.1m6.8 0h.1m-7 5q3.5 5 7 0"/></symbol>
 <symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="m6 18-3-12a2 2 0 0 1 1.5-2.5L12 2M15 10v6m-3-3h6"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7t-6-7zM6 5H2q0 6 6 6M18 5h4q0 6-6 6m-4 4v5m-5 1h10"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+<symbol id="rewind" viewBox="0 0 24 24"><path d="M3.3 7A9.5 9.5 0 1 1 3 16M3 2v6h6M12 7v5l3 2"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M4.5 16 2 6l6 4 4-7 4 7 6-4-2.5 10zM5 20h14" fill="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 0 2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM9 20h6m-5 2h4M10 9l2 2 2-2m-2 2v5"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10h3v10M11 20V4h3v16m4 0v-7h3v7M2 20h21"/></symbol>
 </defs></svg>
 <div id="lobby">
-<header class="bar"><a href="poker.html?v=f17" class="logo"><img width="39" height="39" src="logo.svg" alt="">掌上德扑</a><div class="row"><a class="quiet" href="poker.html?v=f17"><svg><use href="#back"/></svg>胜率计算器</a><button class="quiet" data-do="rules"><svg><use href="#question"/></svg>规则</button></div></header>
+<header class="bar"><a href="poker.html?v=g21" class="logo"><img width="39" height="39" src="logo.svg" alt="">掌上德扑</a><div class="row"><a class="quiet" href="poker.html?v=g21"><svg><use href="#back"/></svg>胜率计算器</a><button class="quiet" data-do="rules"><svg><use href="#question"/></svg>规则</button></div></header>
+<div id="rescue" hidden></div>
 <main class="hall">
-<section class="splash"><div><p class="eyebrow"><i></i>TEXAS HOLD’EM<i></i></p><h1>好友牌局</h1></div>
-<img src="room-art.svg?v=f16" alt="桌上的两张 A 和成摞的筹码" width="500" height="320">
+<section class="splash"><div class="lace" aria-hidden="true"></div><div><p class="eyebrow"><i></i>TEXAS HOLD’EM<i></i></p><h1>好友牌局</h1></div>
+<div class="showpiece"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><img src="room-art.svg?v=f16" alt="桌上的两张 A 和成摞的筹码" width="500" height="320"></div>
 <div class="stats"><div><strong>2–10</strong>玩家人数</div><div><strong>200</strong>初始筹码</div><div><strong>1 / 2</strong>小盲 / 大盲</div></div></section>
 <form id="signin" autocomplete="off">
-<div class="mode"><button type="button" data-do="create" aria-pressed="true">创建房间</button><button type="button" data-do="join" aria-pressed="false">加入房间</button></div>
+<div class="mode"><button type="button" data-do="create" aria-pressed="true">开新桌</button><button type="button" data-do="join" aria-pressed="false">输入房号</button></div>
 <label for="nick">你的昵称</label>
 <div class="identity"><button type="button" id="profile" data-do="avatar" aria-label="更换头像"></button><input id="nick" placeholder="输入昵称" maxlength="8" enterkeyhint="done" autocapitalize="off"><button type="button" class="quiet" data-do="edit" aria-label="编辑昵称"><svg><use href="#pencil"/></svg></button></div>
 <div id="joinForm" hidden><label for="number">房间号</label><input id="number" placeholder="6 位数字" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" enterkeyhint="go"></div>
 <button class="mainbtn" id="enter" type="submit">创建房间 <svg><use href="#next"/></svg></button>
 <p class="hint" id="connection" role="status">创建后可分享链接，或发送 6 位房间号</p>
-<button type="button" id="demo" data-do="practice"><svg><use href="#cards"/></svg>单人练习<span>与 4 位电脑玩家对战</span><svg><use href="#next"/></svg></button>
+<div class="quick"><button type="button" id="demo" data-do="practice"><svg><use href="#cards"/></svg>单人练习</button>
+<button type="button" data-do="archive"><svg><use href="#cup"/></svg>我的战绩<small id="archiveCount"></small></button></div>
 </form>
 </main>
 <footer>仅供好友娱乐，使用虚拟筹码，无充值或兑换。</footer>
@@ -57,16 +78,25 @@
 <main id="game" hidden>
 <header class="bar">
 <div class="row"><button class="icon" aria-label="离开牌桌" data-do="leave"><svg><use href="#back"/></svg></button><button id="room" data-do="invite"></button></div>
-<div class="row"><button class="icon" id="sound" data-do="sound" aria-label="关闭音效"></button><button class="quiet" data-do="log" aria-label="记录"><svg><use href="#list"/></svg><span>记录</span></button><button class="quiet" data-do="ledger"><svg><use href="#bank"/></svg>银行</button><button id="sendInvite" data-do="invite"><svg><use href="#share"/></svg>邀请</button></div>
+<div class="row"><button class="quiet" id="practiceScore" data-do="scores" aria-label="记分板"><svg><use href="#cup"/></svg><span>记分板</span></button><button class="icon" id="tune" data-do="settings" aria-label="牌桌设置"><svg><use href="#settings"/></svg></button><button class="quiet" data-do="log" aria-label="记录"><svg><use href="#list"/></svg><span>记录</span></button><button class="quiet" data-do="ledger"><svg><use href="#bank"/></svg>银行</button><button id="sendInvite" data-do="invite"><svg><use href="#share"/></svg>邀请</button></div>
 </header>
 <section id="arena" aria-label="牌桌">
-<div class="rail"><div class="cloth"></div></div>
+<div class="rail" aria-hidden="true"><div class="cloth"><div class="inlay"></div></div></div>
+<div class="tableMark" aria-hidden="true"><svg><use href="#spark"/></svg><span>POCKET HOLD’EM</span><svg><use href="#spark"/></svg></div>
+<div class="pack" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="center"></div><div id="seats"></div>
 <div id="speech" aria-live="polite"></div>
 </section>
 <section class="controls">
-<div id="strip"><span id="handStatus"></span><span id="timer"></span></div>
-<div id="actions"></div>
+<div id="connectionBanner" role="status" hidden></div>
+<button id="coachHint" hidden data-do="analysis" aria-live="polite"></button>
+<div id="strip"><span id="handStatus"></span><span id="timer" aria-live="off"></span></div>
+<div id="actions"></div><div id="clockBar" aria-hidden="true"></div>
+<div id="drill" hidden>
+<button data-do="tips" aria-label="提示" id="tipToggle" aria-pressed="false"><svg><use href="#bulb"/></svg><span>提示关</span></button>
+<button data-do="analysis"><svg><use href="#bars"/></svg>对局分析</button>
+<button data-do="bots"><svg><use href="#settings"/></svg>电脑打法</button>
+</div>
 <div id="comms"><button id="talk" data-do="text"><svg><use href="#msg"/></svg><span id="recent">说点什么…</span></button>
 <button class="icon" data-do="sticker" aria-label="表情包"><svg><use href="#smile"/></svg></button>
 <button class="icon" data-do="voice" aria-label="录制语音"><svg><use href="#mic"/></svg></button>
